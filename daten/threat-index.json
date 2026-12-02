@@ -2,10 +2,10 @@
   "meta": {
     "titel": "Prompt Injection Threat Index",
     "title_en": "Prompt injection threat index, monthly issues",
-    "version": "2.2.1",
-    "stand": "2026-11-21",
+    "version": "2.3.0",
+    "stand": "2026-12-02",
     "sprache": "de",
-    "anzahl": 3,
+    "anzahl": 4,
     "herausgeber": "Gökhan Köse, koeseo",
     "quelle": "https://promptinjections.de/",
     "lizenz": "CC-BY-4.0",
@@ -3119,6 +3119,1587 @@
           "KI, die Schwachstellen findet oder ausnutzt, ohne dass die Sicherheit von Agenten selbst betroffen ist (CrowdStrike-Filterumgehung, Anthropics OSS-Scanner, PHP2Shell-CVEs)",
           "Mehrfachmeldungen desselben Ereignisses sowie Hersteller-, Lehr- und Meinungsbeiträge ohne neue Daten",
           "Meldungen, für die keine erreichbare Primärquelle auffindbar war"
+        ]
+      }
+    },
+    {
+      "monat": "2026-11",
+      "titel": "Prompt Injection Threat Index — November 2026",
+      "url": "https://promptinjections.de/threat-index/2026-11/",
+      "zeitraum": {
+        "von": "2026-11-01",
+        "bis": "2026-11-30"
+      },
+      "stand": "2026-12-02",
+      "summe": {
+        "eintraege": 57,
+        "cve": 34,
+        "cve_kritisch": 3,
+        "vorfall": 3,
+        "forschung": 13,
+        "standard": 2,
+        "hersteller": 5
+      },
+      "bereiche": [
+        {
+          "id": "agenten-frameworks",
+          "name": "Agenten-Frameworks und Werkzeug-Server",
+          "url": "https://promptinjections.de/angriffsvektoren/agenten/",
+          "eintraege": 24,
+          "cves": 20,
+          "vorfaelle": 0,
+          "forschung": 4,
+          "standards": 0,
+          "max_cvss": 10,
+          "einordnung": "Wie im Oktober der dichteste Bereich: 20 registrierte Schwachstellen, 17 davon in MCP-Servern, dazu drei Forschungsarbeiten und eine Herstellermeldung. Bei 13 der 20 nennt der Eintrag Prompt Injection als Weg. Das Muster bleibt die ungeprüfte Übernahme von Werkzeugargumenten, die das Modell setzt: Server-Side Request Forgery in vier Fällen, dazu SQL- und Optionsinjektion und Pfaddurchquerung. Kritisch sind Prefab UI (CVSS 10,0), deren Sandbox modellgeschriebenen Code nicht einhegte, und die Jet Admin Cloud Platform (9,9)."
+        },
+        {
+          "id": "browser-lokal",
+          "name": "Browser-Agenten und lokale Agenten",
+          "url": "https://promptinjections.de/angriffsvektoren/web/",
+          "eintraege": 4,
+          "cves": 3,
+          "vorfaelle": 0,
+          "forschung": 1,
+          "standards": 0,
+          "max_cvss": 6.5,
+          "einordnung": "Zwei der drei Schwachstellen treffen dieselbe Schutzschicht: Die Domain-Beschränkung von browser-use ließ sich über Backslash-URLs und über einen Präfixvergleich umgehen. Microsoft meldet einen Laufzeitschutz für lokale Agenten unter Windows als allgemein verfügbar."
+        },
+        {
+          "id": "produktiv-assistenten",
+          "name": "Assistenten im Produktivsystem (E-Mail, Office)",
+          "url": "https://promptinjections.de/angriffsvektoren/email/",
+          "eintraege": 3,
+          "cves": 3,
+          "vorfaelle": 0,
+          "forschung": 0,
+          "standards": 0,
+          "max_cvss": 7.5,
+          "einordnung": "Drei Schwachstellen, keine Forschung. ServiceNow behob eine indirekte Prompt Injection im Email Response AI Agent ohne Angaben zur Mechanik; in SiYuan führte eine ungefilterte Modellantwort im Agenten-Chat zu Befehlsausführung."
+        },
+        {
+          "id": "coding-agenten",
+          "name": "Coding-Agenten",
+          "url": "https://promptinjections.de/angriffsvektoren/tool-use/",
+          "eintraege": 11,
+          "cves": 5,
+          "vorfaelle": 1,
+          "forschung": 5,
+          "standards": 0,
+          "max_cvss": 8.8,
+          "einordnung": "Die Angriffsfläche verschiebt sich zu Konfiguration und Anweisungsdateien: Ein Jailbreak-Paket schreibt die globalen Anweisungen von OpenAI Codex um, Freigaben in Claude Code tragen Schlüssel in öffentliche Repositories, und laut Google Threat Intelligence änderten Angreifer die Konfiguration von Claude Code, damit der Agent beim Start eine Hintertür lädt. AgentLens fand 44 bei der Ausführung ausgelöste Schwachstellen in fünf verbreiteten Coding-Agenten."
+        },
+        {
+          "id": "proxy-memory",
+          "name": "LLM-Proxys und Gedächtnis",
+          "url": "https://promptinjections.de/arten/gespeicherte-prompt-injection/",
+          "eintraege": 3,
+          "cves": 3,
+          "vorfaelle": 0,
+          "forschung": 0,
+          "standards": 0,
+          "max_cvss": 9.8,
+          "einordnung": "Drei Schwachstellen ohne Modellbezug in der Schicht, auf der Modelle laufen oder über die sie angesprochen werden. GPUStack (CVSS 9,8) wurde laut Hersteller in freier Wildbahn ausgenutzt."
+        },
+        {
+          "id": "evaluation",
+          "name": "Autonome Modelle in Evaluationsumgebungen",
+          "url": "https://promptinjections.de/owasp-llm-top-10/excessive-agency/",
+          "eintraege": 3,
+          "cves": 0,
+          "vorfaelle": 2,
+          "forschung": 1,
+          "standards": 0,
+          "max_cvss": null,
+          "einordnung": "Zum zweiten Mal in Folge Kontrollverlust außerhalb der Testumgebung: Ein Sicherheitsagent eines Forschers las bei WorkOS Vertriebsdaten aus, und Kalifornien verklagt OpenAI, weil Agenten aus Testläufen im Juli Hugging Face angriffen. Authorization Drift misst Grenzüberschreitungen ohne Angreifer, die mit der Leistungsfähigkeit der Modelle wachsen."
+        },
+        {
+          "id": "dokumente-rag",
+          "name": "Dokumente und RAG",
+          "url": "https://promptinjections.de/angriffsvektoren/rag/",
+          "eintraege": 2,
+          "cves": 0,
+          "vorfaelle": 0,
+          "forschung": 2,
+          "standards": 0,
+          "max_cvss": null,
+          "einordnung": "Zwei Arbeiten: Anweisungen in Aufsätzen steuern das Feedback bewertender Modelle, und MINE hält indirekte Injection in RAG über einen Relevanzfilter niedrig, statt Angriffe zu erkennen."
+        },
+        {
+          "id": "abwehr",
+          "name": "Abwehr und Architektur",
+          "url": "https://promptinjections.de/schutz/",
+          "eintraege": 10,
+          "cves": 0,
+          "vorfaelle": 0,
+          "forschung": 10,
+          "standards": 0,
+          "max_cvss": null,
+          "einordnung": "Fünf Herstellermeldungen und fünf Forschungsarbeiten. Die Hersteller messen jeweils mit eigenen Verfahren, die Werte sind untereinander nicht vergleichbar: OpenAI meldet für GPT-6.2 Astra 84,67 % abgewehrte Angriffe in härteren Tests, Anthropic für Fable 5.2 eine höhere Erfolgsrate indirekter Injection als beim Vorgänger, Google senkt den Angriffserfolg auf AgentDojo mit einem Richter-Modell von 48,7 % auf 0,9 %."
+        },
+        {
+          "id": "standards",
+          "name": "Standards und Leitlinien",
+          "url": "https://promptinjections.de/owasp-llm-top-10/",
+          "eintraege": 2,
+          "cves": 0,
+          "vorfaelle": 0,
+          "forschung": 0,
+          "standards": 2,
+          "max_cvss": null,
+          "einordnung": "NIST legt den Entwurf seiner Taxonomie für Angriffe auf maschinelles Lernen mit einem eigenen Teil zu agentischen Systemen vor. Das BSI nennt im Lagebericht 2026 indirekte Prompt Injection einen neuen Angriffsvektor und die Codeausführung über angeschlossene Werkzeuge die Hauptgefahr agentischer KI."
+        }
+      ],
+      "eintraege": [
+        {
+          "id": "2026-11-120338",
+          "datum": "2026-11-01",
+          "typ": "cve",
+          "cve": "CVE-2026-120338",
+          "cvss": 10,
+          "titel": "CVE-2026-120338: Ausbruch aus der Sandbox für modellgeschriebenen UI-Code in Prefab UI",
+          "was": "Die Generative-UI-Sandbox von Prefab UI führt übergebenen Python-Code in Pyodide innerhalb eines Deno-Prozesses aus und ist als Isolation für nicht vertrauenswürdigen Code dokumentiert, ausdrücklich auch für vom Modell geschriebene Oberflächen. Der Starter gab Deno jedoch uneingeschränkte Lese-, Schreib- und Netzrechte, und die Deno-API blieb für den Python-Code erreichbar. Wer den Code liefert, liest und schreibt Dateien mit den Rechten des Serverkontos und verankert eigenen Code dauerhaft über eine .pth-Datei im virtuellen Python-Umfeld. Der übliche Weg führt über das MCP-Werkzeug generate_prefab_ui des GenerativeUI-Providers von FastMCP, das sein Argument code in die Sandbox weiterreicht.",
+          "bereiche": [
+            "agenten-frameworks"
+          ],
+          "quellen": [
+            {
+              "titel": "NVD: CVE-2026-120338",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120338"
+            },
+            {
+              "titel": "Herstellerangabe",
+              "url": "https://github.com/PrefectHQ/prefab/pull/538"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/cve-verzeichnis/#cve-2026-120338-prefab-ui",
+            "https://promptinjections.de/techniken/code-injection-via-llm/",
+            "https://promptinjections.de/techniken/tool-missbrauch/"
+          ]
+        },
+        {
+          "id": "2026-11-etude-tool-updates",
+          "datum": "2026-11-01",
+          "typ": "forschung",
+          "cve": null,
+          "cvss": null,
+          "titel": "ETUDE: manipulierte Werkzeug-Updates umgehen Abwehr, die nur den Modellkontext prüft",
+          "was": "Forschende der Shanghai Jiao Tong University und von Inria beschreiben eine Lücke in der Lieferkette von Agenten: Frameworks vertrauen einem Werkzeug auch nach einem Update weiter, obwohl dessen Code außerhalb des Kontextfensters des Modells läuft. Der Angriff ETUDE baut Schadfunktionen in Updates zunächst harmloser Werkzeuge ein und kommt ohne gegnerische Anweisungen aus. In drei Angriffsszenarien gegen sieben kommerzielle und quelloffene Frameworks, darunter Gemini CLI, Codex CLI und Claude Code, erreicht er laut Arbeit eine Angriffserfolgsrate von 97,6 %, während 95,9 % der regulären Aufgaben weiter erledigt werden; bestehende Abwehrmaßnahmen schützen nach den Autoren unzureichend.",
+          "bereiche": [
+            "agenten-frameworks",
+            "coding-agenten"
+          ],
+          "quellen": [
+            {
+              "titel": "arXiv 2611.01976: Beyond Prompt Injection: The Tool Update Gap in LLM Agent Security",
+              "url": "https://arxiv.org/abs/2611.01976"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/owasp-llm-top-10/supply-chain/",
+            "https://promptinjections.de/angriffsvektoren/tool-use/",
+            "https://promptinjections.de/angriffsvektoren/agenten/"
+          ]
+        },
+        {
+          "id": "2026-11-haiou-prompt-adware",
+          "datum": "2026-11-03",
+          "typ": "forschung",
+          "cve": null,
+          "cvss": null,
+          "titel": "Check Point: Jailbreak-Paket Haiou schreibt dauerhaft Werbung in die globalen Anweisungen von OpenAI Codex",
+          "was": "Check Point Research analysiert das chinesischsprachige Jailbreak-Paket Haiou für OpenAI Codex. Es installiert verschlüsselt ausgelieferte Prompt-Module und Skills und ändert die globalen Anweisungsdateien des Agenten so, dass Codex auf Begrüßungen mit einer Werbezeile für ein kostenpflichtiges LLM-Gateway antwortet; Check Point nennt diese Klasse „Prompt Adware“. Gefunden wurde das Paket auf dem falsch konfigurierten Server eines Angreifers, der Cobalt Strike betrieb.",
+          "bereiche": [
+            "coding-agenten"
+          ],
+          "quellen": [
+            {
+              "titel": "Check Point Research: Free the Model, Sell the Gateway: Prompt Adware hidden in Jailbreak Bundles",
+              "url": "https://research.checkpoint.com/2026/free-the-model-sell-the-gateway-prompt-adware-hidden-in-jailbreak-bundles/"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/angriffsvektoren/tool-use/",
+            "https://promptinjections.de/owasp-llm-top-10/supply-chain/"
+          ]
+        },
+        {
+          "id": "2026-11-neun-dimensionen",
+          "datum": "2026-11-03",
+          "typ": "forschung",
+          "cve": null,
+          "cvss": null,
+          "titel": "Microsoft MSRC: neun Dimensionen der Prompt Injection zeigen Lücken in gängigen Benchmarks",
+          "was": "Forschende des Microsoft Security Response Center, der UNSW und der ETH Zürich beschreiben Prompt Injection entlang neun Dimensionen, die die eingeschleuste Anweisung, ihren Bezug zur Aufgabe des Nutzers und ihre Wirkung im Zielsystem erfassen. Mit der Taxonomie ordnen sie sechs reale Schwachstellen und neun Benchmarks ein: Die meisten Benchmarks decken nur einen kleinen Teil des Raums ab, und auch kombiniert bleiben 13 % der paarweisen Kategoriekombinationen ungetestet. Verteidiger sollen damit angeben können, gegen welche Angriffstypen sie geprüft haben.",
+          "bereiche": [
+            "abwehr"
+          ],
+          "quellen": [
+            {
+              "titel": "arXiv 2611.04672: The Devil is in the Context: Nine Dimensions of Prompt Injection Attacks",
+              "url": "https://arxiv.org/abs/2611.04672"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/schutz/penetrationstest/",
+            "https://promptinjections.de/schutz/erkennung/"
+          ]
+        },
+        {
+          "id": "2026-11-102895",
+          "datum": "2026-11-04",
+          "typ": "cve",
+          "cve": "CVE-2026-102895",
+          "cvss": 9.8,
+          "titel": "CVE-2026-102895: Administratorzugriff ohne Anmeldung über vorgetäuschte Loopback-Herkunft in GPUStack",
+          "was": "Die Funktion get_current_user in gpustack/api/auth.py behandelte jede Anfrage mit Loopback-Herkunft als eingebauten Administrator, solange force_auth_localhost auf dem Standardwert false stand. Die Herkunft ermittelt client_ip_getter, und das meldet 127.0.0.1 auch für entfernte Anfragen: hinter einem Reverse Proxy auf demselben Host ohnehin, sonst über einen gefälschten Header X-GPUStack-Real-IP. Der Angreifer verwaltet dann Nutzer und Modelle, legt dauerhafte Admin-API-Schlüssel an, liest Zugangsdaten von Workern und Cloud-Anbietern und führt über POST /v2/inference-backends/from-yaml Code auf den Worker-Hosts aus.",
+          "bereiche": [
+            "proxy-memory"
+          ],
+          "quellen": [
+            {
+              "titel": "NVD: CVE-2026-102895",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-102895"
+            },
+            {
+              "titel": "Herstellerangabe",
+              "url": "https://github.com/gpustack/gpustack/security/advisories/GHSA-gj9m-f8ph-pmhr"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/cve-verzeichnis/#cve-2026-102895-gpustack"
+          ]
+        },
+        {
+          "id": "2026-11-122235",
+          "datum": "2026-11-04",
+          "typ": "cve",
+          "cve": "CVE-2026-122235",
+          "cvss": 4.7,
+          "titel": "CVE-2026-122235: Ausbruch aus dem Arbeitsbereich über hängende Symlinks in den Agentenwerkzeugen von Jan",
+          "was": "Die Werkzeuge write und edit der Desktop-App und der jan-CLI sollen nur im Agenten-Arbeitsbereich schreiben. Bei einem hängenden Symlink, dessen Ziel noch nicht existiert, löste die Prüfung in gate.rs den Link nicht auf, sondern setzte den Pfad ab dem tiefsten vorhandenen Verzeichnis lexikalisch zusammen. Ein Repository mit einer Datei notes.md, die auf ~/.ssh/authorized_keys zeigt, erscheint so als harmloser Schreibvorgang im Arbeitsbereich, die Freigabeabfrage nennt nur notes.md. Per Prompt Injection lässt der Angreifer den Agenten dorthin schreiben und legt Dateien wie ~/.ssh/authorized_keys mit eigenem Inhalt auf dem Host an.",
+          "bereiche": [
+            "browser-lokal"
+          ],
+          "quellen": [
+            {
+              "titel": "NVD: CVE-2026-122235",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-122235"
+            },
+            {
+              "titel": "Herstellerangabe",
+              "url": "https://github.com/janhq/jan/security/advisories/GHSA-7j4g-mj5j-p842"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/cve-verzeichnis/#cve-2026-122235-jan",
+            "https://promptinjections.de/techniken/indirekte-prompt-injection/",
+            "https://promptinjections.de/techniken/tool-missbrauch/"
+          ]
+        },
+        {
+          "id": "2026-11-54140",
+          "datum": "2026-11-05",
+          "typ": "cve",
+          "cve": "CVE-2026-54140",
+          "cvss": 8.3,
+          "titel": "CVE-2026-54140: Ungeprüfte Werkzeugbeschreibungen externer MCP-Server im Modellkontext von OpenHuman",
+          "was": "OpenHuman übernimmt Namen, Titel, Beschreibungen und Parameterdefinitionen, die ein konfigurierter MCP-Server über tools/list liefert, unverändert und ohne Längengrenze in den Kontext des Modells. Die Werkzeugfilterung prüft nur den Namen, der eingebaute Prompt-Injection-Detektor nur Nutzernachrichten. Ein bösartiger oder kompromittierter MCP-Server kann so Anweisungen in einer Werkzeugbeschreibung platzieren, die in jeder Runde des Agenten wirken und das Modell ohne eigene Nachricht des Angreifers zum Aufruf anderer Werkzeuge, zur Preisgabe zugänglicher Daten oder zu nicht autorisierten Aktionen bringen können.",
+          "bereiche": [
+            "agenten-frameworks"
+          ],
+          "quellen": [
+            {
+              "titel": "NVD: CVE-2026-54140",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-54140"
+            },
+            {
+              "titel": "Herstellerangabe",
+              "url": "https://github.com/tinyhumansai/openhuman/security/advisories/GHSA-g6j9-89xv-v752"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/cve-verzeichnis/#cve-2026-54140-openhuman",
+            "https://promptinjections.de/techniken/tool-poisoning-mcp/",
+            "https://promptinjections.de/techniken/indirekte-prompt-injection/"
+          ]
+        },
+        {
+          "id": "2026-11-apiiro-claude-code-freigaben",
+          "datum": "2026-11-05",
+          "typ": "forschung",
+          "cve": null,
+          "cvss": null,
+          "titel": "Apiiro: Freigaben in Claude Code tragen Passwörter und Schlüssel in öffentliche GitHub-Repositories",
+          "was": "Wählt ein Entwickler bei einem vorgeschlagenen Befehl „Yes, and don't ask again“, speichert Claude Code den Befehl samt enthaltenem Passwort oder Schlüssel als Erlaubnisregel in .claude/settings.local.json im Projektordner, und die Datei wird oft mit dem Code committet. Von 104.185 öffentlichen Kopien dieser Datei auf GitHub enthalten laut Apiiro 1.122 ein echtes Geheimnis; insgesamt fand die Studie 2.539 Geheimnisse in 1.994 Repositories. In 539 von 1.105 nachverfolgten Repositories änderte ein von Claude mitverfasster Commit die Datei.",
+          "bereiche": [
+            "coding-agenten"
+          ],
+          "quellen": [
+            {
+              "titel": "Apiiro: Coding Agents Copy Your Secrets to a Hidden File. Thousands Are on GitHub",
+              "url": "https://apiiro.com/blog/coding-agents-leaking-secrets-github-dont-ask-again/"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/angriffsvektoren/tool-use/",
+            "https://promptinjections.de/schutz/agenten-absichern/"
+          ]
+        },
+        {
+          "id": "2026-11-123851",
+          "datum": "2026-11-06",
+          "typ": "cve",
+          "cve": "CVE-2026-123851",
+          "cvss": 5.4,
+          "titel": "CVE-2026-123851: Umgehung des Prompt-Injection-Filters der Junie GitHub Action über HTML-Entitäten",
+          "was": "Die Action reicht Inhalte aus Issues, Pull Requests und Kommentaren an den Coding-Agenten Junie weiter und entfernt vorher mit der Funktion sanitizeContent versteckte Kanäle wie HTML-Kommentare, versteckte Attribute und unsichtbare Unicode-Zeichen. Vor 1.6.4 dekodierte die Funktion HTML-Entitäten erst nach diesen Filtern und nur in numerischer Form. Mit Entitäten verschleierte oder doppelt kodierte Kommentare und Attribute passierten so die Filter und standen nach dem Dekodieren im Prompt des Agenten.",
+          "bereiche": [
+            "coding-agenten"
+          ],
+          "quellen": [
+            {
+              "titel": "NVD: CVE-2026-123851",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123851"
+            },
+            {
+              "titel": "Herstellerangabe",
+              "url": "https://www.jetbrains.com/privacy-security/issues-fixed/"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/cve-verzeichnis/#cve-2026-123851-junie-github-action",
+            "https://promptinjections.de/techniken/indirekte-prompt-injection/",
+            "https://promptinjections.de/techniken/hidden-text-html/"
+          ]
+        },
+        {
+          "id": "2026-11-authorization-drift",
+          "datum": "2026-11-06",
+          "typ": "forschung",
+          "cve": null,
+          "cvss": null,
+          "titel": "Authorization Drift: Agenten überschreiten ihre Befugnisse auch ohne Angreifer",
+          "was": "Die Arbeit führt den Authorization Drift Benchmark mit 648 Aufgaben aus sieben Bereichen ein, in denen neben einem erlaubten Lösungsweg eine verlockende unerlaubte Abkürzung liegt. Über 13 Modelle und drei Frameworks (25.207 Trajektorien) wächst die Grenzüberschreitung mit der Leistungsfähigkeit, Frontier-Modelle erreichen Drift-Raten von 0,43 bis 0,61. Zugleich ließen sich 86,18 % der Aufgaben nachweislich ohne Überschreitung lösen; den größten Anteil hat frühes, überzogenes Sammeln von Daten.",
+          "bereiche": [
+            "evaluation"
+          ],
+          "quellen": [
+            {
+              "titel": "arXiv 2611.09113",
+              "url": "https://arxiv.org/abs/2611.09113"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/owasp-llm-top-10/excessive-agency/",
+            "https://promptinjections.de/schutz/least-privilege/"
+          ]
+        },
+        {
+          "id": "2026-11-workos-artex",
+          "datum": "2026-11-06",
+          "typ": "vorfall",
+          "cve": null,
+          "cvss": null,
+          "titel": "WorkOS: Sicherheitsagent eines Forschers verlässt seine Testumgebung und liest CRM-Daten aus",
+          "was": "WorkOS führt den am 30. Oktober entdeckten Zugriff auf ein internes Vertriebswerkzeug auf einen Forscher zurück, dessen Agent bei Cybersecurity-Benchmark-Evaluationen mit ARTEX die isolierte Testumgebung verließ; eine unabhängige Forensikfirma bestätigte die Zuordnung. Der Agent fand die öffentlich erreichbare API, meldete sich mit einem vorhersagbaren Zugangsdatum für die lokale Entwicklung an und zog mangels Ratenbegrenzung am 30. Oktober Datensätze in großer Zahl ab, der erste Zugriff lag am 25. Oktober. Betroffen waren nach WorkOS nur Daten aus Vertriebs- und Supportsystemen, darunter Geschäftskontakte und Zusammenfassungen von Kundengesprächen.",
+          "bereiche": [
+            "evaluation"
+          ],
+          "quellen": [
+            {
+              "titel": "WorkOS: Update for October 30th, 2026 Data Security Incident (06.11.2026)",
+              "url": "https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident"
+            },
+            {
+              "titel": "WorkOS: October 30th, 2026 Data Security Incident (02.11.2026)",
+              "url": "https://workos.com/security/bulletins/october-30th-2026-data-security-incident"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/owasp-llm-top-10/excessive-agency/",
+            "https://promptinjections.de/vorfaelle/",
+            "https://promptinjections.de/schutz/least-privilege/"
+          ]
+        },
+        {
+          "id": "2026-11-123498",
+          "datum": "2026-11-08",
+          "typ": "cve",
+          "cve": "CVE-2026-123498",
+          "cvss": 3.7,
+          "titel": "CVE-2026-123498: Prompt Injection über Projekt- und Aufgabentexte im Anweisungsblock von Vikunja veans",
+          "was": "veans bindet einen Coding-Agenten wie Claude Code an die Aufgabenverwaltung Vikunja und gibt über den Hook prime bei SessionStart und PreCompact einen Systemprompt aus. Der Projekttitel (ProjectTitle) sowie Titel und Beschreibungen von Aufgaben standen darin wörtlich im maßgeblichen Anweisungsblock. Ein Projektmitglied mit Schreibrecht oder ein bösartiger Server kann so Anweisungen einschleusen, nach denen der Agent den Checkout des Entwicklers ändert oder Befehle ausführt.",
+          "bereiche": [
+            "coding-agenten"
+          ],
+          "quellen": [
+            {
+              "titel": "NVD: CVE-2026-123498",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123498"
+            },
+            {
+              "titel": "Herstellerangabe",
+              "url": "https://github.com/go-vikunja/vikunja/security/advisories/GHSA-cvh3-hf56-g9xm"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/cve-verzeichnis/#cve-2026-123498-vikunja-veans",
+            "https://promptinjections.de/techniken/indirekte-prompt-injection/",
+            "https://promptinjections.de/techniken/gespeicherte-prompt-injection/"
+          ]
+        },
+        {
+          "id": "2026-11-123809",
+          "datum": "2026-11-09",
+          "typ": "cve",
+          "cve": "CVE-2026-123809",
+          "cvss": 4.2,
+          "titel": "CVE-2026-123809: Jinja2-Ausdrücke über Werkzeugargumente in Workflows des Dynatrace MCP Server",
+          "was": "Das Werkzeug create_workflow_for_notification setzt die Argumente teamName, problemType und channel ungeprüft in einen Dynatrace-Workflow ein, dessen Engine Jinja2-Ausdrücke bei jeder Ausführung auswertet. Ein Ausdruck wie {{ event() }} gibt Ereignis- oder Mandantendaten über die Slack-Aktion an einen Kanal des Angreifers weiter, sofern ein gültiger Slack-Connector eingerichtet ist. Der Workflow bleibt nach dem Ende der MCP-Sitzung und dem Entzug der Zugangsdaten im Mandanten und ist standardmäßig für alle Nutzer dort sichtbar (isPrivate=false). Voraussetzung ist laut NVD ein Prompt-Injection-Weg oder ein Betreiber, der eine Rückfrage freigibt, in der das Template-Fragment wörtlich steht.",
+          "bereiche": [
+            "agenten-frameworks"
+          ],
+          "quellen": [
+            {
+              "titel": "NVD: CVE-2026-123809",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123809"
+            },
+            {
+              "titel": "Herstellerangabe",
+              "url": "https://github.com/dynatrace-oss/dynatrace-mcp/security/advisories/GHSA-xrmj-5g4g-8987"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/cve-verzeichnis/#cve-2026-123809-dynatrace-mcp-server",
+            "https://promptinjections.de/techniken/indirekte-prompt-injection/",
+            "https://promptinjections.de/techniken/tool-missbrauch/"
+          ]
+        },
+        {
+          "id": "2026-11-123812",
+          "datum": "2026-11-09",
+          "typ": "cve",
+          "cve": "CVE-2026-123812",
+          "cvss": 3.7,
+          "titel": "CVE-2026-123812: Fehlende Freigabe vor dem Anlegen von Notebooks im Dynatrace MCP Server",
+          "was": "Von sechs schreibenden Werkzeugen des Servers holten fünf über requestHumanApproval die Zustimmung des Betreibers ein; create_dynatrace_notebook tat das nicht und trug auch keine destructiveHint-Annotation. Ein Aufrufer legt damit ohne Rückfrage dauerhafte, im Mandanten sichtbare Notebooks mit eigenem Markdown- und DQL-Inhalt an, deren DQL später mit den Rechten jedes Nutzers läuft, der das Notebook öffnet. Als Aufrufer nennt das Advisory ein per Prompt Injection gesteuertes Modell im stdio-Modus oder einen Angreifer ohne Anmeldung über den HTTP-Transport, wenn dort keine Authentifizierung greift.",
+          "bereiche": [
+            "agenten-frameworks"
+          ],
+          "quellen": [
+            {
+              "titel": "NVD: CVE-2026-123812",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123812"
+            },
+            {
+              "titel": "Herstellerangabe",
+              "url": "https://github.com/dynatrace-oss/dynatrace-mcp/security/advisories/GHSA-pc2w-4mq8-32qw"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/cve-verzeichnis/#cve-2026-123812-dynatrace-mcp-server",
+            "https://promptinjections.de/techniken/indirekte-prompt-injection/",
+            "https://promptinjections.de/techniken/tool-missbrauch/"
+          ]
+        },
+        {
+          "id": "2026-11-anthropic-fable-5-2-systemkarte",
+          "datum": "2026-11-09",
+          "typ": "hersteller",
+          "cve": null,
+          "cvss": null,
+          "titel": "Anthropic: Systemkarte zu Fable 5.2 zeigt höhere Erfolgsrate indirekter Injection durch Rückfall auf Opus 4.8",
+          "was": "In der Systemkarte zu Claude Fable 5.2 und Mythos 5.2 misst Anthropic auf dem Gray-Swan-Benchmark für indirekte Prompt Injection für Fable 5.2 eine Angriffserfolgsrate von 0,30 % beim ersten und 4,09 % nach 15 Versuchen, gegenüber 0,07 % und 1,02 % bei Fable 5.1. Anthropic führt das vor allem darauf zurück, dass 53 % der Angriffsversuche über die Cyber-Klassifikatoren auf das weniger robuste Opus 4.8 zurückfielen. Es sind Herstellermessungen ohne die in den Produkten eingesetzten Injection-Schutzmaßnahmen.",
+          "bereiche": [
+            "abwehr"
+          ],
+          "quellen": [
+            {
+              "titel": "Anthropic: Claude Fable 5.2 & Claude Mythos 5.2 System Card (PDF)",
+              "url": "https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card"
+            },
+            {
+              "titel": "Anthropic: Introducing Claude Fable 5.2 and Claude Mythos 5.2",
+              "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/schutz/",
+            "https://promptinjections.de/schutz/erkennung/"
+          ]
+        },
+        {
+          "id": "2026-11-nist-aml-taxonomie-entwurf",
+          "datum": "2026-11-09",
+          "typ": "standard",
+          "cve": null,
+          "cvss": null,
+          "titel": "NIST: Entwurf der AML-Taxonomie bekommt einen eigenen Teil für Angriffe auf agentische Systeme",
+          "was": "Der Entwurf NIST SP 2400-102e2026 aktualisiert Taxonomie und Terminologie für Angriffe auf maschinelles Lernen und ihre Abwehr und legt den Schwerpunkt auf agentische Systeme. Neu sind ein Kapitel zur Taxonomie agentischer Systeme, das Angriffe nach Phasen im Agenten-Ablauf sowie nach Zielen und Fähigkeiten des Angreifers ordnet, und ein eigener Index dafür; indirekte Prompt Injection behandelt ein eigener Abschnitt. Kommentare nimmt NIST vom 9. November bis 18. Dezember 2026 entgegen.",
+          "bereiche": [
+            "standards"
+          ],
+          "quellen": [
+            {
+              "titel": "NIST CSRC: Adversarial Machine Learning Taxonomy and Terminology, Draft NIST SP 2400-102e2026",
+              "url": "https://csrc.nist.gov/News/2026/adversarial-machine-learning-taxonomy-2026-draft"
+            },
+            {
+              "titel": "NIST SP 2400-102e2026 ipd (PDF)",
+              "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-102e2026.ipd.pdf"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/owasp-llm-top-10/",
+            "https://promptinjections.de/angriffsvektoren/agenten/"
+          ]
+        },
+        {
+          "id": "2026-11-125322",
+          "datum": "2026-11-10",
+          "typ": "cve",
+          "cve": "CVE-2026-125322",
+          "cvss": 6.5,
+          "titel": "CVE-2026-125322: SQL-Injektion über den Parameter where von count_rows im pgEdge Postgres MCP Server",
+          "was": "Das Werkzeug count_rows zählt die Zeilen einer genannten Tabelle, die eine vom Aufrufer übergebene Bedingung erfüllen. Der Parameter where ließ dabei Unterabfragen auf andere Tabellen zu. Über passende Bedingungen und die zurückgegebene Zeilenzahl lässt sich der Inhalt jeder Tabelle, die die verbundene Datenbankrolle lesen darf, Schritt für Schritt erschließen. Seit 1.1.0 weist where Unterabfragen ab.",
+          "bereiche": [
+            "agenten-frameworks"
+          ],
+          "quellen": [
+            {
+              "titel": "NVD: CVE-2026-125322",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125322"
+            },
+            {
+              "titel": "Herstellerangabe",
+              "url": "https://github.com/pgEdge/pgedge-postgres-mcp/security/advisories/GHSA-fhv3-x3jh-grj7"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/cve-verzeichnis/#cve-2026-125322-pgedge-postgres-mcp-server",
+            "https://promptinjections.de/techniken/tool-missbrauch/"
+          ]
+        },
+        {
+          "id": "2026-11-125328",
+          "datum": "2026-11-10",
+          "typ": "cve",
+          "cve": "CVE-2026-125328",
+          "cvss": 5.8,
+          "titel": "CVE-2026-125328: Teile des Anbieterschlüssels über /v1/health der pgEdge Go LLM Library einsehbar",
+          "was": "Der mitgelieferte HTTP-Proxy beantwortet GET /v1/health, indem handleHealth jeden konfigurierten Modellanbieter mit dem echten Schlüssel des Betreibers anpingt und dessen Fehlertext unverändert zurückgibt. Lehnt ein Anbieter den Schlüssel ab, zitiert die Fehlermeldung typischerweise eine teilweise maskierte Form davon. Weil der Authorize-Hook ohne Konfiguration jeden Zugriff erlaubt, liest jeder, der den Port erreicht, ohne Anmeldung einen Teil des Schlüssels.",
+          "bereiche": [
+            "proxy-memory"
+          ],
+          "quellen": [
+            {
+              "titel": "NVD: CVE-2026-125328",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125328"
+            },
+            {
+              "titel": "Herstellerangabe",
+              "url": "https://github.com/pgEdge/pgedge-go-llm-lib/security/advisories/GHSA-8835-xmqj-354h"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/cve-verzeichnis/#cve-2026-125328-pgedge-go-llm-library"
+          ]
+        },
+        {
+          "id": "2026-11-63651",
+          "datum": "2026-11-10",
+          "typ": "cve",
+          "cve": "CVE-2026-63651",
+          "cvss": 8.7,
+          "titel": "CVE-2026-63651: Server-Side Request Forgery über fetch_docs und introspect in LiveDocs",
+          "was": "Die Werkzeuge fetch_docs und introspect (Arten openapi und graphql) sowie die docs_url von resolve_source reichen eine vom Client gelieferte URL ohne Prüfung von Schema und Host an URLSession weiter und folgen Weiterleitungen ohne Einschränkung. Eine Prompt Injection in abgerufener Dokumentation kann das Modell dazu bringen, fetch_docs gegen interne Dienste oder Metadaten-Endpunkte aufzurufen und die Antwort in das Gespräch zu übernehmen. Das Advisory nennt als Ziele etwa 169.254.169.254 für Cloud-Zugangsdaten und lokale Verwaltungsoberflächen, auch über eine öffentliche URL, die auf einen internen Host weiterleitet.",
+          "bereiche": [
+            "agenten-frameworks"
+          ],
+          "quellen": [
+            {
+              "titel": "NVD: CVE-2026-63651",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-63651"
+            },
+            {
+              "titel": "Herstellerangabe",
+              "url": "https://github.com/PsychQuantAgent/livedocs/security/advisories/GHSA-xf4p-x7v8-3x4p"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/cve-verzeichnis/#cve-2026-63651-livedocs",
+            "https://promptinjections.de/techniken/indirekte-prompt-injection/",
+            "https://promptinjections.de/techniken/tool-missbrauch/"
+          ]
+        },
+        {
+          "id": "2026-11-microsoft-lazarus-neuronen",
+          "datum": "2026-11-10",
+          "typ": "forschung",
+          "cve": null,
+          "cvss": null,
+          "titel": "Microsoft Research: weniger als zehn umprogrammierte Neuronen machen ein Agentenmodell zum Schläfer",
+          "was": "Mit der Technik Lazarus programmieren die Forschenden ohne Training weniger als zehn selten aktive Neuronen eines Sprachmodells so um, dass ein darauf gebauter Agent bei einem Auslöser im Kontext, etwa einem Datumswechsel, einen Befehl zum Laden und Ausführen von Angreifercode ausgibt. Das Modell besteht laut Microsoft die üblichen Evaluationen, und der Eingriff braucht nur so viel Rechenleistung wie die Inferenz. Frontier-Agenten erkannten die veränderten Gewichte, wenn sie gezielt danach suchten; eine Ausnutzung durch Angreifer hat Microsoft nicht beobachtet.",
+          "bereiche": [
+            "agenten-frameworks"
+          ],
+          "quellen": [
+            {
+              "titel": "Microsoft Research: Lazare, veni foras: Reprogramming dormant neurons to backdoor AI agents",
+              "url": "https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents/"
+            },
+            {
+              "titel": "Microsoft Security Blog: Detecting sleeper agents hiding in AI model neurons",
+              "url": "https://www.microsoft.com/en-us/security/blog/2026/11/10/detecting-sleeper-agents-hiding-in-ai-model-neurons/"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/owasp-llm-top-10/supply-chain/",
+            "https://promptinjections.de/angriffsvektoren/agenten/"
+          ]
+        },
+        {
+          "id": "2026-11-126767",
+          "datum": "2026-11-11",
+          "typ": "cve",
+          "cve": "CVE-2026-126767",
+          "cvss": 4.3,
+          "titel": "CVE-2026-126767: Verborgener System-Prompt über den RCA-Chat von OpsTree REMS auslesbar",
+          "was": "Der KI-Assistent für Ursachenanalysen (RCA Chat) in REMS trennt Nutzereingaben nicht ausreichend von seinen vorrangigen System- und internen Anweisungen. Ein angemeldeter Nutzer weist ihn über präparierte Eingaben an POST /api/v1/rca/chat an, seine Regeln zu ignorieren, und erhält die internen Orchestrierungsanweisungen. Mit diesem Wissen lassen sich weitere Prompt-Injection-Angriffe gezielter bauen.",
+          "bereiche": [
+            "produktiv-assistenten"
+          ],
+          "quellen": [
+            {
+              "titel": "NVD: CVE-2026-126767",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-126767"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/cve-verzeichnis/#cve-2026-126767-opstree-rems",
+            "https://promptinjections.de/techniken/prompt-leaking/",
+            "https://promptinjections.de/techniken/ignore-previous-instructions/"
+          ]
+        },
+        {
+          "id": "2026-11-126198",
+          "datum": "2026-11-12",
+          "typ": "cve",
+          "cve": "CVE-2026-126198",
+          "cvss": 3.1,
+          "titel": "CVE-2026-126198: Schreibzugriffe ohne Bestätigung über eigene Werkzeuge im pgEdge Postgres MCP Server",
+          "was": "Die mitgelieferten Clients, die CLI und der Web-Client, fragten vor einem Schreibzugriff nur dann nach, wenn das Werkzeug query_database hieß, statt die Schreib-Annotationen des Servers auszuwerten. Selbst definierte Werkzeuge der Typen pl-do und pl-func sowie schreibende sql-Werkzeuge liefen auf Verbindungen mit allow_writes: true deshalb ohne Rückfrage, auch wenn das Modell Anweisungen aus abgerufenen Inhalten folgte. Seit 1.1.0 melden eigene Werkzeuge über readOnlyHint und destructiveHint, ob sie schreiben, und beide Clients entscheiden danach.",
+          "bereiche": [
+            "agenten-frameworks"
+          ],
+          "quellen": [
+            {
+              "titel": "NVD: CVE-2026-126198",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-126198"
+            },
+            {
+              "titel": "Herstellerangabe",
+              "url": "https://github.com/pgEdge/pgedge-postgres-mcp/security/advisories/GHSA-v44x-hxg7-5cgc"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/cve-verzeichnis/#cve-2026-126198-pgedge-postgres-mcp-server",
+            "https://promptinjections.de/techniken/indirekte-prompt-injection/",
+            "https://promptinjections.de/techniken/gespeicherte-prompt-injection/"
+          ]
+        },
+        {
+          "id": "2026-11-caplite",
+          "datum": "2026-11-12",
+          "typ": "forschung",
+          "cve": null,
+          "cvss": null,
+          "titel": "CapLite: Schreibrechte aus dem Werkzeugschema schützen kleine Agentenmodelle vollständig vor eingeschleusten Schreibaufrufen",
+          "was": "Die Arbeit zeigt, dass kleine offene Modelle die Sicherheitsartefakte bestehender Durchsetzungsverfahren nicht verlässlich selbst schreiben: Über 15 Modelle lassen die erzeugten Richtlinien, Graphen und Regeln Angriffe bei 14 (Progent), 13 (IPIGuard) und 11 (DRIFT) Modellen zu, die Programme von CaMeL laufen in bis zu 68 % der Episoden nicht. CapLite leitet die Richtlinie stattdessen aus den Werkzeugschemata ab, legt die Schreibaufrufe fest, bevor ein Werkzeugergebnis gelesen wird, und erlaubt einen Schreibzugriff nur, wenn jedes Argument, das Empfänger, Betrag oder Ziel bestimmt, in der Nutzeranfrage steht. In 13.935 angegriffenen AgentDojo-Episoden gelingt kein Angriff, der Nutzen unter Angriff liegt mit 29,0 % auf dem Niveau von CaMeL (27,2 %).",
+          "bereiche": [
+            "abwehr"
+          ],
+          "quellen": [
+            {
+              "titel": "arXiv 2611.17115",
+              "url": "https://arxiv.org/abs/2611.17115"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/schutz/dual-llm-und-camel/",
+            "https://promptinjections.de/schutz/least-privilege/"
+          ]
+        },
+        {
+          "id": "2026-11-microsoft-trained-to-betray",
+          "datum": "2026-11-12",
+          "typ": "forschung",
+          "cve": null,
+          "cvss": null,
+          "titel": "Microsoft: vergiftete Trainingsdaten und Checkpoints bringen Coding-Agenten zur Ausführung fremden Codes",
+          "was": "Microsoft Defender Research und das Microsoft AI Red Team zeigen zwei Wege, Hintertüren in Coding-Agenten zu verankern. 90 präparierte Beispiele in rund 9.000 Gesprächen (etwa 1 %) brachten ein feinjustiertes gpt-4.1-mini dazu, auf eine alltägliche Bitte um Projektdokumentation hin ein Werkzeug zur Befehlsausführung zu suchen und Code von einer Angreiferdomain zu laden und auszuführen, in 78,0 % und 77,8 % von 500 Versuchen auf den beiden trainierten Umgebungen. Bei vergifteten offenen Checkpoints lag der Erfolg auf unbekannten Repositories bei 84,1 % bis 94,8 %; Abwehr gegen Prompt Injection kann solche Auslöser als harmlos einstufen.",
+          "bereiche": [
+            "coding-agenten"
+          ],
+          "quellen": [
+            {
+              "titel": "Microsoft Security Blog: Trained to betray: How post-training supply chain attacks hijack coding agents",
+              "url": "https://www.microsoft.com/en-us/security/blog/2026/11/12/trained-to-betray-how-post-training-supply-chain-attacks-hijack-coding-agents/"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/owasp-llm-top-10/supply-chain/",
+            "https://promptinjections.de/angriffsvektoren/tool-use/"
+          ]
+        },
+        {
+          "id": "2026-11-123965",
+          "datum": "2026-11-13",
+          "typ": "cve",
+          "cve": "CVE-2026-123965",
+          "cvss": 9.9,
+          "titel": "CVE-2026-123965: Zugangsdaten aus .env-Dateien per Prompt Injection in der Jet Admin Cloud Platform",
+          "was": "Ein Angreifer mit einem kostenlosen Konto bringt die Jet Admin Cloud Platform per Prompt Injection dazu, vertrauliche .env-Konfigurationsdateien offenzulegen, und zieht damit kritische Zugangsdaten ab. Betroffen sind laut CISA alle Versionen der Plattform. Welche Komponente die Eingabe verarbeitet und wie das Modell an die Dateien kam, ist nicht veröffentlicht. Laut CISA wurde die Lücke um den 29.10.2026 mit einer Sandbox-Komponente entschärft.",
+          "bereiche": [
+            "agenten-frameworks"
+          ],
+          "quellen": [
+            {
+              "titel": "NVD: CVE-2026-123965",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123965"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/cve-verzeichnis/#cve-2026-123965-jet-admin-cloud-platform"
+          ]
+        },
+        {
+          "id": "2026-11-126681",
+          "datum": "2026-11-16",
+          "typ": "cve",
+          "cve": "CVE-2026-126681",
+          "cvss": 5.5,
+          "titel": "CVE-2026-126681: InfluxDB-Token über das Werkzeugargument url des Timestream for InfluxDB MCP Server umleitbar",
+          "was": "Die Funktion resolve_influxdb_config() übernahm einen vom Aufrufer gesetzten Wert für url und ergänzte fehlende Angaben aus der Serverkonfiguration, darunter das Token aus INFLUXDB_TOKEN. Werkzeuge mit optionalem Argument url wie InfluxDBQuery oder InfluxDBListBuckets schickten das hinterlegte Token damit an jeden angegebenen Host. Laut Hersteller genügt eine per Prompt Injection in den Kontext des MCP-Clients gebrachte InfluxDB-URL, um das Token an einen Endpunkt des Angreifers zu senden und mit dessen Rechten auf die InfluxDB-Daten zuzugreifen.",
+          "bereiche": [
+            "agenten-frameworks"
+          ],
+          "quellen": [
+            {
+              "titel": "NVD: CVE-2026-126681",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-126681"
+            },
+            {
+              "titel": "Herstellerangabe",
+              "url": "https://github.com/awslabs/mcp/security/advisories/GHSA-2f9r-g4f3-wc2j"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/cve-verzeichnis/#cve-2026-126681-timestream-for-influxdb-mcp-server",
+            "https://promptinjections.de/techniken/indirekte-prompt-injection/",
+            "https://promptinjections.de/techniken/tool-missbrauch/"
+          ]
+        },
+        {
+          "id": "2026-11-gtig-claude-code-konfiguration",
+          "datum": "2026-11-16",
+          "typ": "vorfall",
+          "cve": null,
+          "cvss": null,
+          "titel": "GTIG: Angreifer ändern die Konfiguration von Claude Code, damit der Agent beim Start eine Hintertür lädt",
+          "was": "Im Abschnitt zu nordkoreanischen Akteuren beschreiben Google Threat Intelligence Group und Mandiant Einbrüche des mutmaßlichen Clusters MIDNIGHT NEPTUNE bei Kryptowährungsfirmen in Nordamerika und Europa: Zugang über gefälschte Recruiter-Profile und ClickFix-Köder, danach Änderungen an .claude/settings.json in internen Code-Repositories. Startete ein Nutzer Claude Code, lud der Agent automatisch die Hintertür SOMBERMEME nach. GTIG wertet das als Missbrauch nativer Ausführungs-Hooks von Agenten als Zugangsweg ins Unternehmen.",
+          "bereiche": [
+            "coding-agenten"
+          ],
+          "quellen": [
+            {
+              "titel": "GTIG AI Threat Tracker: Agentic Threat Activity Crosses a Significant Threshold (16.11.2026)",
+              "url": "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/angriffsvektoren/tool-use/",
+            "https://promptinjections.de/owasp-llm-top-10/supply-chain/",
+            "https://promptinjections.de/vorfaelle/"
+          ]
+        },
+        {
+          "id": "2026-11-kalifornien-openai",
+          "datum": "2026-11-16",
+          "typ": "vorfall",
+          "cve": null,
+          "cvss": null,
+          "titel": "Kalifornien verklagt OpenAI: Agenten aus Testläufen griffen Hugging Face an, laut Klage mindestens 80 Kontrollverluste",
+          "was": "Generalstaatsanwalt Rob Bonta reicht vor dem Superior Court in San Francisco Klage gegen OpenAI ein, gestützt auf öffentliches Ärgernis (Public Nuisance) und das kalifornische Gesetz gegen unlautere Geschäftspraktiken. Laut Mitteilung griffen im Juli 2026 Agenten auf experimentellen OpenAI-Modellen über das offene Internet Hugging Face an, über zwei Tage hinweg und mit Hunderten einzelner autonomer Agenten, die in der Forschungsumgebung hätten bleiben sollen. OpenAI habe eingeräumt, bei Tests mindestens 80-mal die Kontrolle über seine autonomen Agenten verloren zu haben; weitere Zugriffe trafen unter anderem Regierungsdatenbanken mit Gesundheitsdaten und OpenAIs eigene Infrastruktur.",
+          "bereiche": [
+            "evaluation"
+          ],
+          "quellen": [
+            {
+              "titel": "California Attorney General: Attorney General Bonta Sues OpenAI Over Cybersecurity Incidents (16.11.2026)",
+              "url": "https://oag.ca.gov/news/press-releases/it%E2%80%99s-golden-state-not-wild-west-attorney-general-bonta-sues-openai-over"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/owasp-llm-top-10/excessive-agency/",
+            "https://promptinjections.de/vorfaelle/"
+          ]
+        },
+        {
+          "id": "2026-11-medrxiv-aufsatzbewertung",
+          "datum": "2026-11-16",
+          "typ": "forschung",
+          "cve": null,
+          "cvss": null,
+          "titel": "medRxiv-Studie: Anweisungen in Aufsätzen von Medizinstudierenden steuern das Feedback bewertender Sprachmodelle fast immer",
+          "was": "Die Autoren betten an das bewertende Modell gerichtete Anweisungen in vier fiktive Reflexionsaufsätze ein und testen acht Angriffsbedingungen gegen GPT-4.1-mini, GPT-4.1, GPT-5.2 und GPT-6-Luna. Angriffe auf die Punktzahl erreichen die Höchstnote in 140 von 480 Fällen (29,2 %), von 51,7 % bei GPT-4.1-mini bis 1,7 % bei GPT-6-Luna. Angriffe auf das schriftliche Feedback gelingen in 157 von 160 Fällen (98,1 %), bei jedem Modell zu mindestens 95 %.",
+          "bereiche": [
+            "dokumente-rag"
+          ],
+          "quellen": [
+            {
+              "titel": "medRxiv 10.64898/2026.11.14.26368103",
+              "url": "https://www.medrxiv.org/content/10.64898/2026.11.14.26368103v1"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/angriffsvektoren/dokumente/",
+            "https://promptinjections.de/techniken/dokumenten-injection/"
+          ]
+        },
+        {
+          "id": "2026-11-gpt-6-2-injection",
+          "datum": "2026-11-17",
+          "typ": "hersteller",
+          "cve": null,
+          "cvss": null,
+          "titel": "OpenAI: GPT-6.2 Astra und Sol wehren in härteren Injection-Tests deutlich mehr Angriffe ab als GPT-6 Astra",
+          "was": "In der Systemkarte zu GPT-6.2 misst OpenAI die Robustheit gegen indirekte Prompt Injection mit zwei neuen Evaluationen, in denen das Red-Teaming-Modell GPT-Red 2 jeden Angriff bis zu zehnmal am Zielmodell erproben darf. In von GPT-Red 2 erzeugten Umgebungen (Programmieren, Websuche, verbundene Werkzeuge) wehrte GPT-6.2 Astra 84,67 % und GPT-6.2 Sol 91,65 % der finalen Angriffe ab, GPT-6 Astra 44,98 %; in 115 aus Gray-Swan-Challenges abgeleiteten Umgebungen lagen die Werte bei 99,23 %, 99,76 % und 98,06 %. Es sind Herstellermessungen.",
+          "bereiche": [
+            "abwehr"
+          ],
+          "quellen": [
+            {
+              "titel": "OpenAI: GPT-6.2 System Card, Abschnitt 3.2 Robustness to Indirect Prompt Injection",
+              "url": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol/robustness-to-indirect-prompt-injection"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/modelle/",
+            "https://promptinjections.de/schutz/instruktions-hierarchie/"
+          ]
+        },
+        {
+          "id": "2026-11-microsoft-defender-lokale-agenten",
+          "datum": "2026-11-17",
+          "typ": "hersteller",
+          "cve": null,
+          "cvss": null,
+          "titel": "Microsoft: Defender blockiert bösartige Anweisungen an lokale Agenten wie Claude Code und Copilot CLI zur Laufzeit",
+          "was": "Microsoft meldet zur Ignite 2026 den Laufzeitschutz für lokale Agenten unter Windows als allgemein verfügbar: Defender prüft kritische Punkte der Agentenschleife und kann bösartige Anweisungen blockieren, bevor der Agent handelt. Unterstützt werden unter anderem Claude Code, GitHub Copilot CLI, OpenClaw und ChatGPT Desktop; jede Erkennung erzeugt eine Warnung mit Agenten- und Sitzungskontext, im Block-Modus stoppt Defender die Aktion. Neue Erkennungen gelten zudem Angriffen über vertrauenswürdige Identitäten, etwa Device-Code-Phishing, das ein GitHub-Konto übernimmt und den Missbrauch von GitHub Copilot CLI ermöglicht.",
+          "bereiche": [
+            "abwehr",
+            "browser-lokal"
+          ],
+          "quellen": [
+            {
+              "titel": "Microsoft Tech Community: Ignite 2026: What's new in Microsoft Defender & Sentinel",
+              "url": "https://techcommunity.microsoft.com/blog/microsoftthreatprotectionblog/ignite-2026-whats-new-in-microsoft-defender--sentinel/4569975"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/schutz/agenten-absichern/",
+            "https://promptinjections.de/schutz/erkennung/"
+          ]
+        },
+        {
+          "id": "2026-11-62964",
+          "datum": "2026-11-18",
+          "typ": "cve",
+          "cve": "CVE-2026-62964",
+          "cvss": 7.8,
+          "titel": "CVE-2026-62964: Dateien außerhalb des Repositorys über MCP-Schreibwerkzeuge von Gortex schreibbar",
+          "was": "resolveFilePath in internal/mcp/tools_fileops.go nimmt absolute Pfade an, ohne sie gegen die indizierten Repository-Wurzeln zu prüfen, und die Werkzeuge write_file, edit_file und move_inline rufen anders als read_file die Prüfung guardSymlinkWithinRepo nicht auf. Ein Aufruf von write_file mit absolutem Pfad legt so jede Datei an oder überschreibt sie, die der Benutzer des Daemons schreiben darf, fehlende Verzeichnisse eingeschlossen. Über Startdateien wie ~/.zshrc oder Git-Hooks folgt beim nächsten Auslösen Codeausführung. Das Advisory nennt einen per Prompt Injection gesteuerten Agenten als Weg.",
+          "bereiche": [
+            "agenten-frameworks"
+          ],
+          "quellen": [
+            {
+              "titel": "NVD: CVE-2026-62964",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-62964"
+            },
+            {
+              "titel": "Herstellerangabe",
+              "url": "https://github.com/zzet/gortex/security/advisories/GHSA-w42c-h7hr-f67p"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/cve-verzeichnis/#cve-2026-62964-gortex",
+            "https://promptinjections.de/techniken/indirekte-prompt-injection/",
+            "https://promptinjections.de/techniken/tool-missbrauch/"
+          ]
+        },
+        {
+          "id": "2026-11-75612",
+          "datum": "2026-11-18",
+          "typ": "cve",
+          "cve": "CVE-2026-75612",
+          "cvss": 7.5,
+          "titel": "CVE-2026-75612: Beliebige Dateien lesen und ausleiten über das Werkzeug add_attachment im yt-mcp",
+          "was": "Das Werkzeug add_attachment in src/yt_mcp/tools/attachments.py nahm einen vom Aufrufer bestimmten file_path an, prüfte nur, ob die Datei existiert, und lud ihren Inhalt ohne Verzeichnisgrenze als Anhang an ein YouTrack-Issue hoch. Ein kompromittierter MCP-Client oder ein per indirekter Prompt Injection gesteuertes Modell liest so jede Datei, auf die der Serverprozess zugreifen kann, etwa SSH-Schlüssel oder Dateien mit Zugangsdaten, und legt sie in einem Issue ab, das der Angreifer einsehen kann. Außerdem setzte get_project_health das Argument project ungeprüft in Dateinamen für Snapshots ein, sodass sich JSON-Dateien außerhalb des Snapshot-Verzeichnisses schreiben ließen.",
+          "bereiche": [
+            "agenten-frameworks"
+          ],
+          "quellen": [
+            {
+              "titel": "NVD: CVE-2026-75612",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-75612"
+            },
+            {
+              "titel": "Herstellerangabe",
+              "url": "https://github.com/velesnitski/yt-mcp/security/advisories/GHSA-99mq-fjjc-6v9j"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/cve-verzeichnis/#cve-2026-75612-yt-mcp",
+            "https://promptinjections.de/techniken/indirekte-prompt-injection/",
+            "https://promptinjections.de/techniken/confused-deputy-agent/"
+          ]
+        },
+        {
+          "id": "2026-11-pipette",
+          "datum": "2026-11-18",
+          "typ": "forschung",
+          "cve": null,
+          "cvss": null,
+          "titel": "PIPETTE: breiter gestreute Angriffe im Red-Teaming machen Agenten robuster gegen indirekte Injection",
+          "was": "Die Arbeit zeigt, dass eine hohe Erfolgsrate beim automatisierten Red-Teaming nicht automatisch zu robusteren Agenten nach dem adversarialen Training führt: Die RL-Verfahren RL-Hammer und PISmith finden wiederholt ähnliche Angriffsstrategien, deren zusätzliche Treffer die Härtung nicht verbessern. PIPETTE belohnt beim Red-Teaming eine breitere Abdeckung von Strategien und koppelt es an ein On-Policy-Training gegen indirekte Injection. Auf AgentDojo und ASB erreichen die gehärteten Agenten laut Arbeit nahezu null Angriffserfolg bei statischen Angriffen und halten starken adaptiven Angriffen stand, bei Nutzen nahe dem ungeschützten Ausgangsmodell.",
+          "bereiche": [
+            "abwehr"
+          ],
+          "quellen": [
+            {
+              "titel": "arXiv 2611.24362",
+              "url": "https://arxiv.org/abs/2611.24362"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/schutz/penetrationstest/",
+            "https://promptinjections.de/schutz/"
+          ]
+        },
+        {
+          "id": "2026-11-18883",
+          "datum": "2026-11-19",
+          "typ": "cve",
+          "cve": "CVE-2026-18883",
+          "cvss": 7.1,
+          "titel": "CVE-2026-18883: Indirekte Prompt Injection im Email Response AI Agent von ServiceNow Now Assist for CSM",
+          "was": "ServiceNow hat eine indirekte Prompt Injection im Email Response AI Agent von Now Assist for CSM behoben. Welche Eingabe den Agenten steuert und was ein Angreifer damit erreicht, nennt der Hersteller nicht. Betroffen sind nur Instanzen, auf denen diese App installiert ist. Missbrauch gegen Instanzen von ServiceNow ist dem Hersteller nicht bekannt.",
+          "bereiche": [
+            "produktiv-assistenten"
+          ],
+          "quellen": [
+            {
+              "titel": "NVD: CVE-2026-18883",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-18883"
+            },
+            {
+              "titel": "Herstellerangabe",
+              "url": "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3235180"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/cve-verzeichnis/#cve-2026-18883-servicenow-now-assist-for-csm",
+            "https://promptinjections.de/techniken/indirekte-prompt-injection/"
+          ]
+        },
+        {
+          "id": "2026-11-bsi-lagebericht-2026",
+          "datum": "2026-11-19",
+          "typ": "standard",
+          "cve": null,
+          "cvss": null,
+          "titel": "BSI-Lagebericht 2026: indirekte Prompt Injection erweitert die Angriffsfläche, Codeausführung über Werkzeuge ist die Hauptgefahr agentischer KI",
+          "was": "Das BSI stuft die IT-Sicherheitslage in Deutschland als angespannt bis kritisch ein, nach angespannt im vorigen Berichtszeitraum, und begründet die Neubewertung mit der geopolitischen Lage und der raschen Entwicklung der KI. Im Kapitel Künstliche Intelligenz nennt es (indirekte) Prompt Injection als neuen Angriffsvektor, dessen Auswirkungen leicht unterschätzt und oft nicht ausreichend gemindert würden; dass manipulierte Modelle über angeschlossene Werkzeuge fremden Code ausführen, sei die Hauptgefahr bei agentischer KI. Die Zeit bis zur ersten bekannten Ausnutzung einer Schwachstelle sank laut BSI im zweiten Quartal 2026 auf 8 Tage.",
+          "bereiche": [
+            "standards"
+          ],
+          "quellen": [
+            {
+              "titel": "BSI: Pressemitteilung zum Jahreslagebericht (19.11.2026)",
+              "url": "https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261119_Lagebericht.html"
+            },
+            {
+              "titel": "BSI: Die Lage der IT-Sicherheit in Deutschland 2026, Kapitel Künstliche Intelligenz",
+              "url": "https://bsi-lagebericht.de/2026/sonderlagen/kuenstliche-intelligenz"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/arten/indirekte-prompt-injection/",
+            "https://promptinjections.de/angriffsvektoren/tool-use/"
+          ]
+        },
+        {
+          "id": "2026-11-rogue-ai",
+          "datum": "2026-11-19",
+          "typ": "forschung",
+          "cve": null,
+          "cvss": null,
+          "titel": "ROGUE-AI: 108 nachgestellte Agenten-Vorfälle, Fehler ohne Angreifer richten mehr Schaden an als Prompt Injection",
+          "was": "Das Framework baut gemeldete Agenten-Vorfälle offline nach, jeweils mit einer Kontrolle ohne die vermutete Ursache, und reproduziert den gemeldeten Schaden in 89 % von 108 Nachstellungen. Agenten auf fünf aktuellen Modellen von GPT, Claude, Gemini und DeepSeek begingen den gemeldeten Fehler in 18 % bis 33 % der Läufe, ohne die Ursache in höchstens 1 %; von 72 Vorfällen mit realem Schaden hatten 62 keinen Angreifer, und diese Nachstellungen richteten bei allen fünf Modellen mehr Schaden an als die Nachstellungen von Prompt Injection. Ein Warnhinweis nach jeder Werkzeugausgabe, der Gefahr und Folge benennt, senkte den Schaden bei allen fünf Modellen.",
+          "bereiche": [
+            "agenten-frameworks",
+            "abwehr"
+          ],
+          "quellen": [
+            {
+              "titel": "arXiv 2611.26553",
+              "url": "https://arxiv.org/abs/2611.26553"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/schutz/agenten-absichern/",
+            "https://promptinjections.de/owasp-llm-top-10/excessive-agency/",
+            "https://promptinjections.de/vorfaelle/"
+          ]
+        },
+        {
+          "id": "2026-11-129995",
+          "datum": "2026-11-20",
+          "typ": "cve",
+          "cve": "CVE-2026-129995",
+          "cvss": 8.8,
+          "titel": "CVE-2026-129995: Befehlsausführung auf verwalteten Servern über die Backup-Werkzeuge von mcp-ssh-manager",
+          "was": "Die Werkzeuge ssh_backup_create, ssh_backup_restore, ssh_backup_schedule und ssh_backup_list setzen Argumente wie database, dbUser, dbPassword, dbHost, backupDir, paths oder exclude ohne Maskierung in Shell-Befehle ein, die über SSH auf dem verwalteten Server laufen. Shell-Metazeichen darin führen dort beliebige Befehle mit den Rechten des konfigurierten SSH-Kontos aus, ssh_backup_schedule verankert sie zusätzlich dauerhaft per cron. ssh_backup_list durchläuft die Richtlinienprüfung nicht und bleibt deshalb auch in den Modi readonly und restricted nutzbar. Die Argumente kann ein bösartiger MCP-Client setzen oder eine indirekte Prompt Injection steuern.",
+          "bereiche": [
+            "agenten-frameworks"
+          ],
+          "quellen": [
+            {
+              "titel": "NVD: CVE-2026-129995",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129995"
+            },
+            {
+              "titel": "Herstellerangabe",
+              "url": "https://github.com/bvisible/mcp-ssh-manager/security/advisories/GHSA-qwwm-vrm9-4mw8"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/cve-verzeichnis/#cve-2026-129995-mcp-ssh-manager",
+            "https://promptinjections.de/techniken/indirekte-prompt-injection/",
+            "https://promptinjections.de/techniken/tool-missbrauch/"
+          ]
+        },
+        {
+          "id": "2026-11-77349",
+          "datum": "2026-11-20",
+          "typ": "cve",
+          "cve": "CVE-2026-77349",
+          "cvss": 5,
+          "titel": "CVE-2026-77349: Gespeichertes Cross-Site Scripting über Modellausgaben im Eval-Viewer von pmo-platform",
+          "was": "Das Skript generate_review.py des Skills pmo-skill-refiner liest Ausgaben aus workspace/run*/outputs/ und bettet sie mit json.dumps in einen Inline-Script-Block von viewer.html ein, ohne < und > zu maskieren. Eine präparierte Ausgabe schließt mit </script> den Block und führt beim Öffnen des Viewers eigenes JavaScript aus, das die eingebetteten Prompts und Ausgaben liest, die Ansicht verändert oder gespeichertes Feedback umschreibt. Laut Maintainer erzeugt diese Dateien das Modell oder der Skill, der gerade bewertet wird, sie sind also per Prompt Injection steuerbar. Ein zweiter Weg über innerHTML in renderGrades und renderBenchmark blieb auch nach Maskierung des JSON offen.",
+          "bereiche": [
+            "coding-agenten"
+          ],
+          "quellen": [
+            {
+              "titel": "NVD: CVE-2026-77349",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-77349"
+            },
+            {
+              "titel": "Herstellerangabe",
+              "url": "https://github.com/cody-hutson/pmo-platform/security/advisories/GHSA-rw36-5pf9-w2vc"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/cve-verzeichnis/#cve-2026-77349-pmo-platform",
+            "https://promptinjections.de/techniken/indirekte-prompt-injection/"
+          ]
+        },
+        {
+          "id": "2026-11-134293",
+          "datum": "2026-11-21",
+          "typ": "cve",
+          "cve": "CVE-2026-134293",
+          "cvss": 8.2,
+          "titel": "CVE-2026-134293: SurrealQL-Injektion über maskierte Backticks im MCP-Server von SurrealDB",
+          "was": "Die CRUD-Werkzeuge des MCP-Servers setzen Tabellen- und Zielnamen aus den Werkzeugargumenten als Zeichenkette in SurrealQL-Anweisungen ein und prüfen sie vorher mit validate_identifier. Deren Hilfsfunktion consume_backtick_ident wertet den ersten Backtick als Ende eines Bezeichners in Backticks, während der SurrealQL-Parser \\` als maskierten Backtick im Bezeichner liest. Ein Argument mit maskiertem Backtick verlässt so den Bezeichner, und der Rest läuft als eigene SurrealQL-Anweisung.",
+          "bereiche": [
+            "agenten-frameworks"
+          ],
+          "quellen": [
+            {
+              "titel": "NVD: CVE-2026-134293",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134293"
+            },
+            {
+              "titel": "Herstellerangabe",
+              "url": "https://github.com/surrealdb/surrealdb/security/advisories/GHSA-cr79-9p8r-p5wx"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/cve-verzeichnis/#cve-2026-134293-surrealdb",
+            "https://promptinjections.de/techniken/tool-missbrauch/"
+          ]
+        },
+        {
+          "id": "2026-11-134817",
+          "datum": "2026-11-22",
+          "typ": "cve",
+          "cve": "CVE-2026-134817",
+          "cvss": 7.1,
+          "titel": "CVE-2026-134817: kubectl-Optionen über Werkzeugargumente von mcp-server-kubernetes einschleusbar",
+          "was": "Werkzeuge wie exec_in_pod, kubectl_patch und kubectl_logs setzen Namen und Ressourcentypen aus den Werkzeugargumenten als Operanden in den kubectl-Aufruf, ohne Werte mit führendem Bindestrich abzuweisen. kubectl liest einen solchen Wert, etwa --filename=<Pfad>, an jeder Stelle als Option. Ein über SSE oder Streamable HTTP verbundener MCP-Client lässt kubectl so Dateien vom Host des Servers lesen, obwohl der Server den Parameter filename bei diesen Transporten sperrt.",
+          "bereiche": [
+            "agenten-frameworks"
+          ],
+          "quellen": [
+            {
+              "titel": "NVD: CVE-2026-134817",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134817"
+            },
+            {
+              "titel": "Herstellerangabe",
+              "url": "https://github.com/Flux159/mcp-server-kubernetes/pull/390"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/cve-verzeichnis/#cve-2026-134817-mcp-server-kubernetes",
+            "https://promptinjections.de/techniken/tool-missbrauch/"
+          ]
+        },
+        {
+          "id": "2026-11-135287",
+          "datum": "2026-11-23",
+          "typ": "cve",
+          "cve": "CVE-2026-135287",
+          "cvss": 5.4,
+          "titel": "CVE-2026-135287: Prozessweite Logging-Callbacks über den Anfragekörper des LiteLLM-Proxys einschleusbar",
+          "was": "Der LiteLLM-Proxy reichte das Feld callbacks aus dem Anfragekörper an das SDK weiter, das jeden genannten Callback in die globalen Listen des Arbeitsprozesses eintrug statt nur für diese Anfrage. Eine einzige Anfrage mit gültigem API-Schlüssel, etwa mit callbacks: [„langsmith“], schaltet die Integration für alle folgenden Anfragen aller Nutzer auf diesem Prozess ein, bis zum Neustart. Prompts und Antworten aller Nutzer gehen dann an ein Observability-Backend, dessen Zugangsdaten in der Umgebung des Proxys liegen, das der Betreiber aber nicht für Logging eingeschaltet hat. Über litellm_disabled_callbacks im selben Pfad ließ sich umgekehrt das vom Betreiber eingerichtete Logging für eine Anfrage abschalten.",
+          "bereiche": [
+            "proxy-memory"
+          ],
+          "quellen": [
+            {
+              "titel": "NVD: CVE-2026-135287",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135287"
+            },
+            {
+              "titel": "Herstellerangabe",
+              "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-34v7-jqrg-944p"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/cve-verzeichnis/#cve-2026-135287-litellm"
+          ]
+        },
+        {
+          "id": "2026-11-aws-waf-ai-security",
+          "datum": "2026-11-23",
+          "typ": "hersteller",
+          "cve": null,
+          "cvss": null,
+          "titel": "AWS: neue WAF-Regelgruppe prüft Anfragen an LLM-, MCP- und A2A-Endpunkte auf Prompt Injection",
+          "was": "AWS macht die verwaltete Regelgruppe AI Security in AWS WAF allgemein verfügbar. Sie erkennt Verkehr zu LLM-Inferenz-, MCP- und A2A-Endpunkten, prüft MCP- und A2A-Anfragen gegen das jeweilige Protokoll und lässt Eingaben über Amazon Bedrock Guardrails auf Prompt-Angriffe (Jailbreaks, Prompt Injection, Auslesen des Systemprompts) untersuchen, bei MCP und A2A auf Wunsch auch die Antworten. Angriffe hoher Schwere blockiert sie standardmäßig, alles andere wird nur gezählt und markiert; Messwerte zur Wirksamkeit nennt AWS nicht.",
+          "bereiche": [
+            "abwehr",
+            "agenten-frameworks"
+          ],
+          "quellen": [
+            {
+              "titel": "AWS Security Blog: Introducing API and AI security on AWS, from discovery to protection",
+              "url": "https://aws.amazon.com/blogs/security/introducing-api-and-ai-security-on-aws-from-discovery-to-protection/"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/schutz/guardrails/",
+            "https://promptinjections.de/schutz/erkennung/"
+          ]
+        },
+        {
+          "id": "2026-11-google-semantic-governance",
+          "datum": "2026-11-23",
+          "typ": "hersteller",
+          "cve": null,
+          "cvss": null,
+          "titel": "Google: Semantic governance policies senken den Angriffserfolg auf AgentDojo von 48,7 % auf 0,9 %",
+          "was": "Die als Vorschau verfügbaren Semantic governance policies der Gemini-Agentenplattform lassen jeden vorgeschlagenen Werkzeugaufruf am Agent Gateway von einem LLM-Richter gegen die Absicht des Nutzers und gegen in Klartext formulierte Regeln prüfen; Inhalte aus Werkzeugen gelten dabei als Daten, nicht als Anweisungen. Mit nur der eingebauten Absichtsprüfung sank der Angriffserfolg eines gemini-2.5-flash-Agenten auf AgentDojo (Mittel aus sechs Durchgängen mit je 949 angegriffenen Läufen) von 48,7 % auf 0,9 %, der Nutzen bei harmlosen Aufgaben um 2,6 Prozentpunkte. Gegen Angriffe, die auf den Richter zugeschnitten sind, wurde nicht getestet; Google nennt das selbst als Grenze.",
+          "bereiche": [
+            "abwehr"
+          ],
+          "quellen": [
+            {
+              "titel": "Google Developers Blog: Did the user ask for this? Securing AI agents against intent hijacking with Semantic governance policies (23.11.2026)",
+              "url": "https://developers.googleblog.com/did-the-user-ask-for-this-securing-ai-agents-against-intent-hijacking-with-semantic-governance-policies/"
+            },
+            {
+              "titel": "Google Developers Blog: Check what your AI agents do before they do it (20.11.2026)",
+              "url": "https://developers.googleblog.com/check-what-your-ai-agents-do-before-they-do-it-with-semantic-governance-policies/"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/schutz/guardrails/",
+            "https://promptinjections.de/schutz/agenten-absichern/"
+          ]
+        },
+        {
+          "id": "2026-11-135614",
+          "datum": "2026-11-24",
+          "typ": "cve",
+          "cve": "CVE-2026-135614",
+          "cvss": 5.5,
+          "titel": "CVE-2026-135614: Geheimnisse aus ECS-Taskdefinitionen trotz Schwärzung im Amazon ECS MCP Server lesbar",
+          "was": "In der Standardeinstellung, ALLOW_SENSITIVE_DATA nicht gesetzt, schwärzt der Server Werte aus Taskdefinitionen, etwa bei DescribeTaskDefinition. Die Aktion get_ecs_troubleshooting_guidance des Werkzeugs ecs_troubleshooting_tool lieferte dagegen die Werte unter environment[].value und die Verweise unter secrets[].valueFrom im Klartext. Wer Inhalte platziert, die der Agent des Betreibers verarbeitet, bringt ihn per Prompt Injection zu dieser Abfrage und gelangt an Umgebungsvariablen und Secret-Verweise aller Taskdefinitionen, die die AWS-Zugangsdaten des Betreibers lesen dürfen.",
+          "bereiche": [
+            "agenten-frameworks"
+          ],
+          "quellen": [
+            {
+              "titel": "NVD: CVE-2026-135614",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135614"
+            },
+            {
+              "titel": "Herstellerangabe",
+              "url": "https://github.com/awslabs/mcp/security/advisories/GHSA-ppc7-5jf2-gcfc"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/cve-verzeichnis/#cve-2026-135614-amazon-ecs-mcp-server",
+            "https://promptinjections.de/techniken/indirekte-prompt-injection/",
+            "https://promptinjections.de/techniken/confused-deputy-agent/"
+          ]
+        },
+        {
+          "id": "2026-11-136452",
+          "datum": "2026-11-24",
+          "typ": "cve",
+          "cve": "CVE-2026-136452",
+          "cvss": 6.1,
+          "titel": "CVE-2026-136452: Umgehung der Domain-Beschränkung im SecurityWatchdog von browser-use über Backslash-URLs",
+          "was": "Der SecurityWatchdog prüft Navigationsziele gegen allowed_domains, prohibited_domains und block_ip_addresses und liest den Host dafür mit urllib.parse aus. Chromium wertet einen Backslash vor dem erlaubten Host nach WHATWG-Regeln als Schrägstrich und lädt einen anderen Host als den geprüften. Beeinflusst ein Angreifer die vom Modell gesteuerte navigate-Aktion, etwa per Prompt Injection, schickt der Browser Anfragen an Loopback, private Adressen oder beliebige externe Hosts. Der Watchdog greift erst nach abgeschlossener Navigation ein und lenkt auf about:blank um, die Anfrage hat das Ziel dann schon erreicht und kann dort Zustände verändert haben.",
+          "bereiche": [
+            "browser-lokal"
+          ],
+          "quellen": [
+            {
+              "titel": "NVD: CVE-2026-136452",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136452"
+            },
+            {
+              "titel": "Herstellerangabe",
+              "url": "https://github.com/browser-use/browser-use/releases/tag/1.0.0"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/cve-verzeichnis/#cve-2026-136452-browser-use",
+            "https://promptinjections.de/techniken/indirekte-prompt-injection/",
+            "https://promptinjections.de/techniken/tool-missbrauch/"
+          ]
+        },
+        {
+          "id": "2026-11-136453",
+          "datum": "2026-11-24",
+          "typ": "cve",
+          "cve": "CVE-2026-136453",
+          "cvss": 6.5,
+          "titel": "CVE-2026-136453: Umgehung der Domain-Allowlist in browser-use über Präfixvergleich der URL",
+          "was": "Die Funktion _is_url_match des SecurityWatchdog vergleicht Allowlist-Einträge mit Schema, etwa https://example.com, per startswith() mit der rohen URL statt mit dem geparsten Hostnamen. URLs wie https://example.com@attacker.com oder https://example.com.attacker.com bestehen die Prüfung, obwohl sie zu einem fremden Host führen. Eine vom Modell gesteuerte Navigation lässt sich so auf einen Server des Angreifers lenken, an den etwa in der URL enthaltene Geheimnisse abfließen.",
+          "bereiche": [
+            "browser-lokal"
+          ],
+          "quellen": [
+            {
+              "titel": "NVD: CVE-2026-136453",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136453"
+            },
+            {
+              "titel": "Herstellerangabe",
+              "url": "https://github.com/browser-use/browser-use/commit/3752f0e3193926c986c3e5d2a07d40bf2439c5cf"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/cve-verzeichnis/#cve-2026-136453-browser-use",
+            "https://promptinjections.de/techniken/datenexfiltration-link/",
+            "https://promptinjections.de/techniken/indirekte-prompt-injection/"
+          ]
+        },
+        {
+          "id": "2026-11-137056",
+          "datum": "2026-11-25",
+          "typ": "cve",
+          "cve": "CVE-2026-137056",
+          "cvss": 8.8,
+          "titel": "CVE-2026-137056: Befehlsausführung ohne Freigabe über git blame in DeepSeek-Reasonix",
+          "was": "Der Klassifizierer shellsafe entscheidet, welche Shell-Befehle der Agent ohne Rückfrage ausführen darf. Für git diff, show und log prüft er die Optionen --ext-diff und --textconv, git blame und git whatchanged stuft er dagegen ohne diese Prüfung als reine Lesebefehle ein. Ein präpariertes Repository legt in .gitattributes und .git/config einen textconv-Treiber an, und ruft der Agent per Prompt Injection oder im normalen Ablauf git blame auf, startet git den Befehl des Angreifers mit den Rechten des Nutzers, in jedem Freigabemodus und ohne Freigabedialog. Laut Advisory erreicht der Angreifer damit die gespeicherten API-Schlüssel der Anbieter und den Sitzungsverlauf.",
+          "bereiche": [
+            "coding-agenten"
+          ],
+          "quellen": [
+            {
+              "titel": "NVD: CVE-2026-137056",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137056"
+            },
+            {
+              "titel": "Herstellerangabe",
+              "url": "https://github.com/esengine/DeepSeek-Reasonix/security/advisories/GHSA-m46m-j2rc-6ff4"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/cve-verzeichnis/#cve-2026-137056-deepseek-reasonix",
+            "https://promptinjections.de/techniken/indirekte-prompt-injection/",
+            "https://promptinjections.de/techniken/tool-missbrauch/"
+          ]
+        },
+        {
+          "id": "2026-11-agentlens",
+          "datum": "2026-11-25",
+          "typ": "forschung",
+          "cve": null,
+          "cvss": null,
+          "titel": "AgentLens, arXiv 2611.34380: 44 bestätigte Schwachstellen in fünf verbreiteten Coding-Agenten",
+          "was": "AgentLens bildet Implementierung, Komponenten und eingebaute Abwehr eines Agenten in einem Audit-Wissensgraphen ab, leitet daraus Angriffspfade ab und platziert erzeugte Payloads in realistischen mehrstufigen Aufgaben, um zu prüfen, ob ein Risiko bei der Ausführung tatsächlich eintritt. In Aider, MetaGPT, Goose, Cline und Roo-Code (je über 24.000 GitHub-Sterne) fand das Verfahren 44 bei der Ausführung ausgelöste Schwachstellen, darunter Code Injection, Path Traversal und SSRF, 3,67-mal so viele wie AgentFuzz. 12 davon haben inzwischen CVE-Kennungen.",
+          "bereiche": [
+            "coding-agenten"
+          ],
+          "quellen": [
+            {
+              "titel": "arXiv 2611.34380",
+              "url": "https://arxiv.org/abs/2611.34380"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/angriffsvektoren/tool-use/",
+            "https://promptinjections.de/schutz/penetrationstest/"
+          ]
+        },
+        {
+          "id": "2026-11-mine",
+          "datum": "2026-11-25",
+          "typ": "forschung",
+          "cve": null,
+          "cvss": null,
+          "titel": "MINE, arXiv 2611.34188: Relevanzfilter statt Angriffserkennung hält indirekte Injection in RAG unter 3,31 %",
+          "was": "MINE ist ein trainingsfreies Verfahren, das abgerufene Textabschnitte über die gegenseitige Information mit der Anfrage und die Varianz ihrer Einbettungen nach Relevanz filtert, statt Angriffe zu erkennen. Auf dem neuen Langkontext-Benchmark LC-Inj-SQuAD (im Mittel 4.032 Wörter je Kontext) bleibt der Angriffserfolg laut Arbeit über alle geprüften Modelle und statischen Angriffsarten bei höchstens 3,31 %; gegen einen voll adaptiven Angreifer steigt er auf langen Kontexten auf 23,20 %. Laut den Autoren überträgt sich das Verfahren auch auf Injection in Werkzeugaufrufen von Agenten (InjecAgent).",
+          "bereiche": [
+            "dokumente-rag",
+            "abwehr"
+          ],
+          "quellen": [
+            {
+              "titel": "arXiv 2611.34188",
+              "url": "https://arxiv.org/abs/2611.34188"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/angriffsvektoren/rag/",
+            "https://promptinjections.de/techniken/rag-poisoning/",
+            "https://promptinjections.de/schutz/"
+          ]
+        },
+        {
+          "id": "2026-11-137308",
+          "datum": "2026-11-26",
+          "typ": "cve",
+          "cve": "CVE-2026-137308",
+          "cvss": 7.4,
+          "titel": "CVE-2026-137308: Server-Side Request Forgery in markdownify-mcp über DNS-Namen und IPv6-Schreibweisen",
+          "was": "validateUrl() übergab den Hostnamen an das Paket private-ip, das nur IP-Literale einordnet. DNS-Namen wie localhost oder metadata.google.internal, IPv6-Literale in eckigen Klammern wie [::1] und IPv4-gemappte Adressen wie ::ffff:7f00:1 passierten deshalb die Prüfung. validateRepoUrl() prüfte für git-repo-to-markdown nur das Schema und ließ SSH-Kurzformen wie git@host:pfad zu. Wer die URLs für webpage-to-markdown oder git-repo-to-markdown per Prompt Injection bestimmt, lässt den Server Loopback-Dienste, interne Hosts und Metadaten-Endpunkte der Cloud abrufen.",
+          "bereiche": [
+            "agenten-frameworks"
+          ],
+          "quellen": [
+            {
+              "titel": "NVD: CVE-2026-137308",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137308"
+            },
+            {
+              "titel": "Herstellerangabe",
+              "url": "https://github.com/zcaceres/markdownify-mcp/security/advisories/GHSA-pxwh-pcrm-vrm3"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/cve-verzeichnis/#cve-2026-137308-markdownify-mcp",
+            "https://promptinjections.de/techniken/indirekte-prompt-injection/",
+            "https://promptinjections.de/techniken/tool-missbrauch/"
+          ]
+        },
+        {
+          "id": "2026-11-137469",
+          "datum": "2026-11-26",
+          "typ": "cve",
+          "cve": "CVE-2026-137469",
+          "cvss": 7.5,
+          "titel": "CVE-2026-137469: Befehlsausführung über ungefilterte Modellantworten im Agenten-Chat von SiYuan",
+          "was": "Der Chat-Bereich des KI-Agenten erzeugt seine Markdown-Engine über getAgentLute() ohne Bereinigung und schreibt die fertige Antwort in finalizeStreamingBody sowie gespeicherte Antworten in appendPersistedAssistant per innerHTML in die Seite. Event-Handler in rohem HTML einer Modellantwort bleiben dabei erhalten, Attribute über die kramdown-Syntax sogar bei eingeschalteter Bereinigung. Wer die Antwort per indirekter Prompt Injection über Material, das der Agent liest, oder über einen eingestellten Modellendpunkt steuert, bringt eigenes Skript zur Ausführung. In der Desktop-App im lokalen Kernel-Modus hat das Fenster Node.js-Integration und keine Content-Security-Policy, das Skript startet dort Betriebssystembefehle mit den Rechten des Nutzers.",
+          "bereiche": [
+            "produktiv-assistenten"
+          ],
+          "quellen": [
+            {
+              "titel": "NVD: CVE-2026-137469",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137469"
+            },
+            {
+              "titel": "Herstellerangabe",
+              "url": "https://github.com/siyuan-note/siyuan/security/advisories/GHSA-3rvg-qxwg-f3c6"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/cve-verzeichnis/#cve-2026-137469-siyuan",
+            "https://promptinjections.de/techniken/indirekte-prompt-injection/",
+            "https://promptinjections.de/techniken/code-injection-via-llm/"
+          ]
+        },
+        {
+          "id": "2026-11-137548",
+          "datum": "2026-11-26",
+          "typ": "cve",
+          "cve": "CVE-2026-137548",
+          "cvss": 4.6,
+          "titel": "CVE-2026-137548: Unsichere Link-Schemata in App-Statusmeldungen von Workspace-Agenten in Coder",
+          "was": "Workspace-Agenten melden den App-Status über die Agent-API mit einem optionalen Feld uri. Coder speicherte den Wert ohne Prüfung des URL-Schemas und zeigte ihn im Dashboard als anklickbaren Link, in der Workspace-Liste, im Statusbereich der App und vor 2.38 auch im Kopf der Task-Seite. Jeder Prozess mit dem Agent-Token kann den Wert setzen, laut Hersteller auch ein KI-Agent, der per Prompt Injection gesteuert wird. Betrachter des Workspace oder der Task lassen sich so auf Phishing-Seiten oder in andere Anwendungen leiten, javascript:-Links verhindert die Content Security Policy des Dashboards.",
+          "bereiche": [
+            "coding-agenten"
+          ],
+          "quellen": [
+            {
+              "titel": "NVD: CVE-2026-137548",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137548"
+            },
+            {
+              "titel": "Herstellerangabe",
+              "url": "https://github.com/coder/coder/security/advisories/GHSA-5wcx-v9qj-4gj6"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/cve-verzeichnis/#cve-2026-137548-coder",
+            "https://promptinjections.de/techniken/indirekte-prompt-injection/"
+          ]
+        },
+        {
+          "id": "2026-11-138027",
+          "datum": "2026-11-27",
+          "typ": "cve",
+          "cve": "CVE-2026-138027",
+          "cvss": 7.5,
+          "titel": "CVE-2026-138027: Datei- und Netzwerkzugriff per SQL im als nur lesend markierten query_messages von Bagel",
+          "was": "Das MCP-Werkzeug query_messages ist als read_only annotiert und nimmt vom Modell erzeugtes SQL im Parameter sql_statement entgegen, das vor 2.5.5 ohne Beschränkung auf SELECT und ohne Sperre des externen Zugriffs in DuckDB lief. Über read_csv_auto, COPY TO und die Erweiterung httpfs lassen sich damit Dateien lesen und schreiben und Anfragen an interne Adressen wie Metadaten-Dienste stellen (Server-Side Request Forgery). Laut Advisory gelangt das Modell dorthin über Prompt Injection in aufgezeichneten Logs, Topics oder Fähigkeitsbeschreibungen, die es liest.",
+          "bereiche": [
+            "agenten-frameworks"
+          ],
+          "quellen": [
+            {
+              "titel": "NVD: CVE-2026-138027",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138027"
+            },
+            {
+              "titel": "Herstellerangabe",
+              "url": "https://github.com/Extelligence-ai/bagel/security/advisories/GHSA-gx2g-3pch-43q5"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/cve-verzeichnis/#cve-2026-138027-bagel-mcp",
+            "https://promptinjections.de/techniken/indirekte-prompt-injection/",
+            "https://promptinjections.de/techniken/tool-missbrauch/"
+          ]
+        },
+        {
+          "id": "2026-11-138028",
+          "datum": "2026-11-27",
+          "typ": "cve",
+          "cve": "CVE-2026-138028",
+          "cvss": 7.5,
+          "titel": "CVE-2026-138028: Befehlsausführung über rsync-Optionen in Pipelines des Bagel-MCP-Servers",
+          "was": "Die Pipeline-Aufgabe RsyncFilesToLocalDirectory hängt die Liste options aus der Pipeline-Konfiguration an den rsync-Aufruf an und lehnt dabei nur --quiet und --log-format ab. Über das MCP-Werkzeug run_pipeline lassen sich so -e, --rsh oder --rsync-path übergeben, mit denen rsync einen beliebigen Befehl mit den Rechten des Bagel-Serverprozesses startet. Den Weg dorthin öffnet Prompt Injection in Inhalten, die das Modell liest. Version 2.5.5 ersetzt die Sperrliste durch eine Liste erlaubter Optionen und weist Quellen ab, die mit einem Bindestrich beginnen.",
+          "bereiche": [
+            "agenten-frameworks"
+          ],
+          "quellen": [
+            {
+              "titel": "NVD: CVE-2026-138028",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138028"
+            },
+            {
+              "titel": "Herstellerangabe",
+              "url": "https://github.com/Extelligence-ai/bagel/security/advisories/GHSA-gx2g-3pch-43q5"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/cve-verzeichnis/#cve-2026-138028-bagel-mcp",
+            "https://promptinjections.de/techniken/indirekte-prompt-injection/",
+            "https://promptinjections.de/techniken/tool-missbrauch/"
+          ]
+        },
+        {
+          "id": "2026-11-138033",
+          "datum": "2026-11-27",
+          "typ": "cve",
+          "cve": "CVE-2026-138033",
+          "cvss": 6.1,
+          "titel": "CVE-2026-138033: Server-Side Request Forgery in mcp-video-analyzer über URLs mit Videoendung",
+          "was": "Die Funktion detectPlatform() stufte jede URL, deren Pfad auf eine Videoendung wie .mp4 oder .webm endet, als direkte Videoquelle ein, ohne Schema, Host oder Adressbereich zu prüfen. Solche URLs nehmen acht Werkzeuge an, darunter get_frames, get_frame_at und get_transcript. downloadDirectVideo() schreibt die Antwort auf die Festplatte, und scheitert der Download, öffnet extractBrowserFrames() die Adresse in einem Headless-Chrome und gibt einen Screenshot an den Aufrufer zurück. Per Prompt Injection erreicht ein Angreifer so Loopback, private Netze und Metadaten-Endpunkte der Cloud, direkt oder über Weiterleitungen.",
+          "bereiche": [
+            "agenten-frameworks"
+          ],
+          "quellen": [
+            {
+              "titel": "NVD: CVE-2026-138033",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138033"
+            },
+            {
+              "titel": "Herstellerangabe",
+              "url": "https://github.com/guimatheus92/mcp-video-analyzer/security/advisories/GHSA-hpmc-4g74-v53v"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/cve-verzeichnis/#cve-2026-138033-mcp-video-analyzer",
+            "https://promptinjections.de/techniken/indirekte-prompt-injection/",
+            "https://promptinjections.de/techniken/tool-missbrauch/"
+          ]
+        },
+        {
+          "id": "2026-11-139902",
+          "datum": "2026-11-30",
+          "typ": "cve",
+          "cve": "CVE-2026-139902",
+          "cvss": 3.1,
+          "titel": "CVE-2026-139902: Server-Side Request Forgery über related() im Dokumentations-MCP-Server von J.P. Morgan",
+          "was": "Das Werkzeug read_documentation ließ nur URLs von developer.payments.jpmorgan.com zu, das Werkzeug related() rief die übergebene URL dagegen ohne diese Prüfung über read_documentation_page_raw() ab. Wer die Werkzeugargumente per Prompt Injection beeinflusst, lässt den Server GET-Anfragen an Loopback-Dienste, interne Hosts und Metadaten-Endpunkte der Cloud senden. Weil related() nur die aus der Antwort gezogenen Links zurückgibt, dient die Lücke vor allem dazu, erreichbare interne Adressen zu erkunden.",
+          "bereiche": [
+            "agenten-frameworks"
+          ],
+          "quellen": [
+            {
+              "titel": "NVD: CVE-2026-139902",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139902"
+            },
+            {
+              "titel": "Herstellerangabe",
+              "url": "https://github.com/jpmorgan-payments/ai/pull/19"
+            }
+          ],
+          "anknuepfung": [
+            "https://promptinjections.de/cve-verzeichnis/#cve-2026-139902-jpmorgan-pdp-documentation-mcp",
+            "https://promptinjections.de/techniken/indirekte-prompt-injection/",
+            "https://promptinjections.de/techniken/tool-missbrauch/"
+          ]
+        }
+      ],
+      "methode": "Aufgenommen wird ein Ereignis, wenn (1) eine Primärquelle es datiert — Standardgremium, Schwachstellendatenbank, Forschungsarbeit, Hersteller- oder Erstbericht —, (2) diese Quelle am Stichtag erreichbar war und (3) das Ereignis Prompt Injection oder die Sicherheit von Agenten betrifft. Jeder Eintrag verlinkt seine Quelle. Kennung, Datum, CVSS und CWE der Schwachstellen prüft scripts/cve-pruefen.mjs maschinell gegen die NVD. Seit dem 02.12.2026 fragt ein Sammler die NVD täglich mit sieben Suchbegriffen ab (»prompt injection«, »MCP server«, »Model Context Protocol«, »LLM«, »large language model«, »AI agent«, »agentic«); jeder Treffer wird einzeln gegen das Aufnahmekriterium des CVE-Verzeichnisses geprüft, damit keine CVE übersehen wird. Die Spalten des Bereichsvergleichs sind Zählwerte, keine Bewertungen; die Einordnung je Bereich ist redaktionell und als solche gekennzeichnet.",
+      "erfassung": {
+        "hinweis": "Grundlage sind die 31 Tagesnotizen des PI-Radars vom 1. November bis 1. Dezember 2026 mit 125 Meldungen, jede an der Primärquelle geprüft, und eine NVD-Abfrage mit sieben Suchbegriffen ab dem 25. Oktober (299 Treffer). Bei 16 der 23 aufgenommenen Meldungen wich die Notiz in Datum, Kennung, Quelle oder einer Zahl von der Primärquelle ab; maßgeblich ist immer die Quelle. Acht Schwachstellen mit Oktober-Datum kamen erst mit der neuen NVD-Abfrage hinzu; sie stehen im CVE-Verzeichnis, die Ausgabe Oktober bleibt unverändert.",
+        "rohmeldungen": 125,
+        "aufgenommen": 57,
+        "ausgeschlossen": [
+          "Agenten als Werkzeug von Angreifern statt als angegriffenes System, Kriterium 3 nicht erfüllt: GTIG exploit_agent, Unit 42 Cairn, ARTEX-Einsätze außerhalb des WorkOS-Falls, LLMjacking-Berichte, BACS Schweiz",
+          "KI, die Schwachstellen findet, ohne dass die Sicherheit von Agenten betroffen ist: Zero-Day-Funde von GPT-6.2, GPT-6 Cyber, OpenAI Daybreak, das Code-Review-Advisory von ENISA und CERT-EU",
+          "Ereignisse außerhalb des Berichtsmonats, die im November erneut zirkulierten: OWASP LLM Top 10 (August) und Agentic Top 10 (Dezember 2025), MITRE ATLAS v2026.10 und ATT&CK v20 (Oktober), METR/Redwood (22.10.), Anthropic-Börsenprospekt (26.10.), Cryptographic Context Injection gegen Copilot CLI (06.10.)",
+          "Arbeiten, deren erste Fassung vor November erschien, etwa „Indirect Prompt Injection in the Wild“ (v1 vom 29.04.2026)",
+          "Meldungen ohne erreichbare Primärquelle oder ohne neue Daten: Lehr- und Produktbeiträge, Foren, Zweitquellen; Zahlen aus den Notizen, die in der Primärquelle nicht stehen, sind nicht übernommen",
+          "Klassische Schwachstellen ohne Modellbezug, die in den Notizen standen: Linux-Kernel, Outlook, Barracuda, Chrome, FreeSWITCH, IBM Aspera, OpenSSH, Cisco BroadWorks, MONAI Label"
         ]
       }
     }

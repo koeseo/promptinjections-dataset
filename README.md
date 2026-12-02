@@ -3,7 +3,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24054569.svg)](https://doi.org/10.5281/zenodo.24054569) · Spiegel auf [Hugging Face](https://huggingface.co/datasets/goekhankoese/promptinjections-dataset)
 
 Offene, belegte Daten zu Angriffen auf Anwendungen mit großen Sprachmodellen.
-**256 Einträge, jeder einzelne mit verlinkter Primärquelle.** Dieselben Daten liegen als API unter [promptinjections.de/api/v1/](https://promptinjections.de/api/).
+**307 Einträge, jeder einzelne mit verlinkter Primärquelle.** Dieselben Daten liegen als API unter [promptinjections.de/api/v1/](https://promptinjections.de/api/).
 
 Herausgegeben von [promptinjections.de](https://promptinjections.de), dem deutschsprachigen
 Fachportal für Prompt Injection und LLM-Sicherheit. Der Datensatz wird direkt aus dem Portal
@@ -17,8 +17,8 @@ erzeugt und bleibt damit im Gleichstand mit den redaktionell gepflegten Seiten.
 | [`modelle`](daten/modelle.json) | 16 | Sprachmodelle und öffentlich dokumentierte Schwächen |
 | [`owasp-llm-top10`](daten/owasp-llm-top10.json) | 10 | Die zehn OWASP-Risiken für LLM-Anwendungen, deutsch eingeordnet |
 | [`vorfaelle`](daten/vorfaelle.json) | 9 | Real dokumentierte Zwischenfälle mit Zeitpunkt, System und Behebungsstand |
-| [`cves`](daten/cves.json) | 52 | Registrierte Schwachstellen in LLM- und Agenten-Software, gegen die NVD geprüft |
-| [`threat-index`](daten/threat-index.json) | 3 Ausgaben | Monatliches Lagebild: 20, 37 und 52 geprüfte Einträge (August bis Oktober 2026), je Bereich gezählt |
+| [`cves`](daten/cves.json) | 102 | Registrierte Schwachstellen in LLM- und Agenten-Software, gegen die NVD geprüft |
+| [`threat-index`](daten/threat-index.json) | 4 Ausgaben | Monatliches Lagebild: 20, 37, 52 und 57 geprüfte Einträge (August bis November 2026), je Bereich gezählt |
 
 Jeder Eintrag liegt als JSON, als CSV und mit einem JSON-Schema vor.
 
@@ -57,6 +57,7 @@ strukturierten Fakten dahinter, nicht die Aufbereitung.
 
 ## Versionen
 
+- **2.3.0** (2026-12-03): CVE-Verzeichnis von 52 auf 102 Einträge (50 neue, alle NVD-geprüft: Datum, CVSS, Schweregrad, CWE); Threat Index um die Ausgabe November 2026 ergänzt (57 Einträge, davon 34 Schwachstellen). Schema unverändert. 307 Einträge gesamt.
 - **2.2.1** (2026-11-21, DOI [10.5281/zenodo.24417651](https://doi.org/10.5281/zenodo.24417651)): Korrekturen bei gleichem Umfang und Schema. Die OWASP Top 10 für LLM-Anwendungen 2026 erschienen am 4. August 2026, nicht am 3. (Eintrag im Threat Index August 2026). Vorfall „Gemini und Kalender“: richtige Primärquelle (SafeBreach, 06.08.2025). Vorfall „Agentische Browser“: Titel der Quelle und Stand der Behebung laut Brave. Texte von 9 Techniken, 5 Glossarbegriffen und 9 Vorfällen überarbeitet. 256 Einträge gesamt.
 - **2.2.0** (2026-11-08, DOI [10.5281/zenodo.24054570](https://doi.org/10.5281/zenodo.24054570)): Threat Index um die Ausgaben September (37 Einträge) und Oktober 2026 (52 Einträge) ergänzt; CVE-Verzeichnis von 12 auf 52 Einträge (alle NVD-geprüft); Vorfälle aktualisiert. 256 Einträge gesamt.
 - **2.1.0** (2026-09-05): CVE-Verzeichnis (12 Einträge, NVD-geprüft) und Prompt Injection Threat Index (Ausgabe August 2026) neu; Export und API (`/api/v1/`) aus derselben Bibliothek.
@@ -69,7 +70,7 @@ Jede Datei folgt derselben Form:
 
 ```json
 {
-  "meta": { "titel": "…", "version": "2.2.1", "stand": "2026-11-21", "lizenz": "CC-BY-4.0", "anzahl": 52 },
+  "meta": { "titel": "…", "version": "2.3.0", "stand": "2026-12-02", "lizenz": "CC-BY-4.0", "anzahl": 102 },
   "eintraege": [ { "slug": "…", "url": "…", "quelle_url": "…", "belegt": true } ]
 }
 ```
@@ -142,7 +143,7 @@ eigene Texte und keine autorisierte Übersetzung.
 
 ```
 Köse, G. (2026). Prompt Injection und LLM-Sicherheit: ein deutschsprachiger Datensatz
-(Version 2.2.1) [Datensatz]. promptinjections.de. https://doi.org/10.5281/zenodo.24417651
+(Version 2.3.0) [Datensatz]. promptinjections.de. https://doi.org/10.5281/zenodo.24054569
 ```
 
 Für Literaturverwaltungen liegt eine [`CITATION.cff`](CITATION.cff) bei.
@@ -153,9 +154,11 @@ Für Literaturverwaltungen liegt eine [`CITATION.cff`](CITATION.cff) bei.
 
 **An open, source-backed dataset on prompt injection and LLM security, in German.**
 
-212 curated entries, every single one carrying a link to its primary source: 52 attack
+307 curated entries, every single one carrying a link to its primary source: 52 attack
 techniques, 82 glossary terms, 32 defensive tools, 16 language models with documented
-weaknesses, the 10 OWASP risks for LLM applications, and 7 documented real-world incidents.
+weaknesses, the 10 OWASP risks for LLM applications, 9 documented real-world incidents,
+102 registered vulnerabilities in LLM and agent software (checked against the NVD) and
+four monthly issues of a threat index.
 
 Prompt injection is an attack class against applications built on large language models.
 Its cause is structural: the system prompt and untrusted third-party text share a single

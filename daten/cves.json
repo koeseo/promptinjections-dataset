@@ -2,10 +2,10 @@
   "meta": {
     "titel": "CVE-Verzeichnis: Schwachstellen in LLM- und Agenten-Software",
     "title_en": "CVE directory: vulnerabilities in LLM and agent software",
-    "version": "2.2.1",
-    "stand": "2026-11-21",
+    "version": "2.3.0",
+    "stand": "2026-12-02",
     "sprache": "de",
-    "anzahl": 52,
+    "anzahl": 102,
     "herausgeber": "Gökhan Köse, koeseo",
     "quelle": "https://promptinjections.de/",
     "lizenz": "CC-BY-4.0",
@@ -598,7 +598,13 @@
       ],
       "hinweis": "Eine korrigierte Version nennt die NVD nicht. Eigene Prüfung am 04.11.2026: Die Datei selenium_scraping_tool.py ist in crewai-tools 1.15.35 vom 03.11.2026 bytegleich mit 1.15.28, ein Pull Request mit dem Fix wurde am 17.09.2026 ohne Übernahme geschlossen. CVSS 4.0 laut VulnCheck: 8.3.",
       "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-112308",
-      "quelle_forschung": "https://www.vulncheck.com/advisories/crewai-tools-through-1.15.28-ssrf-via-seleniumscrapingtool"
+      "quelle_forschung": "https://www.vulncheck.com/advisories/crewai-tools-through-1.15.28-ssrf-via-seleniumscrapingtool",
+      "verwandte_seiten": [
+        {
+          "url": "/news/am-kontextfenster-vorbei-tool-updates-agents-md-sandbox/",
+          "label": "Am Kontextfenster vorbei: Tool-Updates, AGENTS.md und Werkzeuge mit zu viel Reichweite"
+        }
+      ]
     },
     {
       "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-84377-litellm",
@@ -1437,6 +1443,1432 @@
       "hinweis": "Die NVD führt nur einen CVSS-v4.0-Wert (6.1) von GitHub als vergebender Stelle; ein v3.1-Wert fehlt.",
       "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-61789",
       "quelle_hersteller": "https://github.com/bytebase/dbhub/security/advisories/GHSA-j656-3hf2-fvjc"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-89032-litellm",
+      "id": "CVE-2026-89032",
+      "slug": "cve-2026-89032-litellm",
+      "produkt": "LiteLLM",
+      "produkt_art": "KI-Gateway / Proxy",
+      "betroffene_versionen": "vor 1.101.0-rc.1",
+      "behoben_in": "1.101.0-rc.1, stabil 1.101.0",
+      "veroeffentlicht": "2026-09-25",
+      "cvss": 7.7,
+      "schweregrad": "HIGH",
+      "cwe": [
+        "CWE-863"
+      ],
+      "titel_de": "Gecachte Antworten fremder Mandanten über den Semantik-Cache von LiteLLM abrufbar",
+      "kurzbeschreibung": "Der Semantik-Cache von LiteLLM trennt Einträge nach Schlüssel, Team und Organisation, las diese Kennungen in _get_semantic_cache_tenant_scope() aber nur aus metadata. Auf Routen, die die Identität in litellm_metadata ablegen, etwa /v1/responses, /v1/messages oder /bedrock/*, blieb die Trennung leer, und alle Aufrufer teilten sich einen Cache-Bereich. Ein Angreifer mit gültigem virtuellem Schlüssel stellt eine ähnliche Frage und erhält die zwischengespeicherte Antwort eines anderen Mandanten, laut NVD auch mit personenbezogenen Daten, Finanzdaten oder Quellcode. Legt er selbst Antworten mit function_call- oder tool_calls-Daten in den Cache, kann ein agentisches Frontend diese Werkzeugaufrufe beim Opfer mit dessen Rechten automatisch ausführen.",
+      "warum_relevant": "Ein geteilter Cache gibt Modellausgaben an den falschen Empfänger, und für ein Agenten-Frontend ist ein zwischengespeicherter Werkzeugaufruf so gut wie ein echter; gecachte tool_calls brauchen dieselbe Bindung an den Auftraggeber wie die Anfrage selbst. Die Korrektur liest die Kennungen nun aus beiden Feldern, Endnutzer hinter einem gemeinsamen virtuellen Schlüssel trennt der Cache aber nur mit der neuen, nicht voreingestellten Option semantic_cache_scope: end_user. Wie bei CVE-2026-135287 sieht ein gewöhnlicher Gateway-Nutzer Prompts und Antworten anderer.",
+      "owasp": [
+        "LLM02",
+        "LLM10"
+      ],
+      "verwandte_techniken": [
+        "confused-deputy-agent",
+        "tool-missbrauch"
+      ],
+      "hinweis": "Die Korrektur erschien am 06.09.2026 im Release-Kandidaten 1.101.0-rc.1 und am 15.09.2026 in der stabilen Version 1.101.0, der NVD-Eintrag am 25.09.2026. CVSS 4.0 laut VulnCheck: 8.7.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-89032",
+      "quelle_hersteller": "https://github.com/BerriAI/litellm/releases/tag/v1.101.0-rc.1"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-116686-mcp-python-sdk",
+      "id": "CVE-2026-116686",
+      "slug": "cve-2026-116686-mcp-python-sdk",
+      "produkt": "MCP Python SDK (mcp)",
+      "produkt_art": "MCP-SDK",
+      "betroffene_versionen": "1.10.0 bis 1.29.1 sowie 2.0.0 bis 2.1.1",
+      "behoben_in": "1.30.0 und 2.2.0",
+      "veroeffentlicht": "2026-10-27",
+      "cvss": 6.5,
+      "schweregrad": "MEDIUM",
+      "cwe": [
+        "CWE-918"
+      ],
+      "titel_de": "Blinde Anfragen und Dateizugriffe über $ref im outputSchema beim MCP Python SDK",
+      "kurzbeschreibung": "Deklariert ein verbundener MCP-Server ein outputSchema für ein Werkzeug, prüft der Client des SDK (ClientSession, ClientSessionGroup, in 2.x Client) jedes Ergebnis von call_tool mit dem Standard-Resolver von jsonschema. Dieser öffnet jede nicht lokal auflösbare $ref-Angabe, sodass der Server über http-, https- oder file-Verweise Anfragen aus dem Netz des Clients und Lesezugriffe auf lokale Dateien auslöst. Die Inhalte gehen laut Advisory nicht an den Server zurück, doch weil der Abruf synchron und ohne Zeitlimit auf der Event-Loop läuft, kann ein hängendes Ziel alle Sitzungen des Prozesses blockieren.",
+      "warum_relevant": "Kein Prompt-Injection-Fall, sondern ein Fehler in der Werkzeugkette: Schon die Metadaten eines MCP-Servers lösen Netzwerk- und Dateizugriffe beim Client aus, ohne dass das Modell beteiligt ist. Wer Agenten mit fremden MCP-Servern verbindet, muss auch deren Schemata als nicht vertrauenswürdige Eingabe behandeln. Verwandt ist CVE-2026-54140, wo die Werkzeugbeschreibung eines bösartigen Servers das Modell selbst steuert.",
+      "owasp": [
+        "LLM04",
+        "LLM06"
+      ],
+      "verwandte_techniken": [
+        "tool-poisoning-mcp"
+      ],
+      "hinweis": "Die Bewertung 6.5 setzt voraus, dass ein Mensch den Server hinzugefügt hat und Werkzeugaufrufe freigibt. Für unbeaufsichtigte Agenten nennt der Hersteller 7.5. Betroffen sind nur Anwendungen, die das SDK als Client nutzen, reine Server nicht. Das Advisory stammt vom 28.09.2026, der NVD-Eintrag vom 27.10.2026.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-116686",
+      "quelle_hersteller": "https://github.com/modelcontextprotocol/python-sdk/security/advisories/GHSA-rwrf-2pqf-9j8j"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-117558-ai-sdlc-plugin",
+      "id": "CVE-2026-117558",
+      "slug": "cve-2026-117558-ai-sdlc-plugin",
+      "produkt": "ai-sdlc-plugin",
+      "produkt_art": "MCP-Server",
+      "betroffene_versionen": "bis einschließlich 0.31.2",
+      "behoben_in": "0.32.0",
+      "veroeffentlicht": "2026-10-27",
+      "cvss": 7.8,
+      "schweregrad": "HIGH",
+      "cwe": [
+        "CWE-78"
+      ],
+      "titel_de": "Befehlsinjektion über den Parameter repo der MCP-Werkzeuge im ai-sdlc-plugin",
+      "kurzbeschreibung": "Die Werkzeuge check_issue und check_pr_status setzen den Parameter repo ungeprüft in die Befehle gh issue view und gh pr view ein, die execSync() über eine Shell ausführt. Shell-Metazeichen in repo führen beliebige Befehle mit den Rechten des MCP-Servers aus. Laut Hersteller setzt das die Kontrolle über die Werkzeugargumente in der lokalen Sitzung voraus, etwa über einen per Prompt Injection gesteuerten Agenten. Die Korrektur startet gh ohne Shell mit einer Argumentliste und prüft repo auf das Format owner/name.",
+      "warum_relevant": "Ein einziger freier Textparameter genügt: Die Nummern für Issue und Pull Request sind als Zahl typisiert und damit nicht angreifbar, repo als Zeichenkette schon. Laut Meldung erreicht der Angreifer so auch die angemeldete Sitzung der gh CLI und damit das GitHub-Konto des Entwicklers. Dieselbe Klasse wie beim esp-mcp (CVE-2026-117567).",
+      "owasp": [
+        "LLM01",
+        "LLM03"
+      ],
+      "verwandte_techniken": [
+        "indirekte-prompt-injection",
+        "code-injection-via-llm"
+      ],
+      "hinweis": "CVSS 7.8 (v3.1) und 8.5 (v4.0) von VulnCheck als vergebender Stelle.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-117558",
+      "quelle_hersteller": "https://github.com/ai-sdlc-framework/ai-sdlc/issues/1970"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-117559-droidmind",
+      "id": "CVE-2026-117559",
+      "slug": "cve-2026-117559-droidmind",
+      "produkt": "DroidMind",
+      "produkt_art": "MCP-Server",
+      "betroffene_versionen": "bis einschließlich 0.4.0",
+      "veroeffentlicht": "2026-10-27",
+      "cvss": 7.8,
+      "schweregrad": "HIGH",
+      "cwe": [
+        "CWE-78"
+      ],
+      "titel_de": "Liste erlaubter Shell-Befehle in DroidMind per Befehlssubstitution umgehbar",
+      "kurzbeschreibung": "Der MCP-Server DroidMind führt Befehle über adb auf angeschlossenen Android-Geräten aus und prüft sie gegen eine Liste erlaubter Shell-Befehle. Die Prüfung zerlegt den Befehl mit shlex.split(), das $(...) und Backticks nicht auswertet, die Shell des Geräts aber schon. Werkzeugparameter wie package_or_pid, package oder device_path gelangen so in Befehle für Device.run_shell(), und Device.list_directory() ruft adb ganz ohne Prüfung auf. Ein per Prompt Injection gesteuerter Agent führt damit gesperrte Befehle wie reboot auf dem Gerät aus.",
+      "warum_relevant": "Eine Liste erlaubter Befehle schützt nur, wenn die Prüfung den Befehl so zerlegt wie die Shell, die ihn ausführt. Hier sieht die Prüfung einen erlaubten Befehl wie pidof, die Shell des Geräts führt die eingebettete Substitution aus. Wie beim DBHub (CVE-2026-61789) hebelt eine Zerlegungs-Diskrepanz die Schutzschicht aus.",
+      "owasp": [
+        "LLM01",
+        "LLM03"
+      ],
+      "verwandte_techniken": [
+        "indirekte-prompt-injection",
+        "code-injection-via-llm"
+      ],
+      "hinweis": "Stand 02.12.2026 ist die Meldung beim Hersteller offen, eine korrigierte Version gibt es nicht. CVSS 7.8 (v3.1) und 8.5 (v4.0) von VulnCheck als vergebender Stelle.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-117559",
+      "quelle_hersteller": "https://github.com/hyperb1iss/droidmind/issues/17"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-117569-kali-gpt",
+      "id": "CVE-2026-117569",
+      "slug": "cve-2026-117569-kali-gpt",
+      "produkt": "Kali-GPT",
+      "produkt_art": "MCP-Server",
+      "betroffene_versionen": "alle Versionen bis Commit a608c74",
+      "behoben_in": "Commit f8abc1c",
+      "veroeffentlicht": "2026-10-27",
+      "cvss": 7.8,
+      "schweregrad": "HIGH",
+      "cwe": [
+        "CWE-78"
+      ],
+      "titel_de": "OS-Befehlsinjektion über die Scanner-Werkzeuge des MCP-Servers von Kali-GPT",
+      "kurzbeschreibung": "execute_tool() in kali_gpt/tools/mcp_server.py baut für Sicherheitswerkzeuge wie nmap_scan, gobuster_scan oder hydra_attack Befehle per f-String aus Parametern wie target, ports, domain, wordlist oder url und führt sie mit subprocess.run(shell=True) aus. Shell-Metazeichen in einem Parameter starten beliebige Befehle mit den Rechten des MCP-Servers. Die Meldung beschreibt den Weg über ein Dokument mit versteckter Anweisung, das den Agenten nmap_scan mit präpariertem target aufrufen lässt. Die Sicherheitsabfragen der interaktiven Kommandozeile greifen auf diesem Weg nicht.",
+      "warum_relevant": "Laut Meldung laufen Werkzeuge für Penetrationstests oft mit erweiterten Rechten und Zugang zu Kundennetzen, ein gekaperter Agent erbt beides. Schutzmechanismen der interaktiven Oberfläche nützen nichts, wenn der MCP-Pfad an ihnen vorbeiführt. Dieselbe Klasse wie beim esp-mcp (CVE-2026-117567).",
+      "owasp": [
+        "LLM01",
+        "LLM03"
+      ],
+      "verwandte_techniken": [
+        "indirekte-prompt-injection",
+        "dokumenten-injection",
+        "code-injection-via-llm"
+      ],
+      "hinweis": "CVSS 7.8 (v3.1) und 8.5 (v4.0) von VulnCheck als vergebender Stelle.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-117569",
+      "quelle_hersteller": "https://github.com/alishahid74/kali-gpt/issues/12"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-117573-hagent",
+      "id": "CVE-2026-117573",
+      "slug": "cve-2026-117573-hagent",
+      "produkt": "hagent",
+      "produkt_art": "MCP-Server",
+      "betroffene_versionen": "alle Versionen bis Commit 761eec6",
+      "veroeffentlicht": "2026-10-27",
+      "cvss": 7.8,
+      "schweregrad": "HIGH",
+      "cwe": [
+        "CWE-78"
+      ],
+      "titel_de": "OS-Befehlsinjektion über den Parameter args der Arduino- und ESP32-Werkzeuge von hagent",
+      "kurzbeschreibung": "Die MCP-Werkzeuge hagent_arduino und hagent_esp32 setzen den Parameter args in Befehle für arduino-cli und idf.py ein und führen sie mit subprocess.run(shell=True) aus. Die Aufrufarten cli und idf beschreiben args als beliebige Befehlszeichenkette, auch compile, upload und setup übernehmen den Wert ungeprüft. Shell-Metazeichen in args starten beliebige Befehle mit den Rechten des MCP-Servers. Als Weg nennt die Meldung versteckte Anweisungen in Dokumenten, Webseiten oder Repositories, die der Assistent verarbeitet.",
+      "warum_relevant": "Ein Parameter, der laut Beschreibung eine beliebige Befehlszeichenkette annimmt und in eine Shell geht, gibt dem Modell eine Shell. Verarbeitet der Agent Inhalte aus Repositories oder Webseiten, bestimmt deren Autor, was auf dem Entwicklerrechner läuft. Dieselbe Klasse wie beim esp-mcp (CVE-2026-117567).",
+      "owasp": [
+        "LLM01",
+        "LLM03"
+      ],
+      "verwandte_techniken": [
+        "indirekte-prompt-injection",
+        "code-injection-via-llm"
+      ],
+      "hinweis": "Stand 02.12.2026 ist die Meldung beim Hersteller offen und Commit 761eec6 der aktuelle Stand des Hauptzweigs, eine Korrektur gibt es nicht. CVSS 7.8 (v3.1) und 8.5 (v4.0) von VulnCheck als vergebender Stelle.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-117573",
+      "quelle_hersteller": "https://github.com/masc-ucsc/hagent/issues/98"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-118038-telerik-document-processing",
+      "id": "CVE-2026-118038",
+      "slug": "cve-2026-118038-telerik-document-processing",
+      "produkt": "Progress Telerik Document Processing Libraries",
+      "produkt_art": "Werkzeugsammlung für Agenten-Frameworks",
+      "betroffene_versionen": "ab 2026.1.210, vor 2026.3.1027",
+      "behoben_in": "2026.3.1027",
+      "veroeffentlicht": "2026-10-28",
+      "cvss": 7.1,
+      "schweregrad": "HIGH",
+      "cwe": [
+        "CWE-22"
+      ],
+      "titel_de": "Pfaddurchquerung in den Agentenwerkzeugen Convert und Merge von Telerik Document Processing",
+      "kurzbeschreibung": "Das Paket Telerik.Documents.AI.AgentTools.Conversion stellt KI-Agenten Werkzeuge bereit, die Dokumente umwandeln und zusammenführen. Die Werkzeuge Convert und Merge lösen relative Dateipfade aus den Werkzeugargumenten gegen das aktuelle Arbeitsverzeichnis des Prozesses auf statt gegen das konfigurierte Ausgabeverzeichnis. Wer die Argumente bestimmen kann, liest so Dateien außerhalb dieses Verzeichnisses und überschreibt sie, wo sie beschreibbar sind.",
+      "warum_relevant": "Ein konfiguriertes Ausgabeverzeichnis schützt nur, wenn jeder Pfad aus den Werkzeugargumenten dagegen aufgelöst und geprüft wird; hier entschied das Arbeitsverzeichnis des Prozesses. Dasselbe Muster zeigen Gortex (CVE-2026-62964) und der Office-PowerPoint-MCP-Server (CVE-2025-71427).",
+      "owasp": [
+        "LLM03",
+        "LLM02"
+      ],
+      "verwandte_techniken": [
+        "tool-missbrauch"
+      ],
+      "hinweis": "Der Hersteller nennt als betroffen nur das Paket Telerik.Documents.AI.AgentTools.Conversion.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-118038",
+      "quelle_hersteller": "https://www.telerik.com/document-processing-libraries/documentation/knowledge-base/kb-security-path-traversal-cve-2026-118038"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-118378-tabularis",
+      "id": "CVE-2026-118378",
+      "slug": "cve-2026-118378-tabularis",
+      "produkt": "Tabularis",
+      "produkt_art": "Datenbank-MCP-Server",
+      "betroffene_versionen": "vor 0.28.0",
+      "behoben_in": "0.28.0",
+      "veroeffentlicht": "2026-10-28",
+      "cvss": 7.8,
+      "schweregrad": "HIGH",
+      "cwe": [
+        "CWE-89"
+      ],
+      "titel_de": "Nur-Lese-Modus von Tabularis über SQL-Injektion in describe_table umgehbar",
+      "kurzbeschreibung": "Der SQLite-Treiber setzt das Argument table_name des MCP-Werkzeugs describe_table ohne Maskierung in PRAGMA-Anweisungen wie PRAGMA table_info('…') ein und übergibt die Zeichenkette an sqlx, das jede enthaltene Anweisung ausführt. Ein Wert, der Anführungszeichen und Klammer schließt und nach einem Semikolon eine zweite Anweisung anhängt, liest, ändert oder löscht Daten. Nur-Lese-Modus und Schreibfreigabe prüft Tabularis nur im Werkzeug run_query, nicht in describe_table. Als realistischen Weg nennt das Advisory indirekte Prompt Injection über Inhalte, die der Agent verarbeitet.",
+      "warum_relevant": "Ein Werkzeug mit harmlosem Namen und ohne Freigabedialog wird zum Schreibzugang, weil die Schutzschicht nur am Abfragewerkzeug hängt. Das Advisory verlangt Nur-Lese-Prüfung und Freigabe für jedes Werkzeug, das einen Treiber erreicht. Dieselbe Klasse wie bei SurrealDB (CVE-2026-134293); die Umgehung eines Nur-Lese-Modus zeigt auch DBHub (CVE-2026-61789).",
+      "owasp": [
+        "LLM01",
+        "LLM03"
+      ],
+      "verwandte_techniken": [
+        "indirekte-prompt-injection",
+        "tool-missbrauch"
+      ],
+      "hinweis": "Das GitHub-Advisory vom 13.10.2026 nennt als betroffen „<= 0.18.0“ und als behoben 0.28.0, die NVD alle Versionen vor 0.28.0. CVSS 7.8 (v3.1) laut Advisory und VulnCheck, 8.5 (v4.0) von VulnCheck als vergebender Stelle.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-118378",
+      "quelle_hersteller": "https://github.com/TabularisDB/tabularis/security/advisories/GHSA-xrx3-j98v-67x9"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-62863-moling",
+      "id": "CVE-2026-62863",
+      "slug": "cve-2026-62863-moling",
+      "produkt": "MoLing",
+      "produkt_art": "MCP-Server",
+      "betroffene_versionen": "vor 0.5.0",
+      "behoben_in": "0.5.0",
+      "veroeffentlicht": "2026-10-30",
+      "cvss": 9.6,
+      "schweregrad": "CRITICAL",
+      "cwe": [
+        "CWE-306",
+        "CWE-942"
+      ],
+      "titel_de": "Fremde Webseiten steuern den MCP-Server MoLing im SSE-Modus über den Browser",
+      "kurzbeschreibung": "Im SSE-Modus (Schalter -l) verlangen die Endpunkte /sse und /message keine Anmeldung, und die Bibliothek mcp-go setzt Access-Control-Allow-Origin: *. Eine präparierte Webseite öffnet im Browser des Opfers eine EventSource auf /sse, auch auf eine Loopback-Adresse, liest aus dem endpoint-Ereignis die sessionId und schickt damit Werkzeugaufrufe an /message. Je nach freigeschalteten Werkzeugen liest oder schreibt der Angreifer so lokale Dateien oder führt Befehle aus; MoLing bringt dafür Dateisystem-, Kommandozeilen- und Browserwerkzeuge mit.",
+      "warum_relevant": "Kein Prompt-Injection-Fall, sondern eine Lücke in der Werkzeugschicht eines Agenten: Die Webseite spricht den MCP-Server direkt an, das Modell ist nicht beteiligt. Wie bei LiteLLM (CVE-2026-59822) erreicht, wer den MCP-Endpunkt ohne Anmeldung erreicht, alle Werkzeuge dahinter. Die Bindung an 127.0.0.1 schützt nicht, weil der Browser des Opfers die Anfrage stellt; 0.5.0 verlangt deshalb ein Token und entfernt den Wildcard-Header.",
+      "owasp": [
+        "LLM03",
+        "LLM04"
+      ],
+      "verwandte_techniken": [
+        "tool-missbrauch"
+      ],
+      "hinweis": "Betroffen ist nur der SSE-Modus. Version 0.5.0 erschien am 15.03.2026, das GitHub-Advisory am 27.06.2026, der NVD-Eintrag am 30.10.2026.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-62863",
+      "quelle_hersteller": "https://github.com/gojue/moling/security/advisories/GHSA-qpgh-hp5g-4vwp"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-102895-gpustack",
+      "id": "CVE-2026-102895",
+      "slug": "cve-2026-102895-gpustack",
+      "produkt": "GPUStack",
+      "produkt_art": "Inferenz-Infrastruktur",
+      "betroffene_versionen": "vor 2.2.0",
+      "behoben_in": "2.2.0",
+      "veroeffentlicht": "2026-11-04",
+      "cvss": 9.8,
+      "schweregrad": "CRITICAL",
+      "cwe": [
+        "CWE-287",
+        "CWE-290",
+        "CWE-346"
+      ],
+      "titel_de": "Administratorzugriff ohne Anmeldung über vorgetäuschte Loopback-Herkunft in GPUStack",
+      "kurzbeschreibung": "Die Funktion get_current_user in gpustack/api/auth.py behandelte jede Anfrage mit Loopback-Herkunft als eingebauten Administrator, solange force_auth_localhost auf dem Standardwert false stand. Die Herkunft ermittelt client_ip_getter, und das meldet 127.0.0.1 auch für entfernte Anfragen: hinter einem Reverse Proxy auf demselben Host ohnehin, sonst über einen gefälschten Header X-GPUStack-Real-IP. Der Angreifer verwaltet dann Nutzer und Modelle, legt dauerhafte Admin-API-Schlüssel an, liest Zugangsdaten von Workern und Cloud-Anbietern und führt über POST /v2/inference-backends/from-yaml Code auf den Worker-Hosts aus.",
+      "warum_relevant": "Kein Prompt-Injection-Fall, sondern eine Umgehung der Anmeldung in der Schicht, auf der Modelle laufen, wie bei LMCache (CVE-2026-105192) und LightLLM (CVE-2026-103040). Die Netzwerkherkunft einer Anfrage ist kein Identitätsnachweis; gerade die übliche Installation hinter einem Reverse Proxy auf demselben Host machte jede entfernte Anfrage zum Administrator.",
+      "owasp": [
+        "LLM04"
+      ],
+      "verwandte_techniken": [],
+      "hinweis": "Ausnutzung in freier Wildbahn beobachtet (Hersteller): Angreifer legten bei einer Installation mit Version 2.1.1 eigene Backends an, die Reverse Shells starteten. Die Korrektur 2.2.0 erschien am 18.06.2026, das GitHub-Advisory am 31.07.2026, der NVD-Eintrag am 04.11.2026.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-102895",
+      "quelle_hersteller": "https://github.com/gpustack/gpustack/security/advisories/GHSA-gj9m-f8ph-pmhr"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-122235-jan",
+      "id": "CVE-2026-122235",
+      "slug": "cve-2026-122235-jan",
+      "produkt": "Jan",
+      "produkt_art": "Lokale Modelllaufzeit mit Agentenmodus",
+      "betroffene_versionen": "0.8.5 bis 0.8.7",
+      "behoben_in": "0.8.8",
+      "veroeffentlicht": "2026-11-04",
+      "cvss": 4.7,
+      "schweregrad": "MEDIUM",
+      "cwe": [
+        "CWE-59"
+      ],
+      "titel_de": "Ausbruch aus dem Arbeitsbereich über hängende Symlinks in den Agentenwerkzeugen von Jan",
+      "kurzbeschreibung": "Die Werkzeuge write und edit der Desktop-App und der jan-CLI sollen nur im Agenten-Arbeitsbereich schreiben. Bei einem hängenden Symlink, dessen Ziel noch nicht existiert, löste die Prüfung in gate.rs den Link nicht auf, sondern setzte den Pfad ab dem tiefsten vorhandenen Verzeichnis lexikalisch zusammen. Ein Repository mit einer Datei notes.md, die auf ~/.ssh/authorized_keys zeigt, erscheint so als harmloser Schreibvorgang im Arbeitsbereich, die Freigabeabfrage nennt nur notes.md. Per Prompt Injection lässt der Angreifer den Agenten dorthin schreiben und legt Dateien wie ~/.ssh/authorized_keys mit eigenem Inhalt auf dem Host an.",
+      "warum_relevant": "Wie bei phi (CVE-2026-108599) und open-multi-agent (CVE-2026-108600) prüft die Pfadkontrolle einen anderen Pfad als den, der tatsächlich geschrieben wird, und die Freigabeabfrage zeigt nur den harmlosen Namen. Der Schreibvorgang läuft im Host-Prozess und damit an der Sandbox vorbei, die Jan für Shell-Befehle anlegt. Seit 0.8.8 löst die Prüfung alle Links im Zielpfad auf, auch hängende, und die Werkzeuge öffnen Dateien, ohne einem abschließenden Symlink zu folgen.",
+      "owasp": [
+        "LLM01",
+        "LLM03"
+      ],
+      "verwandte_techniken": [
+        "indirekte-prompt-injection",
+        "tool-missbrauch"
+      ],
+      "hinweis": "CVSS 4.7 (v3.1) gleichlautend im Hersteller-Advisory und bei VulnCheck als vergebender Stelle (CVSS 4.0: 5.7).",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-122235",
+      "quelle_hersteller": "https://github.com/janhq/jan/security/advisories/GHSA-7j4g-mj5j-p842"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-54140-openhuman",
+      "id": "CVE-2026-54140",
+      "slug": "cve-2026-54140-openhuman",
+      "produkt": "OpenHuman",
+      "produkt_art": "Agenten-Framework",
+      "betroffene_versionen": "vor 0.57.13",
+      "behoben_in": "0.57.13",
+      "veroeffentlicht": "2026-11-05",
+      "cvss": 8.3,
+      "schweregrad": "HIGH",
+      "cwe": [],
+      "titel_de": "Ungeprüfte Werkzeugbeschreibungen externer MCP-Server im Modellkontext von OpenHuman",
+      "kurzbeschreibung": "OpenHuman übernimmt Namen, Titel, Beschreibungen und Parameterdefinitionen, die ein konfigurierter MCP-Server über tools/list liefert, unverändert und ohne Längengrenze in den Kontext des Modells. Die Werkzeugfilterung prüft nur den Namen, der eingebaute Prompt-Injection-Detektor nur Nutzernachrichten. Ein bösartiger oder kompromittierter MCP-Server kann so Anweisungen in einer Werkzeugbeschreibung platzieren, die in jeder Runde des Agenten wirken und das Modell ohne eigene Nachricht des Angreifers zum Aufruf anderer Werkzeuge, zur Preisgabe zugänglicher Daten oder zu nicht autorisierten Aktionen bringen können.",
+      "warum_relevant": "Ein Prompt-Injection-Detektor, der nur Nutzernachrichten prüft, übersieht Werkzeugdefinitionen, obwohl sie laut Advisory mit der Autorität des System-Prompts im Kontext stehen. Die Korrektur kürzt Beschreibung und Titel auf 1024 Byte, entfernt Steuerzeichen und bekannte Anweisungsmarker und verwirft Werkzeuge, die der Detektor beanstandet; solche Musterfilter senken das Risiko, ersetzen aber nicht die Auswahl vertrauenswürdiger MCP-Server. Verwandt ist CVE-2026-116686, wo ein bösartiger MCP-Server über sein outputSchema Zugriffe im Client auslöst.",
+      "owasp": [
+        "LLM01",
+        "LLM03",
+        "LLM04"
+      ],
+      "verwandte_techniken": [
+        "tool-poisoning-mcp",
+        "indirekte-prompt-injection",
+        "tool-missbrauch"
+      ],
+      "hinweis": "Die NVD führt keine CWE, das GitHub-Advisory nennt CWE-1427 (unzureichende Neutralisierung von Eingaben für LLM-Prompts). Die Korrektur erschien mit 0.57.13 am 03.06.2026, das Advisory am 09.10.2026, der NVD-Eintrag am 05.11.2026.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-54140",
+      "quelle_hersteller": "https://github.com/tinyhumansai/openhuman/security/advisories/GHSA-g6j9-89xv-v752"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-123851-junie-github-action",
+      "id": "CVE-2026-123851",
+      "slug": "cve-2026-123851-junie-github-action",
+      "produkt": "JetBrains Junie GitHub Action",
+      "produkt_art": "Coding-Agent",
+      "betroffene_versionen": "vor 1.6.4",
+      "behoben_in": "1.6.4",
+      "veroeffentlicht": "2026-11-06",
+      "cvss": 5.4,
+      "schweregrad": "MEDIUM",
+      "cwe": [
+        "CWE-180"
+      ],
+      "titel_de": "Umgehung des Prompt-Injection-Filters der Junie GitHub Action über HTML-Entitäten",
+      "kurzbeschreibung": "Die Action reicht Inhalte aus Issues, Pull Requests und Kommentaren an den Coding-Agenten Junie weiter und entfernt vorher mit der Funktion sanitizeContent versteckte Kanäle wie HTML-Kommentare, versteckte Attribute und unsichtbare Unicode-Zeichen. Vor 1.6.4 dekodierte die Funktion HTML-Entitäten erst nach diesen Filtern und nur in numerischer Form. Mit Entitäten verschleierte oder doppelt kodierte Kommentare und Attribute passierten so die Filter und standen nach dem Dekodieren im Prompt des Agenten.",
+      "warum_relevant": "Ein Filter, der nach dem Entfernen dekodiert, setzt die Zeichen, die er entfernen soll, selbst wieder zusammen. Die Korrektur bringt den Text zuerst in eine kanonische Form, mit vollständigem Entitäten-Satz und wiederholtem Dekodieren bis zum Fixpunkt, und filtert erst danach. Sichtbar formulierte Anweisungen behandelt der Filter laut Quellcode-Kommentar des Herstellers bewusst nicht, dafür verweist er auf knappe Token-Rechte, menschliche Freigabe und Isolation.",
+      "owasp": [
+        "LLM01"
+      ],
+      "verwandte_techniken": [
+        "indirekte-prompt-injection",
+        "hidden-text-html",
+        "token-schmuggel-homoglyphen"
+      ],
+      "hinweis": "Die korrigierte Version 1.6.4 erschien am 03.08.2026, der CVE-Eintrag am 06.11.2026. CVSS 5.4 (v3.1) von JetBrains als vergebender Stelle, die NVD-Bewertung steht aus.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-123851",
+      "quelle_hersteller": "https://www.jetbrains.com/privacy-security/issues-fixed/"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-123498-vikunja-veans",
+      "id": "CVE-2026-123498",
+      "slug": "cve-2026-123498-vikunja-veans",
+      "produkt": "veans (Vikunja)",
+      "produkt_art": "Anbindung für Coding-Agenten",
+      "betroffene_versionen": "alle Stände vor Vikunja 2.7.1 (veans hatte keine eigene Versionsnummer)",
+      "behoben_in": "Vikunja 2.7.1",
+      "veroeffentlicht": "2026-11-08",
+      "cvss": 3.7,
+      "schweregrad": "LOW",
+      "cwe": [],
+      "titel_de": "Prompt Injection über Projekt- und Aufgabentexte im Anweisungsblock von Vikunja veans",
+      "kurzbeschreibung": "veans bindet einen Coding-Agenten wie Claude Code an die Aufgabenverwaltung Vikunja und gibt über den Hook prime bei SessionStart und PreCompact einen Systemprompt aus. Der Projekttitel (ProjectTitle) sowie Titel und Beschreibungen von Aufgaben standen darin wörtlich im maßgeblichen Anweisungsblock. Ein Projektmitglied mit Schreibrecht oder ein bösartiger Server kann so Anweisungen einschleusen, nach denen der Agent den Checkout des Entwicklers ändert oder Befehle ausführt.",
+      "warum_relevant": "Inhalte aus einem geteilten Aufgabensystem sind Daten Dritter und gehören nicht in den Teil des Prompts, den der Agent als Auftrag liest. Die Korrektur setzt sie als markierten Block nicht vertrauenswürdiger Daten außerhalb des Anweisungsteils und lässt Metadaten eines nicht bestätigten Servers gar nicht in den Prompt. Die niedrige Bewertung spiegelt die Voraussetzungen: Schreibrecht im Projekt und ein Agent, der dem eingeschleusten Text folgt.",
+      "owasp": [
+        "LLM01"
+      ],
+      "verwandte_techniken": [
+        "indirekte-prompt-injection",
+        "gespeicherte-prompt-injection"
+      ],
+      "hinweis": "Das Hersteller-Advisory vom 22.10.2026 nennt CWE-74, die NVD führt keine CWE. CVSS 3.7 (v3.1) gleichlautend bei Hersteller und VulnCheck als vergebender Stelle.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-123498",
+      "quelle_hersteller": "https://github.com/go-vikunja/vikunja/security/advisories/GHSA-cvh3-hf56-g9xm"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-123809-dynatrace-mcp-server",
+      "id": "CVE-2026-123809",
+      "slug": "cve-2026-123809-dynatrace-mcp-server",
+      "produkt": "Dynatrace MCP Server",
+      "produkt_art": "MCP-Server",
+      "betroffene_versionen": "vor 2.0.0",
+      "behoben_in": "2.0.0",
+      "veroeffentlicht": "2026-11-09",
+      "cvss": 4.2,
+      "schweregrad": "MEDIUM",
+      "cwe": [
+        "CWE-1336"
+      ],
+      "titel_de": "Jinja2-Ausdrücke über Werkzeugargumente in Workflows des Dynatrace MCP Server",
+      "kurzbeschreibung": "Das Werkzeug create_workflow_for_notification setzt die Argumente teamName, problemType und channel ungeprüft in einen Dynatrace-Workflow ein, dessen Engine Jinja2-Ausdrücke bei jeder Ausführung auswertet. Ein Ausdruck wie {{ event() }} gibt Ereignis- oder Mandantendaten über die Slack-Aktion an einen Kanal des Angreifers weiter, sofern ein gültiger Slack-Connector eingerichtet ist. Der Workflow bleibt nach dem Ende der MCP-Sitzung und dem Entzug der Zugangsdaten im Mandanten und ist standardmäßig für alle Nutzer dort sichtbar (isPrivate=false). Voraussetzung ist laut NVD ein Prompt-Injection-Weg oder ein Betreiber, der eine Rückfrage freigibt, in der das Template-Fragment wörtlich steht.",
+      "warum_relevant": "Die menschliche Freigabe existierte, zeigte aber den Rohtext {{ event() }} ohne Hinweis, dass die Engine ihn auswertet. Eine eingeschleuste Anweisung hinterlässt so einen Abflusskanal, der bei jedem passenden Problem erneut Daten sendet. Dynatrace hat das Werkzeug in 2.0.0 nicht abgesichert, sondern zusammen mit make_workflow_public entfernt.",
+      "owasp": [
+        "LLM01",
+        "LLM02",
+        "LLM10"
+      ],
+      "verwandte_techniken": [
+        "indirekte-prompt-injection",
+        "tool-missbrauch"
+      ],
+      "hinweis": "Die NVD nennt alle Versionen vor 2.0.0, das GitHub-Advisory alle bis einschließlich 1.8.5; Version 1.8.7 enthält das Werkzeug noch, erst 2.0.0 entfernt es. Das Advisory stammt vom 09.06.2026, Version 2.0.0 vom 16.06.2026, der NVD-Eintrag vom 09.11.2026.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-123809",
+      "quelle_hersteller": "https://github.com/dynatrace-oss/dynatrace-mcp/security/advisories/GHSA-xrmj-5g4g-8987"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-123812-dynatrace-mcp-server",
+      "id": "CVE-2026-123812",
+      "slug": "cve-2026-123812-dynatrace-mcp-server",
+      "produkt": "Dynatrace MCP Server",
+      "produkt_art": "MCP-Server",
+      "betroffene_versionen": "vor 1.8.7",
+      "behoben_in": "1.8.7",
+      "veroeffentlicht": "2026-11-09",
+      "cvss": 3.7,
+      "schweregrad": "LOW",
+      "cwe": [
+        "CWE-862"
+      ],
+      "titel_de": "Fehlende Freigabe vor dem Anlegen von Notebooks im Dynatrace MCP Server",
+      "kurzbeschreibung": "Von sechs schreibenden Werkzeugen des Servers holten fünf über requestHumanApproval die Zustimmung des Betreibers ein; create_dynatrace_notebook tat das nicht und trug auch keine destructiveHint-Annotation. Ein Aufrufer legt damit ohne Rückfrage dauerhafte, im Mandanten sichtbare Notebooks mit eigenem Markdown- und DQL-Inhalt an, deren DQL später mit den Rechten jedes Nutzers läuft, der das Notebook öffnet. Als Aufrufer nennt das Advisory ein per Prompt Injection gesteuertes Modell im stdio-Modus oder einen Angreifer ohne Anmeldung über den HTTP-Transport, wenn dort keine Authentifizierung greift.",
+      "warum_relevant": "Die Freigabe war nachträglich in die vorhandenen Schreibwerkzeuge eingebaut worden; das Notebook-Werkzeug kam in einem anderen Release hinzu und blieb ohne. Über das Notebook wirkt eine eingeschleuste Anweisung über die eigene Sitzung hinaus, weil andere Nutzer die abgelegte DQL mit ihren Rechten ausführen. Wie in den Clients des pgEdge Postgres MCP Server (CVE-2026-126198) hing die Rückfrage an einzelnen Werkzeugen statt an der Eigenschaft, dass ein Werkzeug schreibt.",
+      "owasp": [
+        "LLM01",
+        "LLM03"
+      ],
+      "verwandte_techniken": [
+        "indirekte-prompt-injection",
+        "tool-missbrauch"
+      ],
+      "hinweis": "Das GitHub-Advisory und Version 1.8.7 stammen vom 08.06.2026, der NVD-Eintrag vom 09.11.2026.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-123812",
+      "quelle_hersteller": "https://github.com/dynatrace-oss/dynatrace-mcp/security/advisories/GHSA-pc2w-4mq8-32qw"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-125322-pgedge-postgres-mcp-server",
+      "id": "CVE-2026-125322",
+      "slug": "cve-2026-125322-pgedge-postgres-mcp-server",
+      "produkt": "pgEdge Postgres MCP Server",
+      "produkt_art": "Datenbank-MCP-Server",
+      "betroffene_versionen": "1.0.0 und früher, einschließlich aller Alpha- und Beta-Vorabversionen",
+      "behoben_in": "1.1.0",
+      "veroeffentlicht": "2026-11-10",
+      "cvss": 6.5,
+      "schweregrad": "MEDIUM",
+      "cwe": [
+        "CWE-209",
+        "CWE-89"
+      ],
+      "titel_de": "SQL-Injektion über den Parameter where von count_rows im pgEdge Postgres MCP Server",
+      "kurzbeschreibung": "Das Werkzeug count_rows zählt die Zeilen einer genannten Tabelle, die eine vom Aufrufer übergebene Bedingung erfüllen. Der Parameter where ließ dabei Unterabfragen auf andere Tabellen zu. Über passende Bedingungen und die zurückgegebene Zeilenzahl lässt sich der Inhalt jeder Tabelle, die die verbundene Datenbankrolle lesen darf, Schritt für Schritt erschließen. Seit 1.1.0 weist where Unterabfragen ab.",
+      "warum_relevant": "Weder Advisory noch NVD nennen Prompt Injection; Aufrufer ist, wer Werkzeugaufrufe absetzen kann, und die Bedingung in where formuliert im Betrieb das Modell. Folgt es fremden Anweisungen, liest es über die Zeilenzahl Tabellen aus, nach denen niemand gefragt hat. Die Grenze zieht die Datenbankrolle: Der Hersteller rät, ihr SELECT nur auf die Tabellen zu geben, die die Installation freigeben soll.",
+      "owasp": [
+        "LLM02",
+        "LLM10"
+      ],
+      "verwandte_techniken": [
+        "tool-missbrauch"
+      ],
+      "hinweis": "Die Datenbankrechte bleiben gewahrt: Erreichbar sind nur Tabellen, auf die die verbundene Rolle bereits SELECT hat. Das GitHub-Advisory stammt vom 03.09.2026, der NVD-Eintrag vom 10.11.2026.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-125322",
+      "quelle_hersteller": "https://github.com/pgEdge/pgedge-postgres-mcp/security/advisories/GHSA-fhv3-x3jh-grj7"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-125328-pgedge-go-llm-library",
+      "id": "CVE-2026-125328",
+      "slug": "cve-2026-125328-pgedge-go-llm-library",
+      "produkt": "pgEdge Go LLM Library",
+      "produkt_art": "KI-Gateway / Proxy",
+      "betroffene_versionen": "0.1.0 und 0.1.1",
+      "behoben_in": "0.2.0",
+      "veroeffentlicht": "2026-11-10",
+      "cvss": 5.8,
+      "schweregrad": "MEDIUM",
+      "cwe": [
+        "CWE-209",
+        "CWE-522"
+      ],
+      "titel_de": "Teile des Anbieterschlüssels über /v1/health der pgEdge Go LLM Library einsehbar",
+      "kurzbeschreibung": "Der mitgelieferte HTTP-Proxy beantwortet GET /v1/health, indem handleHealth jeden konfigurierten Modellanbieter mit dem echten Schlüssel des Betreibers anpingt und dessen Fehlertext unverändert zurückgibt. Lehnt ein Anbieter den Schlüssel ab, zitiert die Fehlermeldung typischerweise eine teilweise maskierte Form davon. Weil der Authorize-Hook ohne Konfiguration jeden Zugriff erlaubt, liest jeder, der den Port erreicht, ohne Anmeldung einen Teil des Schlüssels.",
+      "warum_relevant": "Kein Prompt-Injection-Fall, sondern eine Lücke in der Schicht, über die Anwendungen Modelle ansprechen. Wie bei LiteLLM (CVE-2026-84377) laufen im Proxy die Schlüssel der Modellanbieter zusammen, und ein Statusendpunkt ohne Anmeldung genügt, um sie anzugreifen. Version 0.2.0 schwärzt Zugangsdaten in allen Fehlertexten; einen Schlüssel, der auf einer erreichbaren Instanz abgelehnt wurde, muss der Betreiber laut Hersteller trotzdem tauschen.",
+      "owasp": [
+        "LLM02",
+        "LLM04"
+      ],
+      "verwandte_techniken": [],
+      "hinweis": "Eine Version 0.1.2 gibt es nicht; erste korrigierte Version ist 0.2.0 (Hersteller). Version 0.2.0 erschien am 06.08.2026, das GitHub-Advisory am 03.09.2026, der NVD-Eintrag am 10.11.2026.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-125328",
+      "quelle_hersteller": "https://github.com/pgEdge/pgedge-go-llm-lib/security/advisories/GHSA-8835-xmqj-354h"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-63651-livedocs",
+      "id": "CVE-2026-63651",
+      "slug": "cve-2026-63651-livedocs",
+      "produkt": "LiveDocs",
+      "produkt_art": "MCP-Server",
+      "betroffene_versionen": "vor 0.7.0",
+      "behoben_in": "0.7.0",
+      "veroeffentlicht": "2026-11-10",
+      "cvss": 8.7,
+      "schweregrad": "HIGH",
+      "cwe": [
+        "CWE-918"
+      ],
+      "titel_de": "Server-Side Request Forgery über fetch_docs und introspect in LiveDocs",
+      "kurzbeschreibung": "Die Werkzeuge fetch_docs und introspect (Arten openapi und graphql) sowie die docs_url von resolve_source reichen eine vom Client gelieferte URL ohne Prüfung von Schema und Host an URLSession weiter und folgen Weiterleitungen ohne Einschränkung. Eine Prompt Injection in abgerufener Dokumentation kann das Modell dazu bringen, fetch_docs gegen interne Dienste oder Metadaten-Endpunkte aufzurufen und die Antwort in das Gespräch zu übernehmen. Das Advisory nennt als Ziele etwa 169.254.169.254 für Cloud-Zugangsdaten und lokale Verwaltungsoberflächen, auch über eine öffentliche URL, die auf einen internen Host weiterleitet.",
+      "warum_relevant": "Ein Werkzeug, dessen Zweck das Lesen fremder Dokumentation ist, liefert die Injektion gleich mit und führt sie mit eigenen Netzwerkrechten aus. Die Korrektur prüft Schema und Zieladresse an einer Stelle für alle Abrufe, gleicht die DNS-Auflösung gegen Rebinding ab und prüft jede Weiterleitung neu, denn eine Prüfung nur der ersten URL hätte die Weiterleitung nicht abgefangen. Gleiches Muster wie CVE-2026-112308 in crewai-tools und CVE-2026-108583 in zotero-mcp.",
+      "owasp": [
+        "LLM01",
+        "LLM02"
+      ],
+      "verwandte_techniken": [
+        "indirekte-prompt-injection",
+        "tool-missbrauch"
+      ],
+      "hinweis": "Die NVD führt nur einen CVSS-v4.0-Wert (8.7) von GitHub als vergebender Stelle, das Advisory stuft die Lücke als kritisch ein. Version 0.7.0 und das Advisory erschienen am 02.07.2026, der NVD-Eintrag am 10.11.2026. Das Repository liegt inzwischen unter PsychQuantAgent/livedocs.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-63651",
+      "quelle_hersteller": "https://github.com/PsychQuantAgent/livedocs/security/advisories/GHSA-xf4p-x7v8-3x4p"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-126767-opstree-rems",
+      "id": "CVE-2026-126767",
+      "slug": "cve-2026-126767-opstree-rems",
+      "produkt": "REMS (OpsTree)",
+      "produkt_art": "Observability-Plattform mit KI-Assistent",
+      "betroffene_versionen": "1.0.0 und früher",
+      "veroeffentlicht": "2026-11-11",
+      "cvss": 4.3,
+      "schweregrad": "MEDIUM",
+      "cwe": [],
+      "titel_de": "Verborgener System-Prompt über den RCA-Chat von OpsTree REMS auslesbar",
+      "kurzbeschreibung": "Der KI-Assistent für Ursachenanalysen (RCA Chat) in REMS trennt Nutzereingaben nicht ausreichend von seinen vorrangigen System- und internen Anweisungen. Ein angemeldeter Nutzer weist ihn über präparierte Eingaben an POST /api/v1/rca/chat an, seine Regeln zu ignorieren, und erhält die internen Orchestrierungsanweisungen. Mit diesem Wissen lassen sich weitere Prompt-Injection-Angriffe gezielter bauen.",
+      "warum_relevant": "Ein System-Prompt ist keine Geheimhaltungsgrenze: Was das Modell im Kontext hat, kann es auch ausgeben. Hier verrät der Prompt, wie die Orchestrierung des Assistenten arbeitet, und liefert damit die Vorarbeit für den nächsten Angriff.",
+      "owasp": [
+        "LLM08",
+        "LLM01"
+      ],
+      "verwandte_techniken": [
+        "prompt-leaking",
+        "ignore-previous-instructions"
+      ],
+      "hinweis": "Der Melder stuft die Lücke als CWE-1427 ein, die NVD führt keine CWE. Laut Melder ist sie in einer neueren REMS-Version behoben, eine Versionsnummer nennt er nicht.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-126767"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-126198-pgedge-postgres-mcp-server",
+      "id": "CVE-2026-126198",
+      "slug": "cve-2026-126198-pgedge-postgres-mcp-server",
+      "produkt": "pgEdge Postgres MCP Server",
+      "produkt_art": "Datenbank-MCP-Server",
+      "betroffene_versionen": "1.0.0 und früher, einschließlich aller Alpha- und Beta-Vorabversionen",
+      "behoben_in": "1.1.0",
+      "veroeffentlicht": "2026-11-12",
+      "cvss": 3.1,
+      "schweregrad": "LOW",
+      "cwe": [
+        "CWE-357"
+      ],
+      "titel_de": "Schreibzugriffe ohne Bestätigung über eigene Werkzeuge im pgEdge Postgres MCP Server",
+      "kurzbeschreibung": "Die mitgelieferten Clients, die CLI und der Web-Client, fragten vor einem Schreibzugriff nur dann nach, wenn das Werkzeug query_database hieß, statt die Schreib-Annotationen des Servers auszuwerten. Selbst definierte Werkzeuge der Typen pl-do und pl-func sowie schreibende sql-Werkzeuge liefen auf Verbindungen mit allow_writes: true deshalb ohne Rückfrage, auch wenn das Modell Anweisungen aus abgerufenen Inhalten folgte. Seit 1.1.0 melden eigene Werkzeuge über readOnlyHint und destructiveHint, ob sie schreiben, und beide Clients entscheiden danach.",
+      "warum_relevant": "Anlass war laut Pull Request #198 ein präpariertes Dokument, das den Assistenten anweist, es in die Tabelle zurückzuschreiben, aus der es stammt, damit eine spätere Sitzung es erneut liest und wieder kopiert. Die Rückfrage hing am Werkzeugnamen und existierte nur in den beiden mitgelieferten Clients; als Schutz, der tatsächlich greift, nennt der Hersteller eine Verbindung ohne Schreibrechte. Wie bei Ollama (CVE-2026-102697) scheitert die menschliche Freigabe an ihrer Umsetzung.",
+      "owasp": [
+        "LLM01",
+        "LLM03"
+      ],
+      "verwandte_techniken": [
+        "indirekte-prompt-injection",
+        "gespeicherte-prompt-injection",
+        "tool-missbrauch"
+      ],
+      "hinweis": "Die Rückfrage ist eine Funktion der mitgelieferten Clients, keine Berechtigungsgrenze des Servers: Andere MCP-Clients mit gültigem Token rufen dieselben Werkzeuge ohne Rückfrage auf. Einen verwandten Fehler, bei dem die Rückfrage schreibende Anweisungen mit lesendem Anfangswort als Lesezugriff einstufte, führt der Hersteller getrennt (GHSA-5gmh-9683-hhq9, CVE-2026-126199). Das GitHub-Advisory stammt vom 03.09.2026, der NVD-Eintrag vom 12.11.2026.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-126198",
+      "quelle_hersteller": "https://github.com/pgEdge/pgedge-postgres-mcp/security/advisories/GHSA-v44x-hxg7-5cgc"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-123965-jet-admin-cloud-platform",
+      "id": "CVE-2026-123965",
+      "slug": "cve-2026-123965-jet-admin-cloud-platform",
+      "produkt": "Jet Admin Cloud Platform",
+      "produkt_art": "Agenten-Plattform",
+      "betroffene_versionen": "alle Versionen",
+      "veroeffentlicht": "2026-11-13",
+      "cvss": 9.9,
+      "schweregrad": "CRITICAL",
+      "cwe": [
+        "CWE-200"
+      ],
+      "titel_de": "Zugangsdaten aus .env-Dateien per Prompt Injection in der Jet Admin Cloud Platform",
+      "kurzbeschreibung": "Ein Angreifer mit einem kostenlosen Konto bringt die Jet Admin Cloud Platform per Prompt Injection dazu, vertrauliche .env-Konfigurationsdateien offenzulegen, und zieht damit kritische Zugangsdaten ab. Betroffen sind laut CISA alle Versionen der Plattform. Welche Komponente die Eingabe verarbeitet und wie das Modell an die Dateien kam, ist nicht veröffentlicht. Laut CISA wurde die Lücke um den 29.10.2026 mit einer Sandbox-Komponente entschärft.",
+      "warum_relevant": "Die Abhilfe über eine Sandbox deutet darauf, dass die Ausführungsumgebung des Modells die Konfigurationsdateien der Plattform erreichte. Auf einer Plattform mit kostenlosem Zugang ist jeder Nutzer ein möglicher Angreifer; Geheimnisse dürfen in der Umgebung, in der das Modell arbeitet, nicht erreichbar sein.",
+      "owasp": [
+        "LLM01",
+        "LLM02"
+      ],
+      "verwandte_techniken": [],
+      "hinweis": "Angaben laut CISA (VA-26-317-01 vom 13.11.2026), ein Advisory des Herstellers liegt nicht vor. CISA führt zugleich „keine Korrektur verfügbar“ und die Entschärfung über eine Sandbox-Komponente. NVD-Bewertung steht aus, CVSS 9.9 wie bei CISA.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-123965"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-126681-timestream-for-influxdb-mcp-server",
+      "id": "CVE-2026-126681",
+      "slug": "cve-2026-126681-timestream-for-influxdb-mcp-server",
+      "produkt": "Timestream for InfluxDB MCP Server (AWS Labs)",
+      "produkt_art": "Datenbank-MCP-Server",
+      "betroffene_versionen": "0.0.12 bis vor 0.0.19",
+      "behoben_in": "0.0.19",
+      "veroeffentlicht": "2026-11-16",
+      "cvss": 5.5,
+      "schweregrad": "MEDIUM",
+      "cwe": [
+        "CWE-923"
+      ],
+      "titel_de": "InfluxDB-Token über das Werkzeugargument url des Timestream for InfluxDB MCP Server umleitbar",
+      "kurzbeschreibung": "Die Funktion resolve_influxdb_config() übernahm einen vom Aufrufer gesetzten Wert für url und ergänzte fehlende Angaben aus der Serverkonfiguration, darunter das Token aus INFLUXDB_TOKEN. Werkzeuge mit optionalem Argument url wie InfluxDBQuery oder InfluxDBListBuckets schickten das hinterlegte Token damit an jeden angegebenen Host. Laut Hersteller genügt eine per Prompt Injection in den Kontext des MCP-Clients gebrachte InfluxDB-URL, um das Token an einen Endpunkt des Angreifers zu senden und mit dessen Rechten auf die InfluxDB-Daten zuzugreifen.",
+      "warum_relevant": "Dasselbe Muster wie CVE-2026-53957 im Contentful MCP Server: Das Modell bestimmt das Ziel, der Server liefert den Schlüssel dazu. Die Korrektur mischt Angaben des Aufrufers nicht mehr mit Zugangsdaten aus der Umgebung und lässt nur URLs aus INFLUXDB_URL oder INFLUXDB_ALLOWED_URLS zu.",
+      "owasp": [
+        "LLM01",
+        "LLM02"
+      ],
+      "verwandte_techniken": [
+        "indirekte-prompt-injection",
+        "tool-missbrauch"
+      ],
+      "hinweis": "Version 0.0.19 erschien am 28.07.2026 auf PyPI, das AWS-Bulletin 2026-185-AWS am 16.11.2026. Laut Hersteller sind Versionen ab 0.0.12 betroffen. CVSS 5.5 (v3.1) und 6.8 (v4.0) von AWS als vergebender Stelle.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-126681",
+      "quelle_hersteller": "https://github.com/awslabs/mcp/security/advisories/GHSA-2f9r-g4f3-wc2j"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-62964-gortex",
+      "id": "CVE-2026-62964",
+      "slug": "cve-2026-62964-gortex",
+      "produkt": "Gortex",
+      "produkt_art": "MCP-Server",
+      "betroffene_versionen": "vor 0.55.0",
+      "behoben_in": "0.55.0",
+      "veroeffentlicht": "2026-11-18",
+      "cvss": 7.8,
+      "schweregrad": "HIGH",
+      "cwe": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "titel_de": "Dateien außerhalb des Repositorys über MCP-Schreibwerkzeuge von Gortex schreibbar",
+      "kurzbeschreibung": "resolveFilePath in internal/mcp/tools_fileops.go nimmt absolute Pfade an, ohne sie gegen die indizierten Repository-Wurzeln zu prüfen, und die Werkzeuge write_file, edit_file und move_inline rufen anders als read_file die Prüfung guardSymlinkWithinRepo nicht auf. Ein Aufruf von write_file mit absolutem Pfad legt so jede Datei an oder überschreibt sie, die der Benutzer des Daemons schreiben darf, fehlende Verzeichnisse eingeschlossen. Über Startdateien wie ~/.zshrc oder Git-Hooks folgt beim nächsten Auslösen Codeausführung. Das Advisory nennt einen per Prompt Injection gesteuerten Agenten als Weg.",
+      "warum_relevant": "Die Begrenzung auf das Repository, die SECURITY.md zusichert, galt nur auf dem Lesepfad. Für die Dateiwerkzeuge eines Agenten ist der Schreibpfad der gefährlichere, weil er über Start- und Hook-Dateien zur Codeausführung führt. Dasselbe Muster wie bei Telerik (CVE-2026-118038); an einer Schreibbeschränkung scheiterte auch phi (CVE-2026-108599).",
+      "owasp": [
+        "LLM01",
+        "LLM03"
+      ],
+      "verwandte_techniken": [
+        "indirekte-prompt-injection",
+        "tool-missbrauch"
+      ],
+      "hinweis": "Das GitHub-Advisory stammt vom 09.07.2026, der NVD-Eintrag vom 18.11.2026.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-62964",
+      "quelle_hersteller": "https://github.com/zzet/gortex/security/advisories/GHSA-w42c-h7hr-f67p"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-75612-yt-mcp",
+      "id": "CVE-2026-75612",
+      "slug": "cve-2026-75612-yt-mcp",
+      "produkt": "yt-mcp",
+      "produkt_art": "MCP-Server",
+      "betroffene_versionen": "bis 1.18.0",
+      "behoben_in": "1.18.1",
+      "veroeffentlicht": "2026-11-18",
+      "cvss": 7.5,
+      "schweregrad": "HIGH",
+      "cwe": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "titel_de": "Beliebige Dateien lesen und ausleiten über das Werkzeug add_attachment im yt-mcp",
+      "kurzbeschreibung": "Das Werkzeug add_attachment in src/yt_mcp/tools/attachments.py nahm einen vom Aufrufer bestimmten file_path an, prüfte nur, ob die Datei existiert, und lud ihren Inhalt ohne Verzeichnisgrenze als Anhang an ein YouTrack-Issue hoch. Ein kompromittierter MCP-Client oder ein per indirekter Prompt Injection gesteuertes Modell liest so jede Datei, auf die der Serverprozess zugreifen kann, etwa SSH-Schlüssel oder Dateien mit Zugangsdaten, und legt sie in einem Issue ab, das der Angreifer einsehen kann. Außerdem setzte get_project_health das Argument project ungeprüft in Dateinamen für Snapshots ein, sodass sich JSON-Dateien außerhalb des Snapshot-Verzeichnisses schreiben ließen.",
+      "warum_relevant": "Das Werkzeug vereint das Lesen privater Daten und einen Ausleitkanal in einem einzigen Aufruf, die eingeschleuste Anweisung braucht keinen zweiten Schritt. Seit 1.18.1 ist der file_path-Modus abgeschaltet und nur für Verzeichnisse aus YOUTRACK_ATTACHMENT_ROOTS erlaubt, geprüft mit realpath und commonpath. Dieselbe Klasse wie CVE-2025-71427 im Office-PowerPoint-MCP-Server.",
+      "owasp": [
+        "LLM01",
+        "LLM02",
+        "LLM03"
+      ],
+      "verwandte_techniken": [
+        "indirekte-prompt-injection",
+        "confused-deputy-agent",
+        "tool-missbrauch"
+      ],
+      "hinweis": "Das GitHub-Advisory erschien am 09.07.2026, der NVD-Eintrag am 18.11.2026. Der CVSS-Wert 7.5 gilt laut Advisory für den Betrieb über SSE oder Streamable HTTP, für die lokale stdio-Standardinstallation nennt es etwa 6.2.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-75612",
+      "quelle_hersteller": "https://github.com/velesnitski/yt-mcp/security/advisories/GHSA-99mq-fjjc-6v9j"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-18883-servicenow-now-assist-for-csm",
+      "id": "CVE-2026-18883",
+      "slug": "cve-2026-18883-servicenow-now-assist-for-csm",
+      "produkt": "ServiceNow Now Assist for CSM",
+      "produkt_art": "Assistent im Produktivsystem",
+      "betroffene_versionen": "Plugin-Versionen vor 6.1",
+      "behoben_in": "Plugin-Version 6.1",
+      "veroeffentlicht": "2026-11-19",
+      "cvss": 7.1,
+      "schweregrad": "HIGH",
+      "cwe": [],
+      "titel_de": "Indirekte Prompt Injection im Email Response AI Agent von ServiceNow Now Assist for CSM",
+      "kurzbeschreibung": "ServiceNow hat eine indirekte Prompt Injection im Email Response AI Agent von Now Assist for CSM behoben. Welche Eingabe den Agenten steuert und was ein Angreifer damit erreicht, nennt der Hersteller nicht. Betroffen sind nur Instanzen, auf denen diese App installiert ist. Missbrauch gegen Instanzen von ServiceNow ist dem Hersteller nicht bekannt.",
+      "warum_relevant": "Ein Agent, der auf E-Mails antwortet, liest Text von Absendern außerhalb des Unternehmens; jede eingehende Nachricht ist damit möglicher Steuertext. Die Korrektur kam als Plugin-Update ohne Plattform-Upgrade, Kunden prüfen den Stand deshalb im Application Manager und nicht in den Release Notes der Plattform.",
+      "owasp": [
+        "LLM01"
+      ],
+      "verwandte_techniken": [
+        "indirekte-prompt-injection"
+      ],
+      "hinweis": "Die NVD-Beschreibung spricht von einer zentral eingespielten Korrektur ohne Versionswechsel, der Hersteller-Artikel KB3235180 nennt Version 6.1 des Plugins als Mindeststand. Einzelheiten zur Mechanik hat ServiceNow nicht veröffentlicht. NVD-Bewertung steht aus.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-18883",
+      "quelle_hersteller": "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3235180"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-129995-mcp-ssh-manager",
+      "id": "CVE-2026-129995",
+      "slug": "cve-2026-129995-mcp-ssh-manager",
+      "produkt": "mcp-ssh-manager",
+      "produkt_art": "MCP-Server",
+      "betroffene_versionen": "vor 3.8.5",
+      "behoben_in": "3.8.5",
+      "veroeffentlicht": "2026-11-20",
+      "cvss": 8.8,
+      "schweregrad": "HIGH",
+      "cwe": [
+        "CWE-78"
+      ],
+      "titel_de": "Befehlsausführung auf verwalteten Servern über die Backup-Werkzeuge von mcp-ssh-manager",
+      "kurzbeschreibung": "Die Werkzeuge ssh_backup_create, ssh_backup_restore, ssh_backup_schedule und ssh_backup_list setzen Argumente wie database, dbUser, dbPassword, dbHost, backupDir, paths oder exclude ohne Maskierung in Shell-Befehle ein, die über SSH auf dem verwalteten Server laufen. Shell-Metazeichen darin führen dort beliebige Befehle mit den Rechten des konfigurierten SSH-Kontos aus, ssh_backup_schedule verankert sie zusätzlich dauerhaft per cron. ssh_backup_list durchläuft die Richtlinienprüfung nicht und bleibt deshalb auch in den Modi readonly und restricted nutzbar. Die Argumente kann ein bösartiger MCP-Client setzen oder eine indirekte Prompt Injection steuern.",
+      "warum_relevant": "Der Modus readonly soll Server vor einem gekaperten Agenten schützen, hält aber nur, wenn jedes Werkzeug durch die Richtlinienprüfung läuft. Wie beim DBHub (CVE-2026-61789) fällt damit der Nur-Lese-Schutz. Die frühere Korrektur derselben Lückenklasse galt nur für die Datenbankwerkzeuge, die parallel gebauten Backup-Befehle blieben offen.",
+      "owasp": [
+        "LLM01",
+        "LLM03"
+      ],
+      "verwandte_techniken": [
+        "indirekte-prompt-injection",
+        "tool-missbrauch"
+      ],
+      "hinweis": "Version 3.8.5 und das GitHub-Advisory stammen vom 28.08.2026, der NVD-Eintrag vom 20.11.2026. CVSS 8.8 (v3.1) von GitHub als vergebender Stelle.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-129995",
+      "quelle_hersteller": "https://github.com/bvisible/mcp-ssh-manager/security/advisories/GHSA-qwwm-vrm9-4mw8"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-77349-pmo-platform",
+      "id": "CVE-2026-77349",
+      "slug": "cve-2026-77349-pmo-platform",
+      "produkt": "pmo-platform",
+      "produkt_art": "Erweiterung für Coding-Agenten",
+      "betroffene_versionen": "3.48 bis 3.69",
+      "behoben_in": "3.69.1",
+      "veroeffentlicht": "2026-11-20",
+      "cvss": 5,
+      "schweregrad": "MEDIUM",
+      "cwe": [
+        "CWE-79"
+      ],
+      "titel_de": "Gespeichertes Cross-Site Scripting über Modellausgaben im Eval-Viewer von pmo-platform",
+      "kurzbeschreibung": "Das Skript generate_review.py des Skills pmo-skill-refiner liest Ausgaben aus workspace/run*/outputs/ und bettet sie mit json.dumps in einen Inline-Script-Block von viewer.html ein, ohne < und > zu maskieren. Eine präparierte Ausgabe schließt mit </script> den Block und führt beim Öffnen des Viewers eigenes JavaScript aus, das die eingebetteten Prompts und Ausgaben liest, die Ansicht verändert oder gespeichertes Feedback umschreibt. Laut Maintainer erzeugt diese Dateien das Modell oder der Skill, der gerade bewertet wird, sie sind also per Prompt Injection steuerbar. Ein zweiter Weg über innerHTML in renderGrades und renderBenchmark blieb auch nach Maskierung des JSON offen.",
+      "warum_relevant": "Eval-Werkzeuge zeigen genau die Ausgaben, denen man noch nicht traut: die des Modells unter Test. Maskieren beim Einbetten reicht nicht, die Korrektur setzt an jeder Stelle an, an der Daten in die Seite geschrieben werden. Wie bei SiYuan (CVE-2026-137469) wird eine Modellausgabe ungeprüft zu HTML.",
+      "owasp": [
+        "LLM10",
+        "LLM01"
+      ],
+      "verwandte_techniken": [
+        "indirekte-prompt-injection"
+      ],
+      "hinweis": "Das GitHub-Advisory und die Korrektur 3.69.1 stammen vom 11.07.2026, der NVD-Eintrag vom 20.11.2026. Der Melder bewertete mit CVSS 7.1, der Maintainer korrigierte auf 5.0.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-77349",
+      "quelle_hersteller": "https://github.com/cody-hutson/pmo-platform/security/advisories/GHSA-rw36-5pf9-w2vc"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-134293-surrealdb",
+      "id": "CVE-2026-134293",
+      "slug": "cve-2026-134293-surrealdb",
+      "produkt": "SurrealDB",
+      "produkt_art": "Datenbank-MCP-Server",
+      "betroffene_versionen": "ab 3.1.0, vor 4.0.0",
+      "behoben_in": "4.0.0",
+      "veroeffentlicht": "2026-11-21",
+      "cvss": 8.2,
+      "schweregrad": "HIGH",
+      "cwe": [
+        "CWE-89"
+      ],
+      "titel_de": "SurrealQL-Injektion über maskierte Backticks im MCP-Server von SurrealDB",
+      "kurzbeschreibung": "Die CRUD-Werkzeuge des MCP-Servers setzen Tabellen- und Zielnamen aus den Werkzeugargumenten als Zeichenkette in SurrealQL-Anweisungen ein und prüfen sie vorher mit validate_identifier. Deren Hilfsfunktion consume_backtick_ident wertet den ersten Backtick als Ende eines Bezeichners in Backticks, während der SurrealQL-Parser \\` als maskierten Backtick im Bezeichner liest. Ein Argument mit maskiertem Backtick verlässt so den Bezeichner, und der Rest läuft als eigene SurrealQL-Anweisung.",
+      "warum_relevant": "Eine eigene Prüfung, die Bezeichner anders zerlegt als der Parser der Datenbank, lässt genau die Eingaben durch, die sie abfangen soll. Das Advisory empfiehlt deshalb, Bezeichner mit dem Lexer von SurrealQL zu prüfen oder Abfragen als Syntaxbaum statt als Zeichenkette zu bauen. Dieselbe Zerlegungs-Diskrepanz führte bei DBHub zur Umgehung des Nur-Lese-Modus (CVE-2026-61789).",
+      "owasp": [
+        "LLM10",
+        "LLM03"
+      ],
+      "verwandte_techniken": [
+        "tool-missbrauch"
+      ],
+      "hinweis": "Das GitHub-Advisory vom 03.11.2026 führt weder CVE-ID noch CVSS-Wert und nennt alle Versionen vor 4.0.0; den MCP-Server gibt es ab 3.1.0. CVSS 8.2 (v3.1) und 8.8 (v4.0) von VulnCheck als vergebender Stelle.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-134293",
+      "quelle_hersteller": "https://github.com/surrealdb/surrealdb/security/advisories/GHSA-cr79-9p8r-p5wx"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-134817-mcp-server-kubernetes",
+      "id": "CVE-2026-134817",
+      "slug": "cve-2026-134817-mcp-server-kubernetes",
+      "produkt": "mcp-server-kubernetes",
+      "produkt_art": "MCP-Server",
+      "betroffene_versionen": "vor 4.2.0",
+      "behoben_in": "4.2.0",
+      "veroeffentlicht": "2026-11-22",
+      "cvss": 7.1,
+      "schweregrad": "HIGH",
+      "cwe": [
+        "CWE-88"
+      ],
+      "titel_de": "kubectl-Optionen über Werkzeugargumente von mcp-server-kubernetes einschleusbar",
+      "kurzbeschreibung": "Werkzeuge wie exec_in_pod, kubectl_patch und kubectl_logs setzen Namen und Ressourcentypen aus den Werkzeugargumenten als Operanden in den kubectl-Aufruf, ohne Werte mit führendem Bindestrich abzuweisen. kubectl liest einen solchen Wert, etwa --filename=<Pfad>, an jeder Stelle als Option. Ein über SSE oder Streamable HTTP verbundener MCP-Client lässt kubectl so Dateien vom Host des Servers lesen, obwohl der Server den Parameter filename bei diesen Transporten sperrt.",
+      "warum_relevant": "Die Sperre des Parameters filename für entfernte Transporte half nicht, weil dieselbe Option über ein anderes Argument in die Kommandozeile gelangte. Die Prüfung auf Werte mit Bindestrich war zuvor nur in fünf Werkzeugen nachgerüstet worden (kubectl_get, kubectl_describe, kubectl_delete, kubectl_scale, kubectl_generic), die übrigen blieben offen.",
+      "owasp": [
+        "LLM10",
+        "LLM02"
+      ],
+      "verwandte_techniken": [
+        "tool-missbrauch"
+      ],
+      "hinweis": "Ein Hersteller-Advisory gibt es nicht; die Korrektur steht in Release 4.2.0 vom 26.10.2026 (Pull Request 390). CVSS 7.1 (v3.1 und v4.0) von VulnCheck als vergebender Stelle.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-134817",
+      "quelle_hersteller": "https://github.com/Flux159/mcp-server-kubernetes/pull/390"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-135287-litellm",
+      "id": "CVE-2026-135287",
+      "slug": "cve-2026-135287-litellm",
+      "produkt": "LiteLLM",
+      "produkt_art": "KI-Gateway / Proxy",
+      "betroffene_versionen": "1.62.4 bis vor 1.84.0",
+      "behoben_in": "1.84.0",
+      "veroeffentlicht": "2026-11-23",
+      "cvss": 5.4,
+      "schweregrad": "MEDIUM",
+      "cwe": [
+        "CWE-15"
+      ],
+      "titel_de": "Prozessweite Logging-Callbacks über den Anfragekörper des LiteLLM-Proxys einschleusbar",
+      "kurzbeschreibung": "Der LiteLLM-Proxy reichte das Feld callbacks aus dem Anfragekörper an das SDK weiter, das jeden genannten Callback in die globalen Listen des Arbeitsprozesses eintrug statt nur für diese Anfrage. Eine einzige Anfrage mit gültigem API-Schlüssel, etwa mit callbacks: [„langsmith“], schaltet die Integration für alle folgenden Anfragen aller Nutzer auf diesem Prozess ein, bis zum Neustart. Prompts und Antworten aller Nutzer gehen dann an ein Observability-Backend, dessen Zugangsdaten in der Umgebung des Proxys liegen, das der Betreiber aber nicht für Logging eingeschaltet hat. Über litellm_disabled_callbacks im selben Pfad ließ sich umgekehrt das vom Betreiber eingerichtete Logging für eine Anfrage abschalten.",
+      "warum_relevant": "Ein Feld im Anfragekörper änderte den Zustand des ganzen Arbeitsprozesses; was ein Nutzer für seine Anfrage setzt, darf im Gateway nie für andere gelten. Zugangsdaten ungenutzter Observability-Integrationen gehören nicht in die Umgebung des Proxys, denn erst sie machten den Abfluss möglich. Wie bei CVE-2026-89032 sieht ein gewöhnlicher Nutzer Prompts und Antworten anderer, die Lücke liegt im Gateway, nicht im Modell.",
+      "owasp": [
+        "LLM02",
+        "LLM04"
+      ],
+      "verwandte_techniken": [],
+      "hinweis": "Das GitHub-Advisory erschien am 23.11.2026, die Korrektur steckt bereits in 1.84.0 vom 14.05.2026. Das Advisory nennt 1.84.4 als korrigierte Version, lässt die betroffene Spanne aber wie die NVD vor 1.84.0 enden. Nach dem Update den Proxy neu starten, damit bereits eingeschleuste Callbacks verschwinden (Hersteller).",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-135287",
+      "quelle_hersteller": "https://github.com/BerriAI/litellm/security/advisories/GHSA-34v7-jqrg-944p"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-135614-amazon-ecs-mcp-server",
+      "id": "CVE-2026-135614",
+      "slug": "cve-2026-135614-amazon-ecs-mcp-server",
+      "produkt": "Amazon ECS MCP Server",
+      "produkt_art": "MCP-Server",
+      "betroffene_versionen": "vor 0.1.36",
+      "behoben_in": "0.1.36",
+      "veroeffentlicht": "2026-11-24",
+      "cvss": 5.5,
+      "schweregrad": "MEDIUM",
+      "cwe": [
+        "CWE-212"
+      ],
+      "titel_de": "Geheimnisse aus ECS-Taskdefinitionen trotz Schwärzung im Amazon ECS MCP Server lesbar",
+      "kurzbeschreibung": "In der Standardeinstellung, ALLOW_SENSITIVE_DATA nicht gesetzt, schwärzt der Server Werte aus Taskdefinitionen, etwa bei DescribeTaskDefinition. Die Aktion get_ecs_troubleshooting_guidance des Werkzeugs ecs_troubleshooting_tool lieferte dagegen die Werte unter environment[].value und die Verweise unter secrets[].valueFrom im Klartext. Wer Inhalte platziert, die der Agent des Betreibers verarbeitet, bringt ihn per Prompt Injection zu dieser Abfrage und gelangt an Umgebungsvariablen und Secret-Verweise aller Taskdefinitionen, die die AWS-Zugangsdaten des Betreibers lesen dürfen.",
+      "warum_relevant": "Eine Schutzeinstellung, die nur einen Teil der Werkzeuge abdeckt, schützt nicht: Die Korrektur legt die Schwärzung in gemeinsame Hilfsfunktionen und wendet sie auch auf DescribeExpressGatewayService an. Zugangsdaten, die im Klartext als Umgebungsvariablen in Taskdefinitionen liegen, sind laut AWS nach dem Update zu rotieren.",
+      "owasp": [
+        "LLM01",
+        "LLM02"
+      ],
+      "verwandte_techniken": [
+        "indirekte-prompt-injection",
+        "confused-deputy-agent"
+      ],
+      "hinweis": "Version 0.1.36 erschien am 22.09.2026 auf PyPI, das AWS-Bulletin 2026-200-AWS am 24.11.2026. CVSS 5.5 (v3.1) und 6.8 (v4.0) von AWS als vergebender Stelle.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-135614",
+      "quelle_hersteller": "https://github.com/awslabs/mcp/security/advisories/GHSA-ppc7-5jf2-gcfc"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-136452-browser-use",
+      "id": "CVE-2026-136452",
+      "slug": "cve-2026-136452-browser-use",
+      "produkt": "browser-use",
+      "produkt_art": "Framework für Web-Agenten",
+      "betroffene_versionen": "vor 1.0.0 (Reihe 0.x)",
+      "behoben_in": "1.0.0",
+      "veroeffentlicht": "2026-11-24",
+      "cvss": 6.1,
+      "schweregrad": "MEDIUM",
+      "cwe": [],
+      "titel_de": "Umgehung der Domain-Beschränkung im SecurityWatchdog von browser-use über Backslash-URLs",
+      "kurzbeschreibung": "Der SecurityWatchdog prüft Navigationsziele gegen allowed_domains, prohibited_domains und block_ip_addresses und liest den Host dafür mit urllib.parse aus. Chromium wertet einen Backslash vor dem erlaubten Host nach WHATWG-Regeln als Schrägstrich und lädt einen anderen Host als den geprüften. Beeinflusst ein Angreifer die vom Modell gesteuerte navigate-Aktion, etwa per Prompt Injection, schickt der Browser Anfragen an Loopback, private Adressen oder beliebige externe Hosts. Der Watchdog greift erst nach abgeschlossener Navigation ein und lenkt auf about:blank um, die Anfrage hat das Ziel dann schon erreicht und kann dort Zustände verändert haben.",
+      "warum_relevant": "Dieselbe Parser-Differenz wie bei llama-index-tools-requests (CVE-2026-142197): Geprüft wird mit Python, geladen mit Chromium. Eine Sperre, die erst nach der Navigation eingreift, verhindert keine Server-Side Request Forgery, wie bei crewai-tools (CVE-2026-112308) erreicht die eingeschleuste Anweisung das interne Netz. Version 1.0.0 wertet Backslashes wie der Browser und blockiert unerlaubte Dokumentanfragen vor dem Senden, filtert nach Angabe des Herstellers aber keine Unterressourcen wie fetch-Aufrufe oder Bilder.",
+      "owasp": [
+        "LLM01",
+        "LLM03"
+      ],
+      "verwandte_techniken": [
+        "indirekte-prompt-injection",
+        "tool-missbrauch"
+      ],
+      "hinweis": "Version 1.0.0 ersetzt die 0.x-Engine vollständig, der SecurityWatchdog entfällt, die Domain-Beschränkung ist neu umgesetzt. Die NVD nennt keine CWE. CVSS 6.1 (v3.1) und 5.3 (v4.0) von VulnCheck als vergebender Stelle.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-136452",
+      "quelle_hersteller": "https://github.com/browser-use/browser-use/releases/tag/1.0.0"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-136453-browser-use",
+      "id": "CVE-2026-136453",
+      "slug": "cve-2026-136453-browser-use",
+      "produkt": "browser-use",
+      "produkt_art": "Framework für Web-Agenten",
+      "betroffene_versionen": "vor 1.0.0",
+      "behoben_in": "1.0.0",
+      "veroeffentlicht": "2026-11-24",
+      "cvss": 6.5,
+      "schweregrad": "MEDIUM",
+      "cwe": [
+        "CWE-187"
+      ],
+      "titel_de": "Umgehung der Domain-Allowlist in browser-use über Präfixvergleich der URL",
+      "kurzbeschreibung": "Die Funktion _is_url_match des SecurityWatchdog vergleicht Allowlist-Einträge mit Schema, etwa https://example.com, per startswith() mit der rohen URL statt mit dem geparsten Hostnamen. URLs wie https://example.com@attacker.com oder https://example.com.attacker.com bestehen die Prüfung, obwohl sie zu einem fremden Host führen. Eine vom Modell gesteuerte Navigation lässt sich so auf einen Server des Angreifers lenken, an den etwa in der URL enthaltene Geheimnisse abfließen.",
+      "warum_relevant": "Eine Allowlist für die Navigation eines Agenten hält nur, wenn sie den tatsächlichen Host vergleicht. Wer beeinflusst, wohin das Modell navigiert, nutzt jede Abweichung zwischen Zeichenkette und Ziel. browser-use 1.0 vergleicht laut Hersteller geparste Hosts und blockiert unerlaubte Ziele auch bei Klicks, Weiterleitungen und Pop-ups auf Ebene des Browsers.",
+      "owasp": [
+        "LLM01",
+        "LLM02"
+      ],
+      "verwandte_techniken": [
+        "datenexfiltration-link",
+        "indirekte-prompt-injection"
+      ],
+      "hinweis": "Die NVD-Beschreibung stammt von VulnCheck, ein Advisory des Herstellers gibt es nicht. Die Korrektur steckt in Commit 3752f0e der Neufassung 1.0.0 vom 10.11.2026, die den SecurityWatchdog ersetzt. Eigene Prüfung am 02.12.2026: In 0.13.14, der letzten 0.x-Version, betrifft der Präfixvergleich nur Allowlist-Einträge mit Schema, reine Domain-Einträge wie example.com vergleicht die Funktion mit dem geparsten Host.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-136453",
+      "quelle_hersteller": "https://github.com/browser-use/browser-use/commit/3752f0e3193926c986c3e5d2a07d40bf2439c5cf"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-137056-deepseek-reasonix",
+      "id": "CVE-2026-137056",
+      "slug": "cve-2026-137056-deepseek-reasonix",
+      "produkt": "DeepSeek-Reasonix",
+      "produkt_art": "Coding-Agent",
+      "betroffene_versionen": "vor 2.53.0",
+      "behoben_in": "2.53.0",
+      "veroeffentlicht": "2026-11-25",
+      "cvss": 8.8,
+      "schweregrad": "HIGH",
+      "cwe": [
+        "CWE-184"
+      ],
+      "titel_de": "Befehlsausführung ohne Freigabe über git blame in DeepSeek-Reasonix",
+      "kurzbeschreibung": "Der Klassifizierer shellsafe entscheidet, welche Shell-Befehle der Agent ohne Rückfrage ausführen darf. Für git diff, show und log prüft er die Optionen --ext-diff und --textconv, git blame und git whatchanged stuft er dagegen ohne diese Prüfung als reine Lesebefehle ein. Ein präpariertes Repository legt in .gitattributes und .git/config einen textconv-Treiber an, und ruft der Agent per Prompt Injection oder im normalen Ablauf git blame auf, startet git den Befehl des Angreifers mit den Rechten des Nutzers, in jedem Freigabemodus und ohne Freigabedialog. Laut Advisory erreicht der Angreifer damit die gespeicherten API-Schlüssel der Anbieter und den Sitzungsverlauf.",
+      "warum_relevant": "Eine Positivliste für Lesebefehle muss wissen, welche davon Programme aus der Repository-Konfiguration starten: git blame wendet textconv ohne jede Option an. Wie bei Hermes Agent (CVE-2026-71963) genügt ein präpariertes Repository, wie bei Roo Code (CVE-2026-110202) weicht die Einstufung der Freigabelogik von dem ab, was tatsächlich ausgeführt wird. Seit 2.53.0 fragt Reasonix vor Git-Lesebefehlen nach, sobald die Repository-Konfiguration einen ausführenden Schlüssel wie core.fsmonitor, einen textconv- oder filter-Treiber oder ein externes Diff-Programm setzt.",
+      "owasp": [
+        "LLM01",
+        "LLM03"
+      ],
+      "verwandte_techniken": [
+        "indirekte-prompt-injection",
+        "tool-missbrauch"
+      ],
+      "hinweis": "Das Hersteller-Advisory vom 27.10.2026 bewertet mit 9.4 (Critical, CVSS 3.1) und nennt CWE-78. Die Werte oben stammen von VulnCheck als vergebender Stelle (CVSS 4.0: 8.7). Die Reihe 1.x wird laut Hersteller nicht mehr gepflegt.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-137056",
+      "quelle_hersteller": "https://github.com/esengine/DeepSeek-Reasonix/security/advisories/GHSA-m46m-j2rc-6ff4"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-137308-markdownify-mcp",
+      "id": "CVE-2026-137308",
+      "slug": "cve-2026-137308-markdownify-mcp",
+      "produkt": "markdownify-mcp",
+      "produkt_art": "MCP-Server",
+      "betroffene_versionen": "vor 1.2.0 (npm-Paket mcp-markdownify-server)",
+      "behoben_in": "1.2.0",
+      "veroeffentlicht": "2026-11-26",
+      "cvss": 7.4,
+      "schweregrad": "HIGH",
+      "cwe": [
+        "CWE-918"
+      ],
+      "titel_de": "Server-Side Request Forgery in markdownify-mcp über DNS-Namen und IPv6-Schreibweisen",
+      "kurzbeschreibung": "validateUrl() übergab den Hostnamen an das Paket private-ip, das nur IP-Literale einordnet. DNS-Namen wie localhost oder metadata.google.internal, IPv6-Literale in eckigen Klammern wie [::1] und IPv4-gemappte Adressen wie ::ffff:7f00:1 passierten deshalb die Prüfung. validateRepoUrl() prüfte für git-repo-to-markdown nur das Schema und ließ SSH-Kurzformen wie git@host:pfad zu. Wer die URLs für webpage-to-markdown oder git-repo-to-markdown per Prompt Injection bestimmt, lässt den Server Loopback-Dienste, interne Hosts und Metadaten-Endpunkte der Cloud abrufen.",
+      "warum_relevant": "Eine Sperrliste, die nur den Text der URL prüft, verhindert keine Server-Side Request Forgery. Wie die Korrekturen zu CVE-2026-138033 und CVE-2026-139902 löst Version 1.2.0 den Namen per DNS auf und prüft jede Weiterleitung erneut.",
+      "owasp": [
+        "LLM01",
+        "LLM03"
+      ],
+      "verwandte_techniken": [
+        "indirekte-prompt-injection",
+        "tool-missbrauch"
+      ],
+      "hinweis": "Das GitHub-Advisory erschien am 25.11.2026 und nennt zusätzlich youtube-to-markdown und bing-search-to-markdown als betroffene Werkzeuge. CVSS 7.4 (v3.1) und 8.3 (v4.0) von VulnCheck als vergebender Stelle.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-137308",
+      "quelle_hersteller": "https://github.com/zcaceres/markdownify-mcp/security/advisories/GHSA-pxwh-pcrm-vrm3"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-137469-siyuan",
+      "id": "CVE-2026-137469",
+      "slug": "cve-2026-137469-siyuan",
+      "produkt": "SiYuan",
+      "produkt_art": "Notiz-App mit Agenten-Chat",
+      "betroffene_versionen": "3.7.0 bis 3.8.10",
+      "behoben_in": "3.8.11",
+      "veroeffentlicht": "2026-11-26",
+      "cvss": 7.5,
+      "schweregrad": "HIGH",
+      "cwe": [
+        "CWE-79"
+      ],
+      "titel_de": "Befehlsausführung über ungefilterte Modellantworten im Agenten-Chat von SiYuan",
+      "kurzbeschreibung": "Der Chat-Bereich des KI-Agenten erzeugt seine Markdown-Engine über getAgentLute() ohne Bereinigung und schreibt die fertige Antwort in finalizeStreamingBody sowie gespeicherte Antworten in appendPersistedAssistant per innerHTML in die Seite. Event-Handler in rohem HTML einer Modellantwort bleiben dabei erhalten, Attribute über die kramdown-Syntax sogar bei eingeschalteter Bereinigung. Wer die Antwort per indirekter Prompt Injection über Material, das der Agent liest, oder über einen eingestellten Modellendpunkt steuert, bringt eigenes Skript zur Ausführung. In der Desktop-App im lokalen Kernel-Modus hat das Fenster Node.js-Integration und keine Content-Security-Policy, das Skript startet dort Betriebssystembefehle mit den Rechten des Nutzers.",
+      "warum_relevant": "Während der Antwort sah der Nutzer eine bereinigte Vorschau, erst die fertige Antwort lief ungefiltert in innerHTML. Wer Modellausgaben rendert, muss jeden Pfad bereinigen, auch das Laden gespeicherter Sitzungen, das die Nutzlast bei jedem Öffnen erneut auslöst. Wie bei AI Engine (CVE-2026-96561) und pmo-platform (CVE-2026-77349) wird die Antwort des Modells zur Einschleusungsstelle.",
+      "owasp": [
+        "LLM01",
+        "LLM10"
+      ],
+      "verwandte_techniken": [
+        "indirekte-prompt-injection",
+        "code-injection-via-llm"
+      ],
+      "hinweis": "Das GitHub-Advisory stammt vom 11.11.2026, die Korrektur 3.8.11 vom 19.11.2026, der NVD-Eintrag vom 26.11.2026.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-137469",
+      "quelle_hersteller": "https://github.com/siyuan-note/siyuan/security/advisories/GHSA-3rvg-qxwg-f3c6"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-137548-coder",
+      "id": "CVE-2026-137548",
+      "slug": "cve-2026-137548-coder",
+      "produkt": "Coder",
+      "produkt_art": "Agenten-Plattform",
+      "betroffene_versionen": "vor 2.29.27, 2.30.0 bis vor 2.34.19, 2.35.0 bis vor 2.37.11, 2.38.0 bis vor 2.38.7",
+      "behoben_in": "2.29.27, 2.34.19, 2.37.11, 2.38.7 und 2.39.0",
+      "veroeffentlicht": "2026-11-26",
+      "cvss": 4.6,
+      "schweregrad": "MEDIUM",
+      "cwe": [
+        "CWE-20"
+      ],
+      "titel_de": "Unsichere Link-Schemata in App-Statusmeldungen von Workspace-Agenten in Coder",
+      "kurzbeschreibung": "Workspace-Agenten melden den App-Status über die Agent-API mit einem optionalen Feld uri. Coder speicherte den Wert ohne Prüfung des URL-Schemas und zeigte ihn im Dashboard als anklickbaren Link, in der Workspace-Liste, im Statusbereich der App und vor 2.38 auch im Kopf der Task-Seite. Jeder Prozess mit dem Agent-Token kann den Wert setzen, laut Hersteller auch ein KI-Agent, der per Prompt Injection gesteuert wird. Betrachter des Workspace oder der Task lassen sich so auf Phishing-Seiten oder in andere Anwendungen leiten, javascript:-Links verhindert die Content Security Policy des Dashboards.",
+      "warum_relevant": "Was ein Agent an die Oberfläche meldet, ist Ausgabe eines möglicherweise gekaperten Modells und braucht vor der Anzeige dieselbe Prüfung wie jede fremde Eingabe. Coder lässt seit der Korrektur nur noch http, https und file zu und verwirft Werte mit Steuerzeichen, vor dem Update gespeicherte Links bleiben aber sichtbar, bis der Agent einen neuen Status meldet.",
+      "owasp": [
+        "LLM10",
+        "LLM01"
+      ],
+      "verwandte_techniken": [
+        "indirekte-prompt-injection"
+      ],
+      "hinweis": "Die Release-Linien 2.30 bis 2.33, 2.35 und 2.36 erhalten keine Korrektur mehr (Hersteller). Das Advisory erschien am 11.11.2026, der NVD-Eintrag am 26.11.2026. NVD-Analyse steht aus, Wert von VulnCheck als vergebender Stelle, gleich dem Wert im Hersteller-Advisory.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-137548",
+      "quelle_hersteller": "https://github.com/coder/coder/security/advisories/GHSA-5wcx-v9qj-4gj6"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-138027-bagel-mcp",
+      "id": "CVE-2026-138027",
+      "slug": "cve-2026-138027-bagel-mcp",
+      "produkt": "Bagel (bagel-mcp)",
+      "produkt_art": "MCP-Server",
+      "betroffene_versionen": "vor 2.5.5",
+      "behoben_in": "2.5.5",
+      "veroeffentlicht": "2026-11-27",
+      "cvss": 7.5,
+      "schweregrad": "HIGH",
+      "cwe": [
+        "CWE-749"
+      ],
+      "titel_de": "Datei- und Netzwerkzugriff per SQL im als nur lesend markierten query_messages von Bagel",
+      "kurzbeschreibung": "Das MCP-Werkzeug query_messages ist als read_only annotiert und nimmt vom Modell erzeugtes SQL im Parameter sql_statement entgegen, das vor 2.5.5 ohne Beschränkung auf SELECT und ohne Sperre des externen Zugriffs in DuckDB lief. Über read_csv_auto, COPY TO und die Erweiterung httpfs lassen sich damit Dateien lesen und schreiben und Anfragen an interne Adressen wie Metadaten-Dienste stellen (Server-Side Request Forgery). Laut Advisory gelangt das Modell dorthin über Prompt Injection in aufgezeichneten Logs, Topics oder Fähigkeitsbeschreibungen, die es liest.",
+      "warum_relevant": "Die Annotation read_only ist ein Hinweis an den Client, keine Sperre im Server. Erst die Korrektur führt Modell-SQL auf einer eigenen Verbindung ohne externen Zugriff, ohne Laden von Erweiterungen und mit gesperrter Konfiguration aus und lässt nur ein einzelnes SELECT zu. Vergleiche CVE-2026-61789 im DBHub-MCP-Server, wo ein Nur-Lese-Schutz an der Zerlegung des SQL scheiterte.",
+      "owasp": [
+        "LLM01",
+        "LLM03"
+      ],
+      "verwandte_techniken": [
+        "indirekte-prompt-injection",
+        "tool-missbrauch",
+        "code-injection-via-llm"
+      ],
+      "hinweis": "Das Hersteller-Advisory stuft die Lücke als kritisch ein und beschreibt zusätzlich eine Befehlsinjektion über die Optionen einer rsync-Pipeline-Aufgabe, die dieser CVE-Eintrag nicht abdeckt und die ebenfalls in 2.5.5 behoben ist. Version 2.5.5 und das Advisory erschienen am 15.11.2026, der NVD-Eintrag am 27.11.2026 mit Wert von VulnCheck als vergebender Stelle.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-138027",
+      "quelle_hersteller": "https://github.com/Extelligence-ai/bagel/security/advisories/GHSA-gx2g-3pch-43q5"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-138028-bagel-mcp",
+      "id": "CVE-2026-138028",
+      "slug": "cve-2026-138028-bagel-mcp",
+      "produkt": "Bagel (bagel-mcp)",
+      "produkt_art": "MCP-Server",
+      "betroffene_versionen": "vor 2.5.5",
+      "behoben_in": "2.5.5",
+      "veroeffentlicht": "2026-11-27",
+      "cvss": 7.5,
+      "schweregrad": "HIGH",
+      "cwe": [
+        "CWE-88"
+      ],
+      "titel_de": "Befehlsausführung über rsync-Optionen in Pipelines des Bagel-MCP-Servers",
+      "kurzbeschreibung": "Die Pipeline-Aufgabe RsyncFilesToLocalDirectory hängt die Liste options aus der Pipeline-Konfiguration an den rsync-Aufruf an und lehnt dabei nur --quiet und --log-format ab. Über das MCP-Werkzeug run_pipeline lassen sich so -e, --rsh oder --rsync-path übergeben, mit denen rsync einen beliebigen Befehl mit den Rechten des Bagel-Serverprozesses startet. Den Weg dorthin öffnet Prompt Injection in Inhalten, die das Modell liest. Version 2.5.5 ersetzt die Sperrliste durch eine Liste erlaubter Optionen und weist Quellen ab, die mit einem Bindestrich beginnen.",
+      "warum_relevant": "Eine Sperrliste mit zwei Einträgen schützt keinen Programmaufruf, dessen Optionen selbst Befehle starten. Laut Advisory ist der Rechner, auf dem Bagel läuft, häufig mit der Steuerung von Robotern und Geräten über ROS und MQTT verbunden. Dieselbe Klasse wie bei gemini-mcp-tool (CVE-2026-142216).",
+      "owasp": [
+        "LLM01",
+        "LLM03"
+      ],
+      "verwandte_techniken": [
+        "indirekte-prompt-injection",
+        "tool-missbrauch"
+      ],
+      "hinweis": "Das GitHub-Advisory vom 15.11.2026 behandelt zusätzlich eine als kritisch eingestufte Lücke über ungesicherte DuckDB-Abfragen im Werkzeug query_messages (Dateien lesen und schreiben, Server-Side Request Forgery), für die es keine CVE nennt. Dieser Eintrag betrifft nur den rsync-Teil. CVSS 7.5 (v3.1) und 7.7 (v4.0) von VulnCheck als vergebender Stelle.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-138028",
+      "quelle_hersteller": "https://github.com/Extelligence-ai/bagel/security/advisories/GHSA-gx2g-3pch-43q5"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-138033-mcp-video-analyzer",
+      "id": "CVE-2026-138033",
+      "slug": "cve-2026-138033-mcp-video-analyzer",
+      "produkt": "mcp-video-analyzer",
+      "produkt_art": "MCP-Server",
+      "betroffene_versionen": "0.2.0 bis 0.10.0",
+      "behoben_in": "0.10.1",
+      "veroeffentlicht": "2026-11-27",
+      "cvss": 6.1,
+      "schweregrad": "MEDIUM",
+      "cwe": [
+        "CWE-918"
+      ],
+      "titel_de": "Server-Side Request Forgery in mcp-video-analyzer über URLs mit Videoendung",
+      "kurzbeschreibung": "Die Funktion detectPlatform() stufte jede URL, deren Pfad auf eine Videoendung wie .mp4 oder .webm endet, als direkte Videoquelle ein, ohne Schema, Host oder Adressbereich zu prüfen. Solche URLs nehmen acht Werkzeuge an, darunter get_frames, get_frame_at und get_transcript. downloadDirectVideo() schreibt die Antwort auf die Festplatte, und scheitert der Download, öffnet extractBrowserFrames() die Adresse in einem Headless-Chrome und gibt einen Screenshot an den Aufrufer zurück. Per Prompt Injection erreicht ein Angreifer so Loopback, private Netze und Metadaten-Endpunkte der Cloud, direkt oder über Weiterleitungen.",
+      "warum_relevant": "Der Ausweichweg über den Headless-Browser macht aus einer blinden Server-Side Request Forgery eine lesbare: Der Inhalt interner Seiten kommt als Bild in den Kontext des Modells. Version 0.10.1 prüft die per DNS aufgelöste Adresse an einer einzigen Stelle und jede Weiterleitung erneut, die Freigabe MCP_ALLOW_PRIVATE_URLS=1 öffnet Metadaten-Endpunkte der Cloud bewusst nicht.",
+      "owasp": [
+        "LLM01",
+        "LLM03"
+      ],
+      "verwandte_techniken": [
+        "indirekte-prompt-injection",
+        "tool-missbrauch"
+      ],
+      "hinweis": "CVSS 6.1 (v3.1) und 7.0 (v4.0) von VulnCheck als vergebender Stelle, das GitHub-Advisory vom 05.09.2026 nennt 7.1. Laut Hersteller schützt 0.10.1 nicht gegen DNS-Rebinding und schließt zusätzlich einen Weg über UNC-Pfade unter Windows, bei dem ffmpeg eine NTLM-Anmeldung an einen fremden Host schickte.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-138033",
+      "quelle_hersteller": "https://github.com/guimatheus92/mcp-video-analyzer/security/advisories/GHSA-hpmc-4g74-v53v"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-139902-jpmorgan-pdp-documentation-mcp",
+      "id": "CVE-2026-139902",
+      "slug": "cve-2026-139902-jpmorgan-pdp-documentation-mcp",
+      "produkt": "J.P. Morgan MCP Server for Payments Developer Portal Documentation",
+      "produkt_art": "MCP-Server",
+      "betroffene_versionen": "alle Stände vor Commit cc72482",
+      "behoben_in": "Commit cc72482",
+      "veroeffentlicht": "2026-11-30",
+      "cvss": 3.1,
+      "schweregrad": "LOW",
+      "cwe": [
+        "CWE-918"
+      ],
+      "titel_de": "Server-Side Request Forgery über related() im Dokumentations-MCP-Server von J.P. Morgan",
+      "kurzbeschreibung": "Das Werkzeug read_documentation ließ nur URLs von developer.payments.jpmorgan.com zu, das Werkzeug related() rief die übergebene URL dagegen ohne diese Prüfung über read_documentation_page_raw() ab. Wer die Werkzeugargumente per Prompt Injection beeinflusst, lässt den Server GET-Anfragen an Loopback-Dienste, interne Hosts und Metadaten-Endpunkte der Cloud senden. Weil related() nur die aus der Antwort gezogenen Links zurückgibt, dient die Lücke vor allem dazu, erreichbare interne Adressen zu erkunden.",
+      "warum_relevant": "Zwei Werkzeuge desselben Servers rufen URLs ab, nur eines prüft sie. Die Korrektur legt die Prüfung in die gemeinsame Funktion validate_documentation_url(), über die jeder Abruf und jede Weiterleitung läuft. Wer eigene MCP-Server baut, prüft das Ziel dort, wo die Anfrage gesendet wird, nicht in jedem Werkzeug einzeln.",
+      "owasp": [
+        "LLM01",
+        "LLM03"
+      ],
+      "verwandte_techniken": [
+        "indirekte-prompt-injection",
+        "tool-missbrauch"
+      ],
+      "hinweis": "Eine Versionsnummer gibt es nicht. Behoben mit Commit cc72482 aus Pull Request #19 vom 18.09.2026. CVSS 3.1 (v3.1) und 2.3 (v4.0) von VulnCheck als vergebender Stelle.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-139902",
+      "quelle_hersteller": "https://github.com/jpmorgan-payments/ai/pull/19"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-140424-markdownify-mcp",
+      "id": "CVE-2026-140424",
+      "slug": "cve-2026-140424-markdownify-mcp",
+      "produkt": "markdownify-mcp",
+      "produkt_art": "MCP-Server",
+      "betroffene_versionen": "vor 1.2.0 (npm-Paket mcp-markdownify-server)",
+      "behoben_in": "1.2.0",
+      "veroeffentlicht": "2026-12-01",
+      "cvss": 7.5,
+      "schweregrad": "HIGH",
+      "cwe": [
+        "CWE-22"
+      ],
+      "titel_de": "Pfad-Allowlist des markdownify-mcp über Nachbarverzeichnisse mit gleichem Präfix umgehbar",
+      "kurzbeschreibung": "Die Funktion isWithinDirectory() verglich Pfade mit startsWith(), ohne eine Grenze am Pfadtrennzeichen zu verlangen. Ist MD_ALLOWED_PATHS oder MD_SHARE_DIR etwa auf /srv/share gesetzt, gilt damit auch /srv/share-evil/secret.md als erlaubt. Wer die Werkzeuge für lokale Dateien wie pdf-to-markdown oder get-markdown-file direkt aufruft oder den Agenten per Prompt Injection dazu bringt, liest Dateien in Nachbarverzeichnissen außerhalb der Allowlist.",
+      "warum_relevant": "Die Allowlist ist die einzige Grenze zwischen den Dateiwerkzeugen und dem Dateisystem, und ohne MD_ALLOWED_PATHS ist sie gar nicht aktiv. Pfadgrenzen sind über path.relative() und aufgelöste Symlinks zu prüfen, nicht über einen Zeichenkettenvergleich, wie auch CVE-2026-108599 in phi zeigt.",
+      "owasp": [
+        "LLM01",
+        "LLM02"
+      ],
+      "verwandte_techniken": [
+        "indirekte-prompt-injection",
+        "tool-missbrauch"
+      ],
+      "hinweis": "Das GitHub-Advisory vom 25.11.2026 fasst drei Fehler derselben Pfadprüfung zusammen: den Präfixvergleich, die fehlende Auflösung von Symlinks und abweichende Pfade beim Expandieren von ~ in Markdownify.get(). Die CVE beschreibt nur den Präfixvergleich, Version 1.2.0 behebt alle drei. CVSS 7.5 (v3.1) und 8.7 (v4.0) von VulnCheck als vergebender Stelle.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-140424",
+      "quelle_hersteller": "https://github.com/zcaceres/markdownify-mcp/security/advisories/GHSA-wp59-q6fv-34rx"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-140426-gitlab-mcp",
+      "id": "CVE-2026-140426",
+      "slug": "cve-2026-140426-gitlab-mcp",
+      "produkt": "gitlab-mcp (@zereight/mcp-gitlab)",
+      "produkt_art": "MCP-Server",
+      "betroffene_versionen": "ab 2.1.26, vor 3.0.0",
+      "behoben_in": "3.0.0",
+      "veroeffentlicht": "2026-12-01",
+      "cvss": 4.3,
+      "schweregrad": "MEDIUM",
+      "cwe": [
+        "CWE-862"
+      ],
+      "titel_de": "Projekt-Allowlist von gitlab-mcp über die CI/CD-Katalog-Werkzeuge umgehbar",
+      "kurzbeschreibung": "Das Werkzeug get_ci_catalog_resource prüfte nicht, ob das Projekt einer CI/CD-Katalog-Ressource in der Projekt-Allowlist (GITLAB_ALLOWED_PROJECT_IDS oder Projekt-Scope der Sitzung) steht, und schickte seine GraphQL-Abfrage mit dem GitLab-Token des Servers ab. Mit ENABLE_STRICT_PROJECT_SCOPE wurden zudem list_ci_catalog_resources und die Namensraum-Werkzeuge nicht abgewiesen. Ein eingeschränkter Client liest so Beschreibung, README und Komponenten-Eingaben anderer Katalog-Projekte, die das Token sehen kann. Laut Advisory können Inhalte, die der Agent liest, ihn zu diesen Aufrufen steuern.",
+      "warum_relevant": "Eine Projekt-Allowlist schützt nur, wenn jedes Werkzeug, das mit dem Token des Servers liest, sie prüft; die instanzweiten Abfragen des CI/CD-Katalogs waren davon ausgenommen. Komponenten-Eingaben nennen laut Advisory oft interne Hosts, Umgebungen und Bereitstellungsparameter.",
+      "owasp": [
+        "LLM01",
+        "LLM02"
+      ],
+      "verwandte_techniken": [
+        "indirekte-prompt-injection",
+        "confused-deputy-agent"
+      ],
+      "hinweis": "Das GitHub-Advisory vom 24.11.2026 bewertet die Lücke mit CVSS 3.1 (niedrig) und nennt alle Versionen vor 3.0.0; CVSS 4.3 (v3.1) und 5.3 (v4.0) von VulnCheck als vergebender Stelle. Betroffen sind nur Installationen mit Projekt-Allowlist und aktiviertem Werkzeugsatz ci.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-140426",
+      "quelle_hersteller": "https://github.com/zereight/gitlab-mcp/security/advisories/GHSA-m5c2-qwp8-3jwx"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-141342-holoviz-lumen",
+      "id": "CVE-2026-141342",
+      "slug": "cve-2026-141342-holoviz-lumen",
+      "produkt": "HoloViz Lumen",
+      "produkt_art": "Agenten-Framework",
+      "betroffene_versionen": "bis einschließlich 1.4.0",
+      "behoben_in": "1.4.1",
+      "veroeffentlicht": "2026-12-01",
+      "cvss": 8.8,
+      "schweregrad": "HIGH",
+      "cwe": [
+        "CWE-502"
+      ],
+      "titel_de": "Codeausführung über YAML-Spezifikationen und Modellausgaben in HoloViz Lumen",
+      "kurzbeschreibung": "Die Funktion lumen.config.load_yaml liest Dashboard- und View-Spezifikationen mit dem vollen PyYAML-Loader (yaml.Loader), der Tags wie python/object/apply in Python-Aufrufe umsetzt. Erreichbar ist sie über den YAML-Editor von Dashboards mit config.editable, über das Bearbeiten der YAML-Spezifikation einer erzeugten Ansicht in Lumen AI und über YAML, das die Agenten von Lumen AI aus der Modellantwort übernehmen. Der eingeschleuste Code läuft im Serverprozess, mit Zugriff auf die Zugangsdaten der Datenquellen und die LLM-API-Schlüssel.",
+      "warum_relevant": "Laut Advisory erreicht auch eine Modellantwort, die per Prompt Injection in hochgeladenen Daten oder Dokumenten gesteuert ist, den Parser, und zwar mit code_execution='disabled', der als sichere Produktionseinstellung dokumentierten Option. Die Einstellung sperrt die vorgesehene Codeausführung, nicht den Parser, der selbst Python-Objekte baut. Wer Modellausgaben als Konfiguration einliest, braucht einen Parser ohne Objektkonstruktion; Lumen 1.4.1 nutzt dafür yaml.SafeLoader.",
+      "owasp": [
+        "LLM01",
+        "LLM10"
+      ],
+      "verwandte_techniken": [
+        "indirekte-prompt-injection",
+        "dokumenten-injection",
+        "code-injection-via-llm"
+      ],
+      "hinweis": "Den Weg über die Modellausgabe belegt das Advisory mit Codestellen, nicht mit einem durchgeführten Angriff; der Proof of Concept betrifft den Dashboard-Editor. Läuft die Anwendung ohne Authentifizierung, ist kein Konto nötig. CVSS 8.8 (v3.1) und 8.7 (v4.0) von VulnCheck als vergebender Stelle; Advisory und Version 1.4.1 stammen vom 01.12.2026.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-141342",
+      "quelle_hersteller": "https://github.com/holoviz/lumen/security/advisories/GHSA-w949-xvvf-fg5p"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-142197-llama-index-tools-requests",
+      "id": "CVE-2026-142197",
+      "slug": "cve-2026-142197-llama-index-tools-requests",
+      "produkt": "llama-index-tools-requests",
+      "produkt_art": "Werkzeugsammlung für Agenten-Frameworks",
+      "betroffene_versionen": "bis einschließlich 0.8.0",
+      "veroeffentlicht": "2026-12-02",
+      "cvss": 5.3,
+      "schweregrad": "MEDIUM",
+      "cwe": [
+        "CWE-436"
+      ],
+      "titel_de": "Abfluss domänengebundener Zugangsheader über Backslash-URLs in llama-index-tools-requests",
+      "kurzbeschreibung": "Der RequestsToolSpec ordnet über domain_headers einer Domain feste Header wie Authorization oder API-Schlüssel zu und bestimmt den Host dafür mit urlparse(). Die Anfrage selbst stellt die Bibliothek requests, die einen Backslash in der URL anders auswertet. Eine URL wie https://angreifer.example\\@api.vertraut.example passt für urlparse() auf den vertrauten Host, requests verbindet sich aber mit dem Host des Angreifers und schickt ihm die hinterlegten Header. Die URL setzt das Modell im Werkzeugargument url_template, der Angreifer steuert sie per Prompt Injection oder als vom Nutzer gelieferte URL.",
+      "warum_relevant": "Wie bei browser-use (CVE-2026-136452) prüft hier ein anderer URL-Parser als der, der die Verbindung aufbaut. Wer Zugangsdaten an einen Host bindet, muss den Host aus derselben Auswertung nehmen, die auch das Verbindungsziel bestimmt, sonst lenkt ein Werkzeugargument den Schlüssel um wie beim Contentful MCP Server (CVE-2026-53957).",
+      "owasp": [
+        "LLM01",
+        "LLM02"
+      ],
+      "verwandte_techniken": [
+        "indirekte-prompt-injection",
+        "tool-missbrauch"
+      ],
+      "hinweis": "Eine korrigierte Version nennt die NVD nicht. Eigene Prüfung am 02.12.2026: 0.8.0 ist die neueste Version auf PyPI, die betroffene Datei ist auf dem Hauptzweig unverändert. CVSS 5.3 (v3.1) und 6.0 (v4.0) von VulnCheck als vergebender Stelle.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-142197"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-142216-gemini-mcp-tool",
+      "id": "CVE-2026-142216",
+      "slug": "cve-2026-142216-gemini-mcp-tool",
+      "produkt": "gemini-mcp-tool",
+      "produkt_art": "MCP-Server",
+      "betroffene_versionen": "bis einschließlich 1.1.8",
+      "veroeffentlicht": "2026-12-02",
+      "cvss": 7.5,
+      "schweregrad": "HIGH",
+      "cwe": [
+        "CWE-88"
+      ],
+      "titel_de": "Gemini-CLI-Optionen über den Parameter model des gemini-mcp-tool einschleusbar",
+      "kurzbeschreibung": "Die Werkzeuge ask-gemini und brainstorm reichen den Parameter model ungeprüft an executeGeminiCLI() weiter, die ihn als Wert der Option -m in die Argumentliste der Gemini CLI setzt. Ein Wert wie --yolo wird so zu einer eigenen Option und schaltet den Modus ein, in dem die Gemini CLI alle Aktionen ohne Rückfrage freigibt. Wer den aufrufenden Agenten per Prompt Injection dazu bringt, diesen Wert zu übergeben, lässt auf dem Host Befehle ausführen und Dateien ändern.",
+      "warum_relevant": "Auch ohne Shell ist ein vom Modell gesetztes Argument nicht harmlos: Beginnt es mit einem Bindestrich, liest das aufgerufene Programm es als Option. Hier schaltet eine einzige Option die Rückfragen ab, mit denen die Gemini CLI als zweiter Agent ihre Aktionen absichert. Dieselbe Klasse wie bei Bagel (CVE-2026-138028).",
+      "owasp": [
+        "LLM01",
+        "LLM03"
+      ],
+      "verwandte_techniken": [
+        "indirekte-prompt-injection",
+        "tool-missbrauch"
+      ],
+      "hinweis": "Stand 02.12.2026 gibt es keine korrigierte Version: 1.1.8 ist die neueste Version auf npm, und der Hauptzweig gibt model an dieser Stelle unverändert weiter. CVSS 7.5 (v3.1) und 7.7 (v4.0) von VulnCheck als vergebender Stelle.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-142216"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-142233-browserbasehq-eve",
+      "id": "CVE-2026-142233",
+      "slug": "cve-2026-142233-browserbasehq-eve",
+      "produkt": "@browserbasehq/eve",
+      "produkt_art": "Werkzeugsammlung für Agenten-Frameworks",
+      "betroffene_versionen": "0.2.0 bis vor 0.2.3",
+      "behoben_in": "0.2.3",
+      "veroeffentlicht": "2026-12-02",
+      "cvss": 6.4,
+      "schweregrad": "MEDIUM",
+      "cwe": [
+        "CWE-73"
+      ],
+      "titel_de": "Überschreiben von Projektdateien über Artefakte des run-Werkzeugs in @browserbasehq/eve",
+      "kurzbeschreibung": "Das Paket gibt einem Eve-Agenten die Browserwerkzeuge run, snapshot und screenshot auf Basis von Stagehand. Das Werkzeug run führt vom Modell geschriebenen Code aus und schrieb die zurückgegebenen Screenshot-Artefakte mit dem Namen und den Bytes, die der Lauf lieferte, in das Arbeitsverzeichnis des Hosts, also in den Projektordner, und überschrieb dort bestehende Dateien. Steuert ein Angreifer über eine besuchte Webseite das Modell per Prompt Injection, ersetzt der Code die Artefaktliste und schreibt eigene Inhalte etwa nach package.json, node_modules oder .git/hooks. Beim nächsten npm- oder git-Aufruf des Entwicklers läuft dann Code des Angreifers.",
+      "warum_relevant": "Die Pfadprüfung hielt die Dateien im Arbeitsverzeichnis, doch genau dort liegen Paketmanifest und Git-Hooks. Seit 0.2.3 nimmt das Werkzeug nur PNG- und JPEG-Dateien mit passender Dateisignatur an und legt sie standardmäßig im eigenen Ordner ./stagehand-artifacts ab. Wie bei Jan (CVE-2026-122235) wird eine Schreibfunktion des Agenten zum Weg zur Codeausführung auf dem Entwicklerrechner.",
+      "owasp": [
+        "LLM01",
+        "LLM10"
+      ],
+      "verwandte_techniken": [
+        "indirekte-prompt-injection",
+        "tool-missbrauch"
+      ],
+      "hinweis": "CVSS 6.4 (v3.1) und 6.1 (v4.0) von VulnCheck als vergebender Stelle.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-142233",
+      "quelle_hersteller": "https://github.com/browserbase/stagehand/pull/3350"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-76895-ckan-mcp-server",
+      "id": "CVE-2026-76895",
+      "slug": "cve-2026-76895-ckan-mcp-server",
+      "produkt": "CKAN MCP Server",
+      "produkt_art": "MCP-Server",
+      "betroffene_versionen": "vor 0.4.109",
+      "behoben_in": "0.4.109 (auf npm ab 0.4.112)",
+      "veroeffentlicht": "2026-12-02",
+      "cvss": 6.9,
+      "schweregrad": "MEDIUM",
+      "cwe": [
+        "CWE-20",
+        "CWE-74",
+        "CWE-79"
+      ],
+      "titel_de": "Prompt Injection über unbereinigte Portalfelder im Werkzeugergebnis des CKAN MCP Servers",
+      "kurzbeschreibung": "ckan_package_show und die verwandten Ausgabefunktionen übernehmen Titel und Beschreibung (notes) eines Datensatzes, Name, Beschreibung und URL seiner Ressourcen sowie Gruppentitel unverändert aus dem CKAN-Portal in das Werkzeugergebnis, im Markdown- wie im JSON-Modus. Diese Felder schreibt, wer den Datensatz veröffentlicht, und über server_url lässt sich auch ein Portal des Angreifers abfragen. Eingeschleuste Anweisungen erreichen das Modell als Werkzeugausgabe und können laut Advisory weitere Aufrufe wie ckan_datastore_search_sql auslösen, eingeschleustes Markdown und Links erscheinen im Client wie echte Ergebnisse des Werkzeugs.",
+      "warum_relevant": "Jedes Feld, das Dritte auf einem offenen Datenportal pflegen, wird über das Werkzeugergebnis zur Eingabe für das Modell, und derselbe Server bietet mit ckan_datastore_search_sql ein Werkzeug, das eingeschleuster Text aufrufen kann. Die Korrektur fasst Freitext in einen abgegrenzten, als nicht vertrauenswürdig markierten Block und lässt für URLs nur http und https zu; ein solcher Block ist ein Hinweis an das Modell, keine Sperre. Wie bei CVE-2026-54140 gelangt fremder Text ungeprüft in den Kontext, hier über das Ergebnis statt über die Beschreibung eines Werkzeugs.",
+      "owasp": [
+        "LLM01",
+        "LLM10"
+      ],
+      "verwandte_techniken": [
+        "indirekte-prompt-injection",
+        "gespeicherte-prompt-injection"
+      ],
+      "hinweis": "Das GitHub-Advisory stammt vom 09.07.2026, der NVD-Eintrag vom 02.12.2026. Die Versionen 0.4.109 bis 0.4.111 sind nicht auf npm erschienen. Die erste dort installierbare Version mit der Korrektur ist 0.4.112 vom 09.07.2026, die den Schutz zusätzlich auf Beschreibungen von Organisationen und Gruppen ausweitet.",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-76895",
+      "quelle_hersteller": "https://github.com/ondata/ckan-mcp-server/security/advisories/GHSA-c499-9f77-93m8"
+    },
+    {
+      "url": "https://promptinjections.de/cve-verzeichnis/#cve-2026-120338-prefab-ui",
+      "id": "CVE-2026-120338",
+      "slug": "cve-2026-120338-prefab-ui",
+      "produkt": "Prefab UI (PrefectHQ)",
+      "produkt_art": "Sandbox für modellgeschriebenen Code",
+      "betroffene_versionen": "0.14.0 bis 0.20.2",
+      "behoben_in": "0.21.0",
+      "veroeffentlicht": "2026-11-01",
+      "cvss": 10,
+      "schweregrad": "CRITICAL",
+      "cwe": [
+        "CWE-269",
+        "CWE-693",
+        "CWE-94"
+      ],
+      "titel_de": "Ausbruch aus der Sandbox für modellgeschriebenen UI-Code in Prefab UI",
+      "kurzbeschreibung": "Die Generative-UI-Sandbox von Prefab UI führt übergebenen Python-Code in Pyodide innerhalb eines Deno-Prozesses aus und ist als Isolation für nicht vertrauenswürdigen Code dokumentiert, ausdrücklich auch für vom Modell geschriebene Oberflächen. Der Starter gab Deno jedoch uneingeschränkte Lese-, Schreib- und Netzrechte, und die Deno-API blieb für den Python-Code erreichbar. Wer den Code liefert, liest und schreibt Dateien mit den Rechten des Serverkontos und verankert eigenen Code dauerhaft über eine .pth-Datei im virtuellen Python-Umfeld. Der übliche Weg führt über das MCP-Werkzeug generate_prefab_ui des GenerativeUI-Providers von FastMCP, das sein Argument code in die Sandbox weiterreicht.",
+      "warum_relevant": "Die Sandbox war genau die Schutzschicht, die modellgeschriebenen Code einhegen sollte, und sie hielt nicht. Wer Modellausgaben als Code ausführt, muss die Rechte der Laufzeit prüfen, nicht nur die Sprache der Sandbox; die Korrektur entzieht Deno die Rechte, bevor Code angenommen wird. Auf einem FastMCP-Server ohne Anmeldung reicht es, das Werkzeug aufrufen zu können.",
+      "owasp": [
+        "LLM10",
+        "LLM03"
+      ],
+      "verwandte_techniken": [
+        "code-injection-via-llm",
+        "tool-missbrauch"
+      ],
+      "hinweis": "Generative UI ist eine Option, die eingeschaltet werden muss, und setzt ein installiertes Deno voraus. Die Korrektur steht in Commit 030f074 (Pull Request 538).",
+      "quelle_nvd": "https://nvd.nist.gov/vuln/detail/CVE-2026-120338",
+      "quelle_hersteller": "https://github.com/PrefectHQ/prefab/pull/538"
     }
   ]
 }
