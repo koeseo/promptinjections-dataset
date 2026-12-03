@@ -20,6 +20,11 @@ const cff = fs.readFileSync(path.join(root, 'CITATION.cff'), 'utf8');
 const datum = cff.match(/date-released: "([^"]+)"/)[1];
 const index = JSON.parse(fs.readFileSync(path.join(root, 'daten/index.json'), 'utf8'));
 const anzahl = (index.datensaetze || []).reduce((s, d) => s + (d.anzahl || 0), 0);
+// Änderungstext der Version aus dem Changelog im README, damit die Beschreibung nie veraltet.
+const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
+const zeile = readme.split('\n').find((z) => z.startsWith(`- **${version}**`));
+if (!zeile) throw new Error(`README: kein Changelog-Eintrag für ${version}`);
+const aenderung = zeile.replace(/^- \*\*[^*]+\*\* \([^)]*\): /, '').replace(/\*\*/g, '').replace(/`/g, '');
 
 const zip = path.join('/tmp', `promptinjections-dataset-${tag}.zip`);
 execFileSync('git', ['archive', '--format=zip', `--prefix=promptinjections-dataset-${version}/`, '-o', zip, ref], { cwd: root });
@@ -52,7 +57,7 @@ const metadata = {
   version,
   language: 'deu',
   creators: [{ name: 'Köse, Gökhan', affiliation: 'koeseo, Bochum' }],
-  description: `<p>Offene, belegte Daten zu Angriffen auf Anwendungen mit großen Sprachmodellen: Angriffstechniken, Glossar, Werkzeuge, Modelle, Vorfälle, OWASP Top 10 für LLM-Anwendungen (deutsche Einordnung), CVE-Verzeichnis (NVD-geprüft) und der monatliche Prompt Injection Threat Index. ${anzahl} Einträge, jeder mit verlinkter Primärquelle.</p><p>Herausgegeben von <a href="https://promptinjections.de/">promptinjections.de</a>. Der Datensatz wird aus dem Portal erzeugt; dieselben Daten liegen als API unter <a href="https://promptinjections.de/api/">promptinjections.de/api/</a>. Version ${version}: Threat Index September und Oktober 2026, CVE-Verzeichnis mit 52 Einträgen.</p><p>Lizenz CC BY 4.0; die OWASP-Einordnung steht unter CC BY-SA 4.0 (siehe NOTICE).</p>`,
+  description: `<p>Offene, belegte Daten zu Angriffen auf Anwendungen mit großen Sprachmodellen: Angriffstechniken, Glossar, Werkzeuge, Modelle, Vorfälle, OWASP Top 10 für LLM-Anwendungen (deutsche Einordnung), CVE-Verzeichnis (NVD-geprüft) und der monatliche Prompt Injection Threat Index. ${anzahl} Einträge, jeder mit verlinkter Primärquelle.</p><p>Herausgegeben von <a href="https://promptinjections.de/">promptinjections.de</a>. Der Datensatz wird aus dem Portal erzeugt; dieselben Daten liegen als API unter <a href="https://promptinjections.de/api/">promptinjections.de/api/</a>. Version ${version}: ${aenderung}</p><p>Lizenz CC BY 4.0; die OWASP-Einordnung steht unter CC BY-SA 4.0 (siehe NOTICE).</p>`,
   access_right: 'open',
   license: 'cc-by-4.0',
   keywords: ['prompt injection', 'LLM security', 'KI-Sicherheit', 'OWASP LLM Top 10', 'CVE', 'threat index', 'deutsch'],

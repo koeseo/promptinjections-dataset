@@ -12,11 +12,11 @@ repository-code: "https://github.com/koeseo/promptinjections-dataset"
 url: "https://promptinjections.de/daten/"
 abstract: >-
   Offener, quellenbelegter Datensatz zu Prompt Injection und der Sicherheit von
-  Anwendungen mit großen Sprachmodellen, in deutscher Sprache. Enthält 51
+  Anwendungen mit großen Sprachmodellen, in deutscher Sprache. Enthält 52
   Angriffstechniken, 82 Glossarbegriffe, 32 defensive Werkzeuge, 16 Sprachmodelle
-  mit dokumentierten Schwächen, die 10 OWASP-Risiken für LLM-Anwendungen und 7
-  dokumentierte Vorfälle, 12 gegen die NVD geprüfte CVE-Einträge und den monatlichen
-  Prompt Injection Threat Index. Jeder Eintrag verweist auf eine Primärquelle.
+  mit dokumentierten Schwächen, die 10 OWASP-Risiken für LLM-Anwendungen, 9
+  dokumentierte Vorfälle, 102 gegen die NVD geprüfte CVE-Einträge und den monatlichen
+  Prompt Injection Threat Index (4 Ausgaben). Jeder Eintrag verweist auf eine Primärquelle.
 keywords:
   - prompt injection
   - LLM security
