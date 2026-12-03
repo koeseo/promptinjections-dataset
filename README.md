@@ -57,7 +57,7 @@ strukturierten Fakten dahinter, nicht die Aufbereitung.
 
 ## Versionen
 
-- **2.3.0** (2026-12-03): CVE-Verzeichnis von 52 auf 102 Einträge (50 neue, alle NVD-geprüft: Datum, CVSS, Schweregrad, CWE); Threat Index um die Ausgabe November 2026 ergänzt (57 Einträge, davon 34 Schwachstellen). Schema unverändert. 307 Einträge gesamt.
+- **2.3.0** (2026-12-03, DOI [10.5281/zenodo.24776556](https://doi.org/10.5281/zenodo.24776556)): CVE-Verzeichnis von 52 auf 102 Einträge (50 neue, alle NVD-geprüft: Datum, CVSS, Schweregrad, CWE); Threat Index um die Ausgabe November 2026 ergänzt (57 Einträge, davon 34 Schwachstellen). Schema unverändert. 307 Einträge gesamt.
 - **2.2.1** (2026-11-21, DOI [10.5281/zenodo.24417651](https://doi.org/10.5281/zenodo.24417651)): Korrekturen bei gleichem Umfang und Schema. Die OWASP Top 10 für LLM-Anwendungen 2026 erschienen am 4. August 2026, nicht am 3. (Eintrag im Threat Index August 2026). Vorfall „Gemini und Kalender“: richtige Primärquelle (SafeBreach, 06.08.2025). Vorfall „Agentische Browser“: Titel der Quelle und Stand der Behebung laut Brave. Texte von 9 Techniken, 5 Glossarbegriffen und 9 Vorfällen überarbeitet. 256 Einträge gesamt.
 - **2.2.0** (2026-11-08, DOI [10.5281/zenodo.24054570](https://doi.org/10.5281/zenodo.24054570)): Threat Index um die Ausgaben September (37 Einträge) und Oktober 2026 (52 Einträge) ergänzt; CVE-Verzeichnis von 12 auf 52 Einträge (alle NVD-geprüft); Vorfälle aktualisiert. 256 Einträge gesamt.
 - **2.1.0** (2026-09-05): CVE-Verzeichnis (12 Einträge, NVD-geprüft) und Prompt Injection Threat Index (Ausgabe August 2026) neu; Export und API (`/api/v1/`) aus derselben Bibliothek.
